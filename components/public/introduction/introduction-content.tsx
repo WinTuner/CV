@@ -508,9 +508,16 @@ export function IntroductionContent() {
 								<div key={exp.title} className="space-y-3">
 									<div className="flex justify-between items-start gap-4">
 										<h4 className="font-bold text-sm">{exp.title}</h4>
-										<span className="font-mono text-[10px] text-primary shrink-0">
-											{exp.period}
-										</span>
+										<div className="flex shrink-0 items-center gap-2">
+											{exp.badge && (
+												<span className="rounded-full border border-primary/40 px-2 py-0.5 text-[10px] font-medium text-primary">
+													{exp.badge}
+												</span>
+											)}
+											<span className="font-mono text-[10px] text-primary">
+												{exp.period}
+											</span>
+										</div>
 									</div>
 									<ul className="space-y-1.5 pl-4">
 										{exp.points.map((pt) => (

@@ -97,6 +97,11 @@ export function ExperienceTimeline() {
 										<span className="shrink-0 font-mono text-xs text-muted-foreground">
 											{exp.period}
 										</span>
+										{exp.badge && (
+											<span className="shrink-0 rounded-full border border-primary/40 px-2 py-0.5 text-[10px] font-medium text-primary">
+												{exp.badge}
+											</span>
+										)}
 									</div>
 
 									<ul className="mt-3 space-y-2.5">

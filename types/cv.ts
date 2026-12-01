@@ -18,6 +18,7 @@ export interface ExperienceItem {
   title: string
   period: string
   points: string[]
+  badge?: string
 }
 
 export interface ProjectItem {
