@@ -849,6 +849,13 @@ export const leadership = {
 export const experiences = {
 	en: [
 		{
+			title: "American Motors (Chiang Mai) - Programmer (Intern)",
+			period: "December 2026 - March 2028",
+			points: [
+				"16-month Programmer internship at a Ford dealership group headquartered in Chiang Mai.",
+			],
+		},
+		{
 			title: "Muanjai (ม่วนใจ๋) - Co-Founder & Chief Technology Officer (CTO)",
 			period: "June 2025 - Present",
 			points: [
@@ -872,6 +879,13 @@ export const experiences = {
 		},
 	],
 	th: [
+		{
+			title: "American Motors (เชียงใหม่) - Programmer (นักศึกษาฝึกงาน)",
+			period: "ธันวาคม 2569 - มีนาคม 2571",
+			points: [
+				"ฝึกงานตำแหน่ง Programmer ระยะเวลา 16 เดือน ที่กลุ่มตัวแทนจำหน่าย Ford ในจังหวัดเชียงใหม่",
+			],
+		},
 		{
 			title:
 				"Muanjai (ม่วนใจ๋) - ผู้ร่วมก่อตั้งและประธานเจ้าหน้าที่ฝ่ายเทคโนโลยี (Co-Founder & CTO)",
@@ -898,6 +912,13 @@ export const experiences = {
 	],
 	ja: [
 		{
+			title: "American Motors (チェンマイ) - プログラマー（インターン）",
+			period: "2026年12月 - 2028年3月",
+			points: [
+				"チェンマイを拠点とする Ford 販売代理店グループで、16か月間のプログラマーインターンシップに従事。",
+			],
+		},
+		{
 			title: "Muanjai (ม่วนใจ๋) - 共同創業者兼最高技術責任者 (CTO)",
 			period: "2025年6月 - 現在",
 			points: [
@@ -921,6 +942,13 @@ export const experiences = {
 		},
 	],
 	zh: [
+		{
+			title: "American Motors（清迈）- 程序员（实习生）",
+			period: "2026年12月 - 2028年3月",
+			points: [
+				"在位于清迈的 Ford 经销商集团开始为期 16 个月的程序员实习。",
+			],
+		},
 		{
 			title: "Muanjai (ม่วนใจ๋) - 联合创始人兼首席技术官 (CTO)",
 			period: "2025年6月 - 至今",
