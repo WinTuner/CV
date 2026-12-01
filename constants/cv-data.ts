@@ -853,7 +853,7 @@ export const experiences = {
 			period: "December 2026 - March 2028",
 			badge: "Intern",
 			points: [
-				"16-month Programmer internship at a Ford dealership group headquartered in Chiang Mai.",
+				"16-month Programmer internship at a car dealership group headquartered in Chiang Mai.",
 				"Building a service-center booking system: customers reserve slots in LINE (LIFF), staff manage them from a web admin.",
 				"Backend is a Fastify + Prisma API on PostgreSQL, with slot availability and double-booking guards covered by tests that run against a real database.",
 			],
@@ -887,7 +887,7 @@ export const experiences = {
 			period: "ธันวาคม 2569 - มีนาคม 2571",
 			badge: "ฝึกงาน",
 			points: [
-				"ฝึกงานตำแหน่ง Programmer ระยะเวลา 16 เดือน ที่กลุ่มตัวแทนจำหน่าย Ford ในจังหวัดเชียงใหม่",
+				"ฝึกงานตำแหน่ง Programmer ระยะเวลา 16 เดือน ที่กลุ่มตัวแทนจำหน่ายรถยนต์ในจังหวัดเชียงใหม่",
 				"พัฒนาระบบจองนัดเข้าศูนย์บริการ: ลูกค้าจองคิวผ่าน LINE (LIFF) และพนักงานจัดการนัดผ่านเว็บแอดมิน",
 				"ออกแบบ API ด้วย Fastify + Prisma บน PostgreSQL พร้อมตรรกะตรวจช่วงเวลาว่างและการกันจองซ้อน ที่มีเทสต์รันกับฐานข้อมูลจริง",
 			],
@@ -922,7 +922,7 @@ export const experiences = {
 			period: "2026年12月 - 2028年3月",
 			badge: "インターン",
 			points: [
-				"チェンマイを拠点とする Ford 販売代理店グループで、16か月間のプログラマーインターンシップに従事。",
+				"チェンマイを拠点とする自動車販売代理店グループで、16か月間のプログラマーインターンシップに従事。",
 				"サービス入庫予約システムを開発：顧客は LINE（LIFF）で枠を予約し、スタッフは Web 管理画面で管理。",
 				"バックエンドは Fastify + Prisma、PostgreSQL。空き枠判定と二重予約防止を実データベースに対するテストで担保。",
 			],
@@ -956,7 +956,7 @@ export const experiences = {
 			period: "2026年12月 - 2028年3月",
 			badge: "实习",
 			points: [
-				"在位于清迈的 Ford 经销商集团开始为期 16 个月的程序员实习。",
+				"在位于清迈的汽车经销商集团开始为期 16 个月的程序员实习。",
 				"开发服务中心预约系统：客户在 LINE（LIFF）中预约时段，员工通过网页后台管理预约。",
 				"后端为 Fastify + Prisma、PostgreSQL，时段可用性与重复预约防护由针对真实数据库的测试保障。",
 			],
