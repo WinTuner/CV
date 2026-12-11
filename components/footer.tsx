@@ -109,7 +109,8 @@ export function Footer() {
 								{t.connect}
 							</p>
 							<h2 className="font-serif text-2xl sm:text-3xl font-normal tracking-tight text-balance">
-								{t.togetherA}{" "}
+								{t.togetherA}
+								{language === "th" ? "" : " "}
 								<span className="serif-accent">{t.togetherB}</span>
 							</h2>
 						</div>

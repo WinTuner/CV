@@ -590,6 +590,7 @@ html.no-js main .opacity-0 {
 :where([lang="th"]) .font-serif,
 :where([lang="th"]) .font-display {
   line-height: 1.4 !important;
+  letter-spacing: 0 !important;
 }
 
 /* Numerals: tall, thin, counters. */
