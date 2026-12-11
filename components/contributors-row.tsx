@@ -72,7 +72,7 @@ export function ContributorsRow({ owner, repo }: { owner: string; repo: string }
 						rel="noopener noreferrer"
 						title={`${c.login} (${c.contributions} commits)`}
 						aria-label={`Contributor ${c.login}`}
-						className="relative h-6 w-6 overflow-hidden rounded-full border border-border/70 bg-muted transition-transform duration-200 hover:z-10 hover:scale-125"
+						className="relative h-6 w-6 overflow-hidden rounded-full border border-border bg-muted transition-transform duration-200 hover:z-10 hover:scale-125"
 					>
 						{c.avatarUrl ? (
 							<Image
@@ -96,13 +96,13 @@ export function ContributorsRow({ owner, repo }: { owner: string; repo: string }
 				{extra > 0 && (
 					<span
 						aria-label={`${extra} more contributors`}
-						className="flex h-6 items-center rounded-full border border-border/70 bg-muted px-1.5 font-mono text-[9px] text-muted-foreground"
+						className="flex h-6 items-center rounded-full border border-border bg-muted px-1.5 font-mono text-[9px] text-muted-foreground"
 					>
 						+{extra}
 					</span>
 				)}
 			</div>
-			<span className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
+			<span className="font-mono text-[10px]  text-muted-foreground">
 				{LABEL[language] ?? LABEL.en} · {contributors.length}
 			</span>
 		</div>

@@ -277,7 +277,7 @@ export function CommandPalette() {
 			<button
 				type="button"
 				onClick={() => handleOpenChange(true)}
-				className="flex size-11 items-center justify-center rounded text-muted-foreground transition-colors duration-200 hover:text-primary"
+				className="flex size-9 items-center justify-center text-muted-foreground transition-colors duration-200 hover:text-foreground"
 				aria-label={t.placeholder}
 			>
 				<Search className="size-4" />
@@ -285,13 +285,13 @@ export function CommandPalette() {
 
 			<Dialog.Root open={open} onOpenChange={handleOpenChange}>
 				<Dialog.Portal>
-					<Dialog.Overlay className="fixed inset-0 z-[70] bg-black/50 backdrop-blur-sm animate-fade-in" />
+					<Dialog.Overlay className="fixed inset-0 z-[70] bg-black/60 backdrop-blur-sm" />
 					<Dialog.Content
-						className="fixed left-1/2 top-[15vh] z-[80] w-[min(92vw,42rem)] -translate-x-1/2 rounded-2xl border border-border/60 bg-card shadow-2xl animate-scale-in outline-none"
+						className="fixed left-1/2 top-[15vh] z-[80] w-[min(92vw,42rem)] -translate-x-1/2 rounded-md border border-border bg-card shadow-2xl outline-none"
 						aria-describedby={undefined}
 						onKeyDown={handleKeyDown}
 					>
-						<div className="flex items-center gap-3 border-b border-border/60 px-5">
+						<div className="flex items-center gap-3 border-b border-border px-5">
 							<Search className="size-4 shrink-0 text-muted-foreground" />
 							<Dialog.Title className="sr-only">{t.placeholder}</Dialog.Title>
 							<input
@@ -307,7 +307,7 @@ export function CommandPalette() {
 								aria-autocomplete="list"
 							/>
 							{loading && <Loader2 className="size-4 shrink-0 animate-spin text-muted-foreground" />}
-							<kbd className="hidden shrink-0 items-center gap-1 rounded border border-border/60 bg-secondary/50 px-2 py-1 font-mono text-[10px] text-muted-foreground sm:flex">
+							<kbd className="hidden shrink-0 items-center gap-1 border border-border px-1.5 py-0.5 font-mono text-[10px] text-faint sm:flex">
 								<CornerDownLeft className="size-3" />
 								{t.hint}
 							</kbd>
@@ -330,7 +330,7 @@ export function CommandPalette() {
 								return (
 									<div key={item.id}>
 										{showSectionHeader && (
-											<p className="px-4 pb-1 pt-3 font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
+											<p className="px-4 pb-1 pt-3 font-mono text-[10.5px] text-faint">
 												{item.section}
 											</p>
 										)}
@@ -342,7 +342,7 @@ export function CommandPalette() {
 											className={cn(
 												"flex w-full items-center gap-3 rounded-lg px-4 py-2.5 text-left transition-colors duration-150",
 												activeIndex === index
-													? "bg-primary/10 text-primary"
+													? "bg-secondary text-foreground"
 													: "text-foreground",
 											)}
 										>
@@ -368,13 +368,13 @@ export function CommandPalette() {
 							{hasQuery && loading && flatItems.length === 0 && (
 								<div className="space-y-2 px-2 py-2">
 									{[0, 1, 2].map((n) => (
-										<div key={n} className="h-12 animate-pulse rounded-lg bg-muted" />
+										<div key={n} className="h-12 rounded-md bg-secondary" />
 									))}
 								</div>
 							)}
 						</div>
 
-						<div className="flex items-center justify-between border-t border-border/60 px-5 py-2.5">
+						<div className="flex items-center justify-between border-t border-border px-5 py-2.5">
 							<p className="font-mono text-[10px] text-muted-foreground">
 								↑↓ {language === "th" ? "เลือก" : language === "ja" ? "選択" : language === "zh" ? "选择" : "navigate"} · ↵{" "}
 								{language === "th" ? "เปิด" : language === "ja" ? "開く" : language === "zh" ? "打开" : "open"}

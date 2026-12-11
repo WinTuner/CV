@@ -1,7 +1,5 @@
 "use client";
 
-import { ArrowRight, Clock, Calendar } from "lucide-react";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import Link from "next/link";
 import Image from "next/image";
 import type { BlogLanguage, BlogPost } from "@/lib/blog-data";
@@ -47,7 +45,7 @@ export function BlogList({ posts, language }: BlogListProps) {
 			{posts.map((post) => (
 				<article
 					key={post.slug}
-					className="group relative -mx-3 cursor-pointer border-t border-border/70 px-3 py-8 transition-colors duration-200 hover:bg-warm/70"
+					className="group relative -mx-3 cursor-pointer border-t border-border px-3 py-8 transition-colors duration-200 hover:bg-secondary/60"
 				>
 					{post.externalUrl ? (
 						<a
@@ -73,7 +71,7 @@ export function BlogList({ posts, language }: BlogListProps) {
 
 					<div className="relative z-0 flex flex-col gap-6 md:flex-row">
 						{post.image && post.image !== "" && (
-							<div className="relative h-[180px] w-full shrink-0 overflow-hidden rounded-md border border-border/40 md:h-[150px] md:w-[220px]">
+							<div className="relative h-[180px] w-full shrink-0 overflow-hidden rounded-md border border-border md:h-[150px] md:w-[220px]">
 								<Image
 									src={post.image}
 									alt={post.title}
@@ -85,27 +83,22 @@ export function BlogList({ posts, language }: BlogListProps) {
 						)}
 						<div className="flex min-w-0 flex-1 flex-col justify-between">
 							<div>
-								<div className="mb-3 flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-xs text-muted-foreground">
+								<div className="mb-3 flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[11.5px] text-faint">
 									<span>{post.category}</span>
 									{post.featured && (
 										<>
 											<span aria-hidden>·</span>
-											<span className="text-primary">{t.featured}</span>
+											<span className="text-faint">{t.featured}</span>
 										</>
 									)}
 									<span className="ml-auto flex items-center gap-x-3">
-										<span className="flex items-center gap-1">
-											<Calendar className="h-3 w-3" />
-											{post.date}
-										</span>
-										<span className="flex items-center gap-1">
-											<Clock className="h-3 w-3" />
-											{post.readTime}
-										</span>
+										<span>{post.date}</span>
+										<span aria-hidden>·</span>
+										<span>{post.readTime}</span>
 									</span>
 								</div>
 
-								<h2 className="mb-2 font-serif text-xl font-medium tracking-tight transition-colors duration-200 group-hover:text-primary sm:text-2xl">
+								<h2 className="mb-2 font-serif text-xl font-medium tracking-tight text-foreground sm:text-2xl">
 									{post.title}
 								</h2>
 
@@ -115,38 +108,9 @@ export function BlogList({ posts, language }: BlogListProps) {
 							</div>
 
 							<div>
-								<div className="flex items-center justify-between gap-4">
-									<div className="flex items-center gap-2.5">
-										<Avatar className="h-7 w-7">
-											<AvatarImage
-												src={post.author.avatar || "/placeholder.svg"}
-												alt={post.author.name}
-											/>
-											<AvatarFallback className="bg-secondary font-mono text-[10px]">
-												{post.author.name
-													.split(" ")
-													.map((n) => n[0])
-													.join("")}
-											</AvatarFallback>
-										</Avatar>
-										<span className="text-[13px] text-muted-foreground">
-											{post.author.name}
-											<span className="text-muted-foreground">
-												{" · "}
-												{post.author.role}
-											</span>
-										</span>
-									</div>
-
-									<div className="flex items-center gap-2 font-mono text-xs text-muted-foreground transition-colors duration-200 group-hover:text-primary">
-										<span className="sr-only">{t.readArticle}</span>
-										<ArrowRight className="arrow-spring h-3.5 w-3.5" />
-									</div>
-								</div>
-
 								{post.tags.length > 0 && (
-									<p className="mt-3 font-mono text-xs text-muted-foreground">
-										{post.tags.map((tag) => `#${tag}`).join(" · ")}
+									<p className="font-mono text-[11.5px] text-faint">
+										{post.tags.join(" / ")}
 									</p>
 								)}
 							</div>

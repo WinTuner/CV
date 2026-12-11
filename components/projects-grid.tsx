@@ -74,30 +74,30 @@ export function ProjectsGrid({ projects: initialProjects = [] }: { projects?: Pr
 	return (
 		<section
 			id="projects"
-			className="px-4 sm:px-6 py-20 sm:py-28 border-t border-border/60 content-visibility-auto"
+			className="px-4 sm:px-6 py-20 sm:py-28 border-t border-border content-visibility-auto"
 		>
 			<div ref={sectionRef} className="mx-auto max-w-7xl">
 				<div className="mb-10 sm:mb-14 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-					<div className={cn("space-y-4 opacity-0", isInView && "animate-fade-in-up")}>
-						<p className="flex flex-wrap items-center gap-3 font-mono text-xs uppercase tracking-[0.3em] text-primary">
+					<div className={cn("space-y-4")}>
+						<p className="flex flex-wrap items-center gap-3 section-kicker">
 							{t.kicker}
 							<LivePill updatedAt={updatedAt} isLive={isLive} label={t.liveBadge} language={language} />
 						</p>
-						<h2 className="font-serif text-4xl sm:text-5xl font-medium tracking-tight">
+						<h2 className="font-serif text-2xl sm:text-3xl font-normal tracking-tight">
 							{t.title}
 						</h2>
 					</div>
 
 					<Link
 						href={localePath("/projects", language)}
-						className="group inline-flex shrink-0 items-center gap-2 self-start font-mono text-xs text-muted-foreground transition-colors duration-200 hover:text-primary sm:self-end"
+						className="group inline-flex shrink-0 items-center gap-2 self-start border-b border-line-strong pb-0.5 text-[13px] font-medium text-foreground transition-colors hover:border-primary sm:self-end"
 					>
 						{t.viewAll}
 						<ArrowRight className="arrow-spring h-3.5 w-3.5" />
 					</Link>
 				</div>
 
-				<div className="grid border-b border-border/70 sm:grid-cols-2 sm:gap-x-12">
+				<div className="grid border-b border-border sm:grid-cols-2 sm:gap-x-12">
 					{visibleProjects.map((project) => (
 						<ProjectRow
 							key={project.id}

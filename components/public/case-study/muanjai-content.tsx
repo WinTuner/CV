@@ -3,33 +3,29 @@
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, MessageSquare } from "lucide-react";
 import { useLanguage } from "@/components/language-provider";
-import { useInView } from "@/lib/use-in-view";
 import { SOCIAL_LINKS } from "@/lib/site";
 import { localePath, pickTranslation } from "@/constants/languages";
 import { muanjaiCaseStudy } from "@/constants/case-study-muanjai";
-import { cn } from "@/lib/utils";
 
 export function MuanjaiContent() {
 	const { language } = useLanguage();
 	const t = pickTranslation(muanjaiCaseStudy, language);
-	const { ref: heroRef, isInView: heroInView } = useInView<HTMLDivElement>({ threshold: 0.1 });
-
 	return (
 		<article className="px-4 sm:px-6 py-12 sm:py-20">
 			<div className="mx-auto max-w-4xl">
 				{/* Hero */}
-				<div ref={heroRef} className={cn("opacity-0", heroInView && "animate-fade-in-up")}>
+				<div>
 					<Link
 						href={localePath("/projects", language)}
-						className="inline-flex items-center gap-2 font-mono text-xs text-muted-foreground transition-colors hover:text-primary"
+						className="inline-flex items-center gap-2 font-mono text-xs text-muted-foreground transition-colors hover:text-foreground"
 					>
 						<ArrowLeft className="h-3.5 w-3.5" />
 						{t.backToProjects}
 					</Link>
-					<p className="mt-8 font-mono text-xs uppercase tracking-[0.3em] text-primary">
+					<p className="mt-8 section-kicker">
 						{t.kicker}
 					</p>
-					<h1 className="mt-3 font-serif text-4xl sm:text-5xl font-medium tracking-tight text-balance">
+					<h1 className="mt-3 font-serif text-2xl sm:text-3xl font-normal tracking-tight text-balance">
 						{t.title}
 					</h1>
 					<p className="mt-4 max-w-3xl text-base sm:text-lg leading-relaxed text-muted-foreground">
@@ -41,14 +37,14 @@ export function MuanjaiContent() {
 					</div>
 					{/* Stack */}
 					<div className="mt-8">
-						<p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
+						<p className="font-mono text-[10px]  text-muted-foreground">
 							{t.stackLabel}
 						</p>
 						<div className="mt-3 flex flex-wrap gap-2">
 							{t.stack.map((tech) => (
 								<span
 									key={tech}
-									className="rounded-full border border-primary/30 bg-primary/10 px-3 py-1 font-mono text-xs text-primary"
+									className="border border-border px-2 py-0.5 font-mono text-[11px] text-muted-foreground"
 								>
 									{tech}
 								</span>
@@ -60,9 +56,9 @@ export function MuanjaiContent() {
 						{t.metrics.map((metric) => (
 							<div
 								key={metric.label}
-								className="rounded-xl border border-border/50 bg-card/50 px-4 py-5"
+								className="rounded-xl border border-border bg-card px-4 py-5"
 							>
-								<p className="font-serif text-3xl font-medium text-primary">
+								<p className="tabular text-4xl text-foreground">
 									{metric.value}
 								</p>
 								<p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">
@@ -78,14 +74,14 @@ export function MuanjaiContent() {
 					{t.sections.map((section, index) => (
 						<section key={section.id} id={section.id} className="scroll-mt-28">
 							<div className="flex items-baseline gap-4">
-								<span className="font-mono text-xs text-primary">
+								<span className="font-mono text-[11px] text-faint">
 									{String(index + 1).padStart(2, "0")}
 								</span>
 								<h2 className="font-serif text-2xl sm:text-3xl font-medium tracking-tight">
 									{section.title}
 								</h2>
 							</div>
-							<div className="mt-4 space-y-4 border-l border-border/60 pl-6 sm:pl-8">
+							<div className="mt-4 space-y-4 border-l border-border pl-6 sm:pl-8">
 								{section.body.map((paragraph, i) => (
 									<p key={i} className="leading-relaxed text-muted-foreground">
 										{paragraph}
@@ -120,7 +116,7 @@ export function MuanjaiContent() {
 								href={SOCIAL_LINKS.lineOa}
 								target="_blank"
 								rel="noopener noreferrer"
-								className="btn-cyan-shadow group inline-flex items-center justify-center gap-2.5 px-8 py-4 text-sm font-medium text-primary-foreground"
+								className="btn-hud group inline-flex items-center justify-center gap-2.5 text-primary-foreground"
 							>
 								<MessageSquare className="h-4 w-4" />
 								{t.ctaLineOa}
@@ -128,7 +124,7 @@ export function MuanjaiContent() {
 							</a>
 							<Link
 								href={localePath("/projects", language)}
-								className="inline-flex items-center justify-center gap-2 rounded-lg border border-border/70 bg-card px-8 py-4 text-sm font-medium transition-colors hover:border-primary/50 hover:text-primary"
+								className="inline-flex items-center justify-center gap-2 rounded-lg border border-border bg-card px-8 py-4 text-sm font-medium transition-colors hover:border-primary/50 hover:text-foreground"
 							>
 								{t.ctaProjects}
 							</Link>

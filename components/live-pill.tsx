@@ -25,14 +25,13 @@ export function LivePill({ updatedAt, label, language }: LivePillProps) {
 
 	return (
 		<span
-			className="inline-flex items-center gap-1.5 font-mono text-[10px] text-primary"
+			className="inline-flex items-center gap-1.5 font-mono text-[11px] text-faint"
 			role="status"
 			aria-live="off"
 			{...(showTime
 				? { title: `Updated ${new Date(updatedAt).toISOString()}` }
 				: {})}
 		>
-			<span className="h-1.5 w-1.5 rounded-full bg-primary" />
 			{showTime
 				? `${label} · ${formatRelativeTime(new Date(updatedAt).toISOString(), language)}`
 				: label}

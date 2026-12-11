@@ -141,35 +141,35 @@ export function ContactSection() {
 	return (
 		<section
 			id="contact"
-			className="px-4 sm:px-6 py-20 sm:py-32 border-t border-border/60 content-visibility-auto"
+			className="px-4 sm:px-6 py-20 sm:py-32 border-t border-border content-visibility-auto"
 		>
 			<div ref={sectionRef} className="mx-auto max-w-7xl">
 				<div className="grid gap-14 lg:grid-cols-2 lg:gap-20 lg:items-start">
 					<div className="space-y-8">
 						<div className="space-y-4">
-							<p className={cn("font-mono text-xs uppercase tracking-[0.3em] text-primary opacity-0", isInView && "animate-fade-in")}>
+							<p className={cn("section-kicker", isInView && "animate-fade-in")}>
 								{t.kicker}
 							</p>
-							<h2 className={cn("font-serif text-4xl sm:text-5xl lg:text-6xl font-medium tracking-tight text-balance opacity-0", isInView && "animate-fade-in-up")}>
+							<h2 className={cn("font-serif text-2xl sm:text-3xl lg:text-4xl font-normal leading-[1.05] tracking-tight text-balance")}>
 								{t.title}
 							</h2>
-							<p className={cn("max-w-lg text-base sm:text-lg text-muted-foreground leading-relaxed opacity-0", isInView && "animate-fade-in-up stagger-1")}>
+							<p className={cn("max-w-lg text-base sm:text-lg text-muted-foreground leading-relaxed", isInView && "animate-fade-in-up stagger-1")}>
 								{t.desc}
 							</p>
 						</div>
 
-						<div className={cn("divide-y divide-border/60 opacity-0", isInView && "animate-fade-in-up stagger-2")}>
-						<div className="flex items-center gap-3 py-3">
+						<div className={cn("divide-y divide-border", isInView && "animate-fade-in-up stagger-2")}>
+						<div className="flex items-center gap-3 py-3.5">
 							<a
 								href={CONTACT_MAILTO}
 								className="group flex flex-1 items-center gap-3"
 							>
-								<Mail className="icon-spring h-4 w-4 shrink-0 text-muted-foreground" />
+								<Mail className="h-4 w-4 shrink-0 text-faint" />
 								<span className="flex flex-1 items-center justify-between gap-4">
-									<span className="font-mono text-[11px] text-muted-foreground">
+									<span className="text-sm text-muted-foreground">
 										{t.directEmail}
 									</span>
-								<span className="font-mono text-[13px] transition-colors group-hover:text-primary">
+								<span className="text-sm text-foreground transition-colors">
 									{CONTACT_EMAIL}
 								</span>
 								</span>
@@ -178,21 +178,21 @@ export function ContactSection() {
 								email={CONTACT_EMAIL}
 								copyLabel={t.copyEmail}
 								copiedLabel={t.emailCopied}
-								className="h-8 w-8 shrink-0 border border-border/70 hover:border-primary/50"
+								className="h-8 w-8 shrink-0"
 							/>
 						</div>
 						<a
 							href={SOCIAL_LINKS.github}
 								target="_blank"
 								rel="noopener noreferrer"
-								className="group flex items-center gap-3 py-3"
+								className="group flex items-center gap-3 py-3.5"
 							>
-								<MessageSquare className="icon-spring h-4 w-4 shrink-0 text-muted-foreground" />
+								<MessageSquare className="h-4 w-4 shrink-0 text-faint" />
 								<span className="flex flex-1 items-center justify-between gap-4">
-									<span className="font-mono text-[11px] text-muted-foreground">
+									<span className="text-sm text-muted-foreground">
 										{t.socialHub}
 									</span>
-									<span className="font-mono text-[13px] transition-colors group-hover:text-primary">
+									<span className="text-sm text-foreground transition-colors">
 										github.com/WinTuner
 									</span>
 								</span>
@@ -201,14 +201,14 @@ export function ContactSection() {
 								href={SOCIAL_LINKS.gearz}
 								target="_blank"
 								rel="noopener noreferrer"
-								className="group flex items-center gap-3 py-3"
+								className="group flex items-center gap-3 py-3.5"
 							>
-								<Gamepad2 className="icon-spring h-4 w-4 shrink-0 text-muted-foreground" />
+								<Gamepad2 className="h-4 w-4 shrink-0 text-faint" />
 								<span className="flex flex-1 items-center justify-between gap-4">
-									<span className="font-mono text-[11px] text-muted-foreground">
+									<span className="text-sm text-muted-foreground">
 										Gearz
 									</span>
-									<span className="font-mono text-[13px] transition-colors group-hover:text-primary">
+									<span className="text-sm text-foreground transition-colors">
 										gearz.gg/Natto
 									</span>
 								</span>
@@ -216,21 +216,21 @@ export function ContactSection() {
 						</div>
 					</div>
 
-					<div className={cn("border-t border-border/70 pt-8 opacity-0", isInView && "animate-fade-in-up stagger-3")}>
+					<div className={cn("border-t border-border pt-8", isInView && "animate-fade-in-up stagger-3")}>
 						{isSent ? (
 							<div
 								role="status"
 								aria-live="polite"
 								className="flex flex-col items-center justify-center py-14 text-center animate-fade-in"
 							>
-								<div className="mb-6 flex items-center justify-center gap-2 font-mono text-xs text-primary">
+								<div className="mb-6 flex items-center justify-center gap-2 text-sm text-foreground">
 									<CheckCircle2 className="h-4 w-4" />
 									<span>{t.sent}</span>
 								</div>
 								<p className="max-w-sm text-sm text-muted-foreground">{t.sentThanks}</p>
 								<button
 									onClick={() => setIsSent(false)}
-									className="mt-8 min-h-[44px] text-xs font-mono text-primary underline underline-offset-4 hover:text-foreground"
+									className="mt-8 min-h-[44px] text-sm text-foreground underline underline-offset-4 decoration-line-strong hover:decoration-primary"
 								>
 									{t.sendAnother}
 								</button>
@@ -241,7 +241,7 @@ export function ContactSection() {
 									<div className="space-y-2">
 										<label
 											htmlFor="contact-name"
-											className="font-mono text-[11px] text-muted-foreground"
+											className="text-sm text-muted-foreground"
 										>
 											{t.name}
 										</label>
@@ -260,7 +260,7 @@ export function ContactSection() {
 									<div className="space-y-2">
 										<label
 											htmlFor="contact-email"
-											className="font-mono text-[11px] text-muted-foreground"
+											className="text-sm text-muted-foreground"
 										>
 											{t.email}
 										</label>
@@ -280,7 +280,7 @@ export function ContactSection() {
 								<div className="space-y-2">
 									<label
 										htmlFor="contact-message"
-										className="font-mono text-[11px] text-muted-foreground"
+										className="text-sm text-muted-foreground"
 									>
 										{t.message}
 									</label>
@@ -311,7 +311,7 @@ export function ContactSection() {
 									disabled={isSubmitting}
 									type="submit"
 								className={cn(
-									"group inline-flex items-center justify-center gap-2 bg-primary px-6 py-3 font-mono text-xs text-primary-foreground transition-opacity hover:opacity-90",
+									"btn-hud group w-full sm:w-auto disabled:opacity-70",
 									isSubmitting && "opacity-80",
 								)}
 								>

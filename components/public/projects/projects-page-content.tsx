@@ -3,7 +3,6 @@
 import { useState } from "react"
 import { cn } from "@/lib/utils"
 import { Search, Filter, X, ChevronDown } from "lucide-react"
-import { Input } from "@/components/ui/input"
 import { useLanguage } from "@/components/language-provider"
 import { useLiveGithubRepos } from "@/lib/use-live-github-repos"
 import { LivePill } from "@/components/live-pill"
@@ -166,10 +165,10 @@ export function ProjectsHero() {
     <section className="px-4 sm:px-6 pt-12 sm:pt-20">
       <div className="mx-auto max-w-7xl">
         <div className="mb-12 sm:mb-16 space-y-4">
-          <p className="flex flex-wrap items-center gap-3 font-mono text-xs uppercase tracking-[0.3em] text-primary">
+          <p className="flex flex-wrap items-center gap-3 section-kicker">
             {t[language].kicker}
           </p>
-          <h1 className="font-serif text-5xl sm:text-6xl font-medium tracking-tight">{t[language].title}</h1>
+          <h1 className="font-serif text-2xl sm:text-3xl font-normal tracking-tight">{t[language].title}</h1>
           <p className="max-w-2xl text-base sm:text-lg text-muted-foreground leading-relaxed">
             {t[language].desc}
           </p>
@@ -221,30 +220,30 @@ export function ProjectsPageContent({ projects: initialProjects = [] }: { projec
       <div className="mx-auto max-w-7xl">
         {/* Search and Filters — not gated behind `useInView`/opacity-0 so
             the controls paint with the server HTML. */}
-        <div className="mb-10 space-y-6">
+        <div className="mb-10 space-y-5">
           {/* Search */}
           <div className="relative max-w-md">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-            <Input
+            <Search className="absolute left-0 top-1/2 h-4 w-4 -translate-y-1/2 text-faint" />
+            <input
               type="text"
               placeholder={t[language].search}
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="pl-10 bg-card/40 border-border/60 focus:border-primary/50"
+              className="w-full border-0 border-b border-border bg-transparent py-2.5 pl-7 text-sm outline-none transition-colors placeholder:text-faint focus:border-line-strong"
             />
           </div>
 
-          {/* Status Filters — one scrollable row on phones, wrapped on desktop */}
-          <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 scrollbar-hide scroll-fade-x sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0">
+          {/* Status Filters — text links, one scrollable row on phones */}
+          <div className="flex flex-wrap gap-x-5 gap-y-1">
             {filters.map((filter) => (
               <button
                 key={filter}
                 onClick={() => setActiveFilter(filter)}
                 className={cn(
-                  "shrink-0 rounded-lg border px-4 min-h-11 font-mono text-xs uppercase tracking-wider transition-all duration-300 active:scale-[0.98]",
+                  "shrink-0 py-1 text-[13px] transition-colors",
                   activeFilter === filter
-                    ? "border-primary bg-primary/15 text-primary shadow-sm shadow-primary/20"
-                    : "border-border text-muted-foreground hover:border-foreground/50 hover:text-foreground hover:bg-secondary/50",
+                    ? "text-foreground underline decoration-primary decoration-1 underline-offset-4"
+                    : "text-muted-foreground hover:text-foreground",
                 )}
               >
                 {t[language].filters[filter as keyof typeof t.en.filters]}
@@ -258,7 +257,7 @@ export function ProjectsPageContent({ projects: initialProjects = [] }: { projec
               type="button"
               onClick={() => setTagsOpen((open) => !open)}
               aria-expanded={tagsOpen}
-              className="inline-flex min-h-11 items-center gap-2 rounded-md border border-border/60 px-3 font-mono text-xs text-muted-foreground transition-colors hover:border-primary/30 hover:text-foreground sm:hidden"
+              className="inline-flex items-center gap-2 py-1 text-[13px] text-muted-foreground transition-colors hover:text-foreground sm:hidden"
             >
               <Filter className="h-4 w-4" />
               {TAG_FILTER_LABEL[language]}
@@ -266,20 +265,19 @@ export function ProjectsPageContent({ projects: initialProjects = [] }: { projec
             </button>
             <div
               className={cn(
-                "gap-2 overflow-x-auto pb-1 -mx-4 px-4 scrollbar-hide scroll-fade-x sm:mx-0 sm:flex sm:flex-wrap sm:overflow-visible sm:px-0 sm:pt-0",
+                "flex-wrap gap-x-5 gap-y-1 sm:flex",
                 tagsOpen ? "flex pt-2" : "hidden sm:flex",
               )}
             >
-              <Filter className="h-4 w-4 shrink-0 text-muted-foreground mr-2 self-center" />
             {allTags.slice(0, 10).map((tag) => (
               <button
                 key={tag}
                 onClick={() => toggleTag(tag)}
                 className={cn(
-                  "shrink-0 rounded-md border px-3 min-h-11 font-mono text-xs transition-all duration-200",
+                  "shrink-0 py-1 text-[13px] transition-colors",
                   selectedTags.includes(tag)
-                    ? "border-primary/50 bg-primary/10 text-primary"
-                    : "border-border/60 bg-secondary/40 text-muted-foreground hover:border-primary/30 hover:text-foreground",
+                    ? "text-foreground underline decoration-primary decoration-1 underline-offset-4"
+                    : "text-muted-foreground hover:text-foreground",
                 )}
               >
                 {tag}
@@ -290,22 +288,22 @@ export function ProjectsPageContent({ projects: initialProjects = [] }: { projec
         </div>
 
         {/* Results meta row */}
-        <div className="mb-8 flex flex-wrap items-center justify-between gap-4 border-b border-border/40 pb-4">
-          <div className="flex flex-wrap items-center gap-3 font-mono text-xs text-muted-foreground">
+        <div className="mb-8 flex flex-wrap items-center justify-between gap-4 border-b border-border pb-4">
+          <div className="flex flex-wrap items-center gap-3 font-mono text-[11.5px] text-faint">
             <span>{t[language].count(filteredProjects.length)}</span>
             <LivePill updatedAt={updatedAt} isLive={isLive} label={t[language].liveBadge} language={language} />
             {hasActiveFilters && (
               <button
                 onClick={clearFilters}
-                className="inline-flex items-center gap-1.5 text-primary transition-colors hover:text-foreground"
+                className="inline-flex items-center gap-1.5 font-sans text-[13px] text-muted-foreground underline decoration-line-strong underline-offset-4 transition-colors hover:text-foreground hover:decoration-primary"
               >
                 <X className="h-3.5 w-3.5" />
                 {t[language].clearFilters}
               </button>
             )}
           </div>
-          <div className="-mx-4 flex items-center gap-1.5 overflow-x-auto px-4 pb-1 scrollbar-hide scroll-fade-x sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0">
-            <span className="mr-1 shrink-0 font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
+          <div className="flex items-center gap-5">
+            <span className="shrink-0 font-mono text-[11px] text-faint">
               {t[language].sortLabel}
             </span>
             {sortOptions.map((option) => (
@@ -314,10 +312,10 @@ export function ProjectsPageContent({ projects: initialProjects = [] }: { projec
                 onClick={() => setSortBy(option)}
                 aria-pressed={sortBy === option}
                 className={cn(
-                  "inline-flex shrink-0 items-center rounded-md border px-3 font-mono text-[11px] transition-all duration-200 min-h-10 sm:min-h-0 sm:px-2.5 sm:py-1.5",
+                  "shrink-0 py-1 text-[13px] transition-colors",
                   sortBy === option
-                    ? "border-primary bg-primary/10 text-primary"
-                    : "border-border/60 text-muted-foreground hover:border-primary/30 hover:text-foreground",
+                    ? "text-foreground underline decoration-primary decoration-1 underline-offset-4"
+                    : "text-muted-foreground hover:text-foreground",
                 )}
               >
                 {t[language].sort[option]}
@@ -327,7 +325,7 @@ export function ProjectsPageContent({ projects: initialProjects = [] }: { projec
         </div>
 
         {/* Projects Grid */}
-        <div className="grid border-b border-border/70 sm:grid-cols-2 sm:gap-x-12">
+        <div className="grid border-b border-border sm:grid-cols-2 sm:gap-x-12">
           {filteredProjects.map((project) => (
             <ProjectRow
               key={project.id}

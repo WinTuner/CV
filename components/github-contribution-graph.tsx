@@ -21,10 +21,10 @@ const WEEKDAY_ROWS = [
 
 const LEVEL_CLASSES = [
 	"bg-border/50",
-	"bg-primary/25",
-	"bg-primary/45",
-	"bg-primary/70",
-	"bg-primary",
+	"bg-accent/25",
+	"bg-accent/45",
+	"bg-accent/70",
+	"bg-accent",
 ] as const;
 
 interface GithubContributionGraphProps {
@@ -104,13 +104,13 @@ export function GithubContributionGraph({
 	}, [contributions]);
 
 	return (
-		<section className="px-4 sm:px-6 py-20 sm:py-28 border-t border-border/60 content-visibility-auto">
+		<section className="px-4 sm:px-6 py-20 sm:py-28 border-t border-border content-visibility-auto">
 			<div ref={sectionRef} className="mx-auto max-w-7xl">
-				<div className={cn("mb-12 sm:mb-16 space-y-4 opacity-0", isInView && "animate-fade-in-up")}>
-					<p className="font-mono text-xs uppercase tracking-[0.3em] text-primary">
+				<div className={cn("mb-12 sm:mb-16 space-y-4")}>
+					<p className="section-kicker">
 						{t.kicker}
 					</p>
-					<h2 className="font-serif text-4xl sm:text-5xl font-medium tracking-tight">
+					<h2 className="font-serif text-2xl sm:text-3xl font-normal tracking-tight">
 						{t.title}
 					</h2>
 					<p className="max-w-2xl text-base sm:text-lg text-muted-foreground leading-relaxed">
@@ -120,13 +120,13 @@ export function GithubContributionGraph({
 
 				<div
 					className={cn(
-						"border border-border/70 bg-card p-5 sm:p-8 opacity-0",
+						"border border-border bg-card p-5 sm:p-8",
 						isInView && "animate-fade-in-up stagger-2",
 					)}
 				>
 					<div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
 						<p className="font-mono text-xs text-muted-foreground">
-							<span className="font-serif text-3xl font-medium text-primary">
+							<span className="tabular text-4xl text-foreground">
 								{contributions.total.toLocaleString()}
 							</span>{" "}
 							{t.total}
@@ -195,7 +195,7 @@ export function GithubContributionGraph({
 															key={dayIndex}
 															title={`${day.date}: ${day.count} contributions`}
 															className={cn(
-																"h-[11px] w-[13px] rounded-[3px] sm:h-[13px] sm:w-[15px] transition-transform duration-200 hover:scale-125",
+																"h-[11px] w-[13px] rounded-[2px] sm:h-[13px] sm:w-[15px]",
 																LEVEL_CLASSES[day.level],
 															)}
 														/>

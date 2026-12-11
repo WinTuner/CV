@@ -40,12 +40,10 @@
   --chart-3: #d9438f;
   --chart-4: #a9780a;
   --chart-5: #2f6fd0;
-  --radius: 1.25rem;
-  /* Chunky 3D card shadow: inset highlight + hard bottom edge + soft ambient */
-  --shadow-card: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 5px 0 #ded1f2,
-    0 18px 36px -18px rgba(75, 42, 135, 0.28);
-  --shadow-card-hover: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 8px 0 #ded1f2,
-    0 26px 44px -20px rgba(75, 42, 135, 0.34);
+  --radius: 0rem;
+  /* Depth comes from hairlines and surface steps, never from stacked shadows. */
+  --shadow-card: none;
+  --shadow-card-hover: none;
   --sidebar: #f7f3ff;
   --sidebar-foreground: #221537;
   --sidebar-primary: #0b7d59;
@@ -56,58 +54,59 @@
   --sidebar-ring: #0b7d59;
 }
 
+/* ─── Ink & paper: graphite night, printer's ink text, one mint mark ─── */
 .dark {
-  --background: #0c0816;
-  --foreground: #f3edff;
-  --card: #171027;
-  --card-foreground: #f3edff;
-  --popover: #1b1230;
-  --popover-foreground: #f3edff;
-  --primary: #7ef0c4;
-  --primary-foreground: #052018;
-  --secondary: #221838;
-  --secondary-foreground: #ded3f5;
-  --muted: #1d1432;
-  --muted-foreground: #a99bc4;
-  --accent: #b9a4ff;
-  --accent-foreground: #160c2c;
-  --line: #2b2143;
-  --line-strong: #41335f;
-  --ink-strong: #fbf7ff;
-  --invert-bg: #7ef0c4;
-  --invert-fg: #062018;
-  --faint: #9d90b8;
-  --warm: #1c1712;
-  --destructive: oklch(0.396 0.141 25.723);
-  --destructive-foreground: oklch(0.637 0.237 25.331);
-  --border: #2b2143;
-  --input: #2b2143;
-  --ring: #7ef0c4;
-  --chart-1: #7ef0c4;
-  --chart-2: #b9a4ff;
-  --chart-3: #ff9ecb;
-  --chart-4: #ffd479;
-  --chart-5: #8ecbff;
-  --shadow-card: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 5px 0 #06030e,
-    0 22px 40px -16px rgba(0, 0, 0, 0.6);
-  --shadow-card-hover: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 9px 0 #06030e,
-    0 30px 52px -18px rgba(0, 0, 0, 0.65);
-  --sidebar: #0c0816;
-  --sidebar-foreground: #f3edff;
-  --sidebar-primary: #7ef0c4;
-  --sidebar-primary-foreground: #052018;
-  --sidebar-accent: #221838;
-  --sidebar-accent-foreground: #ded3f5;
-  --sidebar-border: #2b2143;
-  --sidebar-ring: #7ef0c4;
+  --background: #05060a;
+  --foreground: #eef2f8;
+  --card: #0b0f16;
+  --card-foreground: #eef2f8;
+  --popover: #0b0f16;
+  --popover-foreground: #eef2f8;
+  --primary: #ff3b3b;
+  --primary-foreground: #0a0a0a;
+  --secondary: #131a26;
+  --secondary-foreground: #d7e1ef;
+  --muted: #0f1520;
+  --muted-foreground: #9fb0c9;
+  --accent: #9ed9ff;
+  --accent-foreground: #05060a;
+  --line: #1b2434;
+  --line-strong: #dfe7f2;
+  --ink-strong: #ffffff;
+  --invert-bg: #eef2f8;
+  --invert-fg: #05060a;
+  --faint: #7d8da6;
+  --warm: #0e1420;
+  --destructive: oklch(0.55 0.2 25);
+  --destructive-foreground: #0a0a0a;
+  --border: #263349;
+  --input: #263349;
+  --ring: #9ed9ff;
+  --chart-1: #9ed9ff;
+  --chart-2: #ff3b3b;
+  --chart-3: #6fa8ff;
+  --chart-4: #cfe0f2;
+  --chart-5: #4b5f7d;
+  --shadow-card: none;
+  --shadow-card-hover: none;
+  --sidebar: #05060a;
+  --sidebar-foreground: #eef2f8;
+  --sidebar-primary: #ff3b3b;
+  --sidebar-primary-foreground: #0a0a0a;
+  --sidebar-accent: #131a26;
+  --sidebar-accent-foreground: #d7e1ef;
+  --sidebar-border: #263349;
+  --sidebar-ring: #9ed9ff;
 }
 
 @theme inline {
-  --font-sans: var(--font-geist), "Geist", "Geist Fallback", system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), "Geist Mono", "Geist Mono Fallback", monospace;
-  --font-serif: var(--font-mitr), "Mitr", "Noto Sans Thai", system-ui, sans-serif;
-  --font-display: var(--font-mitr), "Mitr", "Noto Sans Thai", system-ui, sans-serif;
-  --font-serif-accent: var(--font-mitr), "Mitr", "Noto Sans Thai", system-ui, sans-serif;
+  --font-sans: var(--font-plex-thai), "IBM Plex Sans Thai", system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), "IBM Plex Mono", ui-monospace, monospace;
+  /* Snowdin pairing: an 8-bit display face for Latin, a sturdy Thai sans behind it. */
+  --font-serif: var(--font-press-start), var(--font-plex-thai), "IBM Plex Sans Thai", monospace;
+  --font-display: var(--font-press-start), var(--font-plex-thai), "IBM Plex Sans Thai", monospace;
+  --font-serif-accent: var(--font-press-start), var(--font-plex-thai), monospace;
+  --font-pixel: var(--font-vt323), var(--font-plex-mono), monospace;
   --color-line: var(--line);
   --color-line-strong: var(--line-strong);
   --color-ink-strong: var(--ink-strong);
@@ -139,12 +138,12 @@
   --color-chart-3: var(--chart-3);
   --color-chart-4: var(--chart-4);
   --color-chart-5: var(--chart-5);
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
-  --radius-2xl: calc(var(--radius) + 6px);
-  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-xl: 0px;
+  --radius-2xl: 0px;
+  --radius-3xl: 0px;
   --color-sidebar: var(--sidebar);
   --color-sidebar-foreground: var(--sidebar-foreground);
   --color-sidebar-primary: var(--sidebar-primary);
@@ -269,23 +268,6 @@ section[id] {
 }
 
 /* Blinking serif caret for the typewriter line */
-@keyframes blink {
-  0%,
-  50% {
-    opacity: 1;
-  }
-  51%,
-  100% {
-    opacity: 0;
-  }
-}
-
-.typing-caret::after {
-  content: "|";
-  animation: blink 1s step-end infinite;
-  color: var(--primary);
-  font-weight: 400;
-}
 
 /* Stagger animation delays */
 .stagger-1 {
@@ -462,29 +444,33 @@ html.no-js main .opacity-0 {
   transform: translateY(-1px);
 }
 
-/* ─── Playroom kit: rounded labels, chunky CTAs, sticker cards ─── */
-/* Solid display ink: the accent lives in one place, not in a gradient. */
+/* ─── Editorial kit: hairlines, ink type, one flat mark ─── */
+/* ─── Snowdin kit: 8-bit boxes, snow-blue hairlines, one red soul ─── */
 .text-gradient {
   color: var(--ink-strong);
 }
+
 .hud-label {
-  font-family: var(--font-mitr), "Mitr", "Noto Sans Thai", system-ui, sans-serif;
-  font-size: 11.5px;
-  font-weight: 600;
-  letter-spacing: 0.01em;
+  font-family: var(--font-plex-mono), "IBM Plex Mono", monospace;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
   white-space: nowrap;
 }
 
 .font-display {
-  font-family: var(--font-mitr), "Mitr", "Noto Sans Thai", system-ui, sans-serif;
-  font-weight: 600;
+  font-family: var(--font-press-start), var(--font-plex-thai), "IBM Plex Sans Thai", monospace;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: 0;
 }
 
+/* Accent line: snow blue, the colour of the lights over Snowdin. */
 .serif-accent {
-  font-family: var(--font-mitr), "Mitr", "Noto Sans Thai", system-ui, sans-serif;
-  font-weight: 700;
+  font-family: var(--font-press-start), var(--font-plex-thai), "IBM Plex Sans Thai", monospace;
+  font-weight: 400;
   font-style: normal;
-  color: var(--primary);
+  color: var(--accent);
 }
 
 .invert-block {
@@ -492,105 +478,150 @@ html.no-js main .opacity-0 {
   color: var(--invert-fg);
 }
 
-/* Rounded pill CTA: mint with a hard bottom edge, presses down on hover. */
+/* Action: black body, two-pixel white frame, flips on hover. */
 .btn-hud {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  height: 3.1rem;
-  padding: 0 1.6rem;
-  border-radius: 9999px;
-  font-family: var(--font-mitr), "Mitr", "Noto Sans Thai", system-ui, sans-serif;
-  font-size: 14px;
+  height: 2.875rem;
+  padding: 0 1.15rem;
+  border-radius: 0;
+  font-family: var(--font-plex-mono), "IBM Plex Mono", monospace;
+  font-size: 13px;
   font-weight: 600;
-  letter-spacing: 0.01em;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
   white-space: nowrap;
   background: var(--invert-bg);
   color: var(--invert-fg);
-  box-shadow: 0 4px 0 color-mix(in srgb, var(--invert-bg) 55%, #000);
-  transition:
-    transform 0.18s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 0.18s cubic-bezier(0.22, 1, 0.36, 1),
-    background-color 0.18s ease;
+  border: 2px solid var(--invert-bg);
+  box-shadow: 4px 4px 0 0 rgba(0, 0, 0, 0.65);
+  transition: background-color 0.12s steps(2), color 0.12s steps(2), transform 0.08s steps(2), box-shadow 0.08s steps(2);
 }
 .btn-hud:hover {
-  transform: translateY(2px);
-  box-shadow: 0 2px 0 color-mix(in srgb, var(--invert-bg) 55%, #000);
+  background: var(--background);
+  color: var(--invert-bg);
 }
 .btn-hud:active {
-  transform: translateY(4px);
-  box-shadow: none;
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 0 rgba(0, 0, 0, 0.65);
+}
+.btn-hud:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
 }
 .btn-hud-outline {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  height: 3.1rem;
-  padding: 0 1.6rem;
-  border-radius: 9999px;
-  font-family: var(--font-mitr), "Mitr", "Noto Sans Thai", system-ui, sans-serif;
-  font-size: 14px;
+  height: 2.875rem;
+  padding: 0 1.15rem;
+  border-radius: 0;
+  font-family: var(--font-plex-mono), "IBM Plex Mono", monospace;
+  font-size: 13px;
   font-weight: 600;
-  letter-spacing: 0.01em;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
   white-space: nowrap;
-  border: 1px solid var(--border);
-  background: color-mix(in srgb, var(--card) 65%, transparent);
+  border: 2px solid var(--border);
+  background: var(--background);
   color: var(--foreground);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  transition:
-    border-color 0.18s ease,
-    background-color 0.18s ease,
-    transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: border-color 0.12s steps(2), background-color 0.12s steps(2), color 0.12s steps(2);
 }
 .btn-hud-outline:hover {
-  border-color: color-mix(in srgb, var(--primary) 55%, var(--border));
-  background: var(--card);
-  transform: translateY(-2px);
+  border-color: var(--line-strong);
+  background: var(--secondary);
+}
+.btn-hud-outline:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
 }
 
-/* Sticker card: 24px radius, hairline border, 3D bottom edge. */
+/* Box: two-pixel frame, black body, offset shadow — the battle box. */
 .hud-card {
-  border-radius: 1.5rem;
-  border: 1px solid var(--border);
+  border-radius: 0;
+  border: 2px solid var(--border);
   background: var(--card);
-  box-shadow: var(--shadow-card);
+  box-shadow: 4px 4px 0 0 rgba(0, 0, 0, 0.55);
 }
 
-/* Marquee strip (ArtCraft feature ticker). */
 .marquee {
-  overflow: hidden;
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
 }
 .marquee-track {
   display: flex;
-  width: max-content;
-  animation: marquee-scroll 32s linear infinite;
+  flex-wrap: wrap;
+  width: auto;
 }
-@keyframes marquee-scroll {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
+
+/* Section label: mono, muted, with the dialogue asterisk. */
+.section-kicker {
+  font-family: var(--font-plex-mono), "IBM Plex Mono", monospace;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: var(--muted-foreground);
+}
+.section-kicker::before {
+  content: "* ";
+  color: var(--accent);
+}
+
+/* The soul: a small red heart, the only looping motion on the page. */
+.soul {
+  width: 18px;
+  height: 18px;
+  color: var(--primary);
+  filter: drop-shadow(0 0 6px color-mix(in oklab, var(--primary) 45%, transparent));
+  animation: soul-bob 1.4s steps(2, end) infinite;
+}
+@keyframes soul-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .marquee-track {
-    animation: none;
+  .soul { animation: none; }
+}
+
+/* Numerals: tall, thin, counters. */
+.tabular {
+  font-family: var(--font-vt323), var(--font-plex-mono), monospace;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+}
+
+/* ─── Winter: square flakes drifting over every page ─── */
+@keyframes snowfall {
+  0% {
+    transform: translate3d(0, -10vh, 0);
+  }
+  100% {
+    transform: translate3d(2vw, 110vh, 0);
   }
 }
 
-/* Numbered section kicker. */
-.section-kicker {
-  font-family: var(--font-mitr), "Mitr", "Noto Sans Thai", system-ui, sans-serif;
-  font-size: 11.5px;
-  font-weight: 600;
-  letter-spacing: 0.01em;
-  color: var(--muted-foreground);
+.snowfield {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.snowfield span {
+  position: absolute;
+  top: -10vh;
+  display: block;
+  background: #e8f1fb;
+  opacity: 0.55;
+  animation: snowfall linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .snowfield {
+    display: none;
+  }
 }
 
 /* Smooth underline animation */
@@ -664,45 +695,8 @@ html.no-js main .opacity-0 {
   color: var(--foreground);
 }
 
-/* ─── Animated aurora wallpaper ─── */
-/* Fixed, behind-content layer: a faint dot grid and grain over the neutral
-   background. No drifting colour orbs, so content leads the eye. */
-.bg-aurora {
-  position: fixed;
-  inset: 0;
-  z-index: -10;
-  overflow: hidden;
-  pointer-events: none;
-}
-
-/* Dot grid over the orbs: the "playroom" texture from the reference. */
-.bg-aurora::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image: radial-gradient(
-    circle,
-    color-mix(in srgb, var(--foreground) 11%, transparent) 1px,
-    transparent 1.4px
-  );
-  background-size: 22px 22px;
-  opacity: 0.32;
-  -webkit-mask-image: radial-gradient(130% 85% at 50% 0%, black 10%, transparent 78%);
-  mask-image: radial-gradient(130% 85% at 50% 0%, black 10%, transparent 78%);
-}
-
-/* Faint grain for depth. */
-.bg-aurora::after {
-  content: "";
-  position: absolute;
-  inset: -60%;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E");
-  opacity: 0.035;
-}
-
 /* ─── Christmas decoration (Nov 1 – Jan 6, client-side) ─── */
-/* Sits in the same layer as the aurora: behind content, no layout or
-   contrast impact. Disabled under prefers-reduced-motion. */
+/* Quiet weather, not wallpaper: a few small flakes behind content, no glow. */
 .christmas {
   position: fixed;
   inset: 0;
@@ -711,42 +705,12 @@ html.no-js main .opacity-0 {
   pointer-events: none;
 }
 
-.christmas-glow {
-  position: absolute;
-  width: 44vmax;
-  height: 44vmax;
-  border-radius: 9999px;
-  animation: christmas-breathe 12s ease-in-out infinite;
-}
-
-.christmas-glow-cool {
-  left: -16vmax;
-  top: -12vmax;
-  background: radial-gradient(
-    circle at 50% 50%,
-    color-mix(in srgb, #9fc6ff 22%, transparent),
-    transparent 68%
-  );
-}
-
-.christmas-glow-warm {
-  right: -18vmax;
-  bottom: -18vmax;
-  opacity: 0.7;
-  animation-delay: -6s;
-  background: radial-gradient(
-    circle at 50% 50%,
-    color-mix(in srgb, #ffb347 18%, transparent),
-    transparent 68%
-  );
-}
-
 .christmas-flake {
   position: absolute;
   top: -8vh;
-  color: #eaf3ff;
+  color: #dfe6e0;
   line-height: 1;
-  text-shadow: 0 0 8px rgba(198, 226, 255, 0.7);
+  opacity: 0.5;
   animation-name: christmas-snow;
   animation-timing-function: linear;
   animation-iteration-count: infinite;
@@ -761,21 +725,8 @@ html.no-js main .opacity-0 {
   }
 }
 
-@keyframes christmas-breathe {
-  0%,
-  100% {
-    transform: scale(1);
-    opacity: 0.72;
-  }
-  50% {
-    transform: scale(1.1);
-    opacity: 1;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .christmas-flake,
-  .christmas-glow {
+  .christmas-flake {
     animation: none !important;
   }
   .christmas-flake {
@@ -802,22 +753,18 @@ html[data-christmas] .christmas-only {
   display: inline;
 }
 
-/* ─── Site-wide playroom normalization ─── */
-/* Kickers: sentence case, slightly bolder than body copy. */
+/* ─── Site-wide normalization ─── */
+/* Kickers: sentence case, same size as the small meta label. */
 .tracking-\[0\.3em\] {
   text-transform: none;
-  letter-spacing: 0.02em;
-  font-size: 11px;
-  font-weight: 600;
+  letter-spacing: 0.01em;
+  font-size: 12px;
+  font-weight: 500;
 }
-/* Card surfaces default to the chunky radius. Explicit rounded-* utilities
+/* Card surfaces default to the small radius. Explicit rounded-* utilities
    still win: :where() carries zero specificity. */
 main :where(.bg-card, [class*="bg-card/"]) {
   border-radius: var(--radius-lg);
-}
-/* Depth goes on surfaces that are actually card-shaped (bordered). */
-main :where(.bg-card).border {
-  box-shadow: var(--shadow-card);
 }
 
 /* Print styles for Resume layout */

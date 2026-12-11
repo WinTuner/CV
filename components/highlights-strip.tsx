@@ -95,16 +95,16 @@ const STATS = {
 	],
 } as const;
 
-/* ArtCraft-style ticker: mono stack labels with ▪ separators, duplicated for loop. */
-const MARQUEE_ITEMS = [
+/* Stack line: one static row, the way a print colophon lists its type. */
+const STACK = [
 	"Next.js",
 	"TypeScript",
 	"Agentic AI",
-	"RAG · Pathumma LLM",
+	"RAG · Pathumma",
 	"LINE Messaging API",
 	"Docker",
 	"PostgreSQL · pgvector",
-	"Open Source",
+	"Open source",
 ] as const;
 
 export function HighlightsStrip() {
@@ -114,11 +114,10 @@ export function HighlightsStrip() {
 
 	return (
 		<>
-		<div className="marquee" aria-hidden="true">
-			<ul className="marquee-track items-center">
-				{[...MARQUEE_ITEMS, ...MARQUEE_ITEMS].map((label, i) => (
-					<li key={i} className="hud-label flex items-center whitespace-nowrap px-6 py-3 text-muted-foreground">
-						<span aria-hidden="true" className="mr-6 text-primary">▪</span>
+		<div className="border-y border-border">
+			<ul className="mx-auto flex max-w-[1280px] flex-wrap items-center gap-x-5 gap-y-1.5 px-4 py-3 font-mono text-[11.5px] leading-none text-muted-foreground sm:px-6">
+				{STACK.map((label) => (
+					<li key={label} className="whitespace-nowrap">
 						{label}
 					</li>
 				))}
@@ -130,7 +129,7 @@ export function HighlightsStrip() {
 					{items.map((stat, index) => {
 						const isExternal = stat.href.startsWith("http");
 						const className =
-							"group flex flex-col gap-1.5 border-t border-border pt-5 transition-colors duration-300 hover:border-primary/50";
+							"group flex flex-col gap-1.5 border-t border-border pt-5 transition-colors duration-200 hover:border-line-strong";
 						const inner = (
 							<>
 								<span className="font-mono text-[11px] leading-none text-muted-foreground/70">

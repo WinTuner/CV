@@ -14,10 +14,10 @@ export default function BlogLoading() {
           {[...Array(3)].map((_, i) => (
             <div 
               key={i} 
-              className="rounded-xl border border-border/50 bg-card/20 p-6 sm:p-7 space-y-4 animate-pulse"
+              className="rounded-xl border border-border bg-card p-6 sm:p-7 space-y-4 animate-pulse"
             >
               <div className="flex flex-col md:flex-row gap-6">
-                <div className="w-full md:w-[240px] h-[180px] md:h-[160px] shrink-0 bg-muted rounded-xl" />
+                <div className="w-full md:w-[240px] h-[180px] md:h-[160px] shrink-0 bg-muted rounded-lg" />
                 <div className="flex-1 space-y-4">
                   <div className="flex items-center gap-3">
                     <div className="h-6 w-20 bg-muted rounded-lg" />
@@ -43,7 +43,7 @@ export default function BlogLoading() {
 
         {/* Sidebar skeleton */}
         <div className="space-y-8 hidden lg:block">
-          <div className="rounded-xl border border-border/50 bg-card/20 p-6 space-y-4 animate-pulse">
+          <div className="rounded-xl border border-border bg-card p-6 space-y-4 animate-pulse">
             <div className="h-6 w-24 bg-muted rounded-md" />
             <div className="space-y-3">
               {[...Array(5)].map((_, i) => (

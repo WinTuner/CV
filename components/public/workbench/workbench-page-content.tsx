@@ -86,11 +86,11 @@ export function WorkbenchPageContent({
     <section className="px-4 sm:px-6 py-12 sm:py-20">
       <div className="mx-auto max-w-7xl">
         <div className="mb-12 space-y-4 sm:mb-16">
-          <p className="flex flex-wrap items-center gap-3 font-mono text-xs uppercase tracking-[0.3em] text-primary">
+          <p className="flex flex-wrap items-center gap-3 section-kicker">
             {t.kicker}
             <LivePill updatedAt={wipUpdatedAt} isLive={isWipLive} label={t.live} language={language} />
           </p>
-          <h1 className="font-serif text-5xl sm:text-6xl font-medium tracking-tight">{t.title}</h1>
+          <h1 className="font-serif text-2xl sm:text-3xl font-normal tracking-tight">{t.title}</h1>
           <p className="max-w-2xl text-base sm:text-lg text-muted-foreground leading-relaxed">{t.desc}</p>
         </div>
 
@@ -104,11 +104,11 @@ export function WorkbenchPageContent({
                     href={item.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                      className="-mx-3 flex flex-col gap-4 border-t border-border/70 px-3 py-5 transition-colors duration-200 hover:bg-warm/70 sm:flex-row sm:items-center sm:justify-between"
+                      className="-mx-3 flex flex-col gap-4 border-t border-border px-3 py-5 transition-colors duration-200 hover:bg-secondary/60 sm:flex-row sm:items-center sm:justify-between"
                   >
                     <div className="flex-1 space-y-2 min-w-0">
                       <div className="flex items-center gap-3">
-                        <h2 className="font-serif text-lg font-medium tracking-tight text-foreground transition-colors duration-300 group-hover:text-primary truncate">
+                        <h2 className="truncate font-serif text-lg font-medium tracking-tight text-foreground">
                           {item.name}
                         </h2>
                         <div className="flex shrink-0 items-center gap-2 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
@@ -141,7 +141,7 @@ export function WorkbenchPageContent({
                         <span
                           className={cn(
                             "w-10 shrink-0 font-mono text-xs",
-                            item.progress >= 80 ? "text-primary" : "text-muted-foreground",
+                            item.progress >= 80 ? "text-foreground" : "text-muted-foreground",
                           )}
                         >
                           {item.progress}%
@@ -157,15 +157,15 @@ export function WorkbenchPageContent({
           </div>
 
           <div className="space-y-10">
-            <div className="border-t border-border/70 pt-6">
+            <div className="border-t border-border pt-6">
               <h3 className="mb-5 font-mono text-[11px] text-muted-foreground">{t.stats}</h3>
               <div className="grid grid-cols-2 gap-6">
                 <div className="flex flex-col gap-1">
-                  <p className="font-serif text-3xl font-medium text-foreground">{wipItems.length}</p>
+                  <p className="tabular text-4xl text-foreground">{wipItems.length}</p>
                   <p className="font-mono text-[11px] text-muted-foreground">{t.active}</p>
                 </div>
                 <div className="flex flex-col gap-1">
-                  <p className="font-serif text-3xl font-medium text-primary">
+                  <p className="tabular text-4xl text-foreground">
                     {wipItems.length > 0
                       ? `${Math.round(wipItems.reduce((a, b) => a + b.progress, 0) / wipItems.length)}%`
                       : "0%"}
@@ -175,7 +175,7 @@ export function WorkbenchPageContent({
               </div>
             </div>
 
-            <div className="border-t border-border/70 pt-6">
+            <div className="border-t border-border pt-6">
               <h3 className="mb-5 flex items-center gap-2 font-mono text-[11px] text-muted-foreground">
                 <Activity className="h-3.5 w-3.5" />
                 {t.recentActivity}
@@ -188,7 +188,7 @@ export function WorkbenchPageContent({
                   <div key={index} className="flex items-start gap-3 text-[13px]">
                     <span
                       className={cn(
-                        "mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full",
+                        "mt-[0.45rem] h-px w-3 shrink-0 bg-line-strong",
                         activity.type === "commit" && "bg-primary",
                         activity.type === "pr" && activity.prAction === "merged" && "bg-primary",
                         activity.type === "pr" && activity.prAction === "opened" && "bg-muted-foreground/60",
@@ -201,8 +201,8 @@ export function WorkbenchPageContent({
                         <div className="flex flex-wrap items-center gap-1.5 text-foreground leading-normal">
                           <span
                             className={cn(
-                              "shrink-0 font-mono text-[10px] uppercase tracking-wider",
-                              activity.prAction === "merged" ? "text-primary" : "text-muted-foreground",
+                              "shrink-0 font-mono text-[10.5px]",
+                              activity.prAction === "merged" ? "text-foreground" : "text-muted-foreground",
                             )}
                           >
                             {activity.prAction === "opened" ? (language === "th" ? "เปิด" : language === "ja" ? "オープン" : language === "zh" ? "已打开" : "OPENED") :

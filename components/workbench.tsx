@@ -55,15 +55,15 @@ export function Workbench({ wipItems: initialWipItems = [] }: { wipItems?: WipIt
 	return (
 		<section
 			id="workbench"
-			className="px-4 sm:px-6 py-20 sm:py-28 border-t border-border/60 content-visibility-auto"
+			className="px-4 sm:px-6 py-20 sm:py-28 border-t border-border content-visibility-auto"
 		>
 			<div ref={sectionRef} className="mx-auto max-w-7xl">
-				<div className={cn("mb-10 sm:mb-14 space-y-4 opacity-0", isInView && "animate-fade-in-up")}>
-					<p className="flex flex-wrap items-center gap-3 font-mono text-xs uppercase tracking-[0.3em] text-primary">
+				<div className={cn("mb-10 sm:mb-14 space-y-4")}>
+					<p className="flex flex-wrap items-center gap-3 section-kicker">
 						{t.kicker}
 						<LivePill updatedAt={updatedAt} isLive={isLive} label={t.live} language={language} />
 					</p>
-					<h2 className="font-serif text-4xl sm:text-5xl font-medium tracking-tight">
+					<h2 className="font-serif text-2xl sm:text-3xl font-normal tracking-tight">
 						{t.title}
 					</h2>
 					<p className="max-w-2xl text-base sm:text-lg text-muted-foreground leading-relaxed">
@@ -78,11 +78,11 @@ export function Workbench({ wipItems: initialWipItems = [] }: { wipItems?: WipIt
 							href={item.url}
 							target="_blank"
 							rel="noopener noreferrer"
-							className="-mx-3 flex flex-col gap-4 border-t border-border/70 px-3 py-5 transition-colors duration-200 hover:bg-warm/70 sm:flex-row sm:items-center sm:justify-between"
+							className="-mx-3 flex flex-col gap-4 border-t border-border px-3 py-5 transition-colors duration-200 hover:bg-warm/70 sm:flex-row sm:items-center sm:justify-between"
 						>
 								<div className="flex-1 space-y-2 min-w-0">
 									<div className="flex items-center gap-3">
-										<h3 className="font-serif text-lg font-medium tracking-tight text-foreground transition-colors duration-300 group-hover:text-primary truncate">
+										<h3 className="font-serif text-lg font-medium tracking-tight text-foreground transition-colors duration-300  truncate">
 											{item.name}
 										</h3>
 										<div className="flex shrink-0 items-center gap-2 opacity-0 transition-opacity duration-300 group-hover:opacity-100">

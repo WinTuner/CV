@@ -2,18 +2,17 @@ import type React from "react";
 import { Suspense } from "react";
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
-import { Geist, Geist_Mono, Mitr } from "next/font/google";
+import { IBM_Plex_Mono, IBM_Plex_Sans_Thai, Press_Start_2P, VT323 } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { ThemeProvider } from "@/components/theme-provider";
 import { LanguageProvider } from "@/components/language-provider";
-import { AnimatedBackground } from "@/components/animated-background";
-import { ChristmasLayer } from "@/components/christmas-layer";
 import { RouteProgress } from "@/components/route-progress";
 import { SmoothScroll } from "@/components/smooth-scroll";
 import { ScrollProgress } from "@/components/scroll-progress";
 import { BackToTop } from "@/components/back-to-top";
 import { EasterEgg } from "@/components/easter-egg";
+import { Snowfield } from "@/components/snowfield";
 import "./globals.css";
 import { SITE_URL } from "@/lib/site";
 import { absoluteImg, CLOUDINARY_CLOUD_NAME } from "@/lib/images";
@@ -26,23 +25,29 @@ const SKIP_LINK_LABEL = {
 	zh: "跳到主要内容",
 } as const;
 
-// Configure fonts with proper options
-const geist = Geist({
+// Snowdin pair: an 8-bit display face for Latin, a sturdy Thai sans behind it.
+const pressStart = Press_Start_2P({
 	subsets: ["latin"],
-	variable: "--font-geist",
+	variable: "--font-press-start",
+	weight: "400",
 	display: "swap",
 });
-const geistMono = Geist_Mono({
-	subsets: ["latin"],
-	variable: "--font-geist-mono",
-	display: "swap",
-});
-// Single rounded display family for headings, labels and the watermark:
-// Mitr covers Latin + Thai, which the site's four languages need.
-const mitr = Mitr({
-	subsets: ["latin", "thai"],
-	variable: "--font-mitr",
+const plexThai = IBM_Plex_Sans_Thai({
+	subsets: ["thai", "latin"],
+	variable: "--font-plex-thai",
 	weight: ["400", "500", "600", "700"],
+	display: "swap",
+});
+const plexMono = IBM_Plex_Mono({
+	subsets: ["latin"],
+	variable: "--font-plex-mono",
+	weight: ["400", "500", "600"],
+	display: "swap",
+});
+const vt323 = VT323({
+	subsets: ["latin"],
+	variable: "--font-vt323",
+	weight: "400",
 	display: "swap",
 });
 
@@ -52,8 +57,8 @@ export const viewport: Viewport = {
 	viewportFit: "cover",
 	// Color the mobile browser chrome (address bar) to match each theme.
 	themeColor: [
-		{ media: "(prefers-color-scheme: light)", color: "#f7f3ff" },
-		{ media: "(prefers-color-scheme: dark)", color: "#0c0816" },
+		{ media: "(prefers-color-scheme: light)", color: "#f4f2ec" },
+		{ media: "(prefers-color-scheme: dark)", color: "#05060a" },
 	],
 };
 
@@ -174,7 +179,7 @@ export default async function RootLayout({
 			lang={initialLanguage}
 			suppressHydrationWarning
 			data-scroll-behavior="smooth"
-			className={`${geist.variable} ${geistMono.variable} ${mitr.variable} no-js`}
+			className={`${pressStart.variable} ${plexThai.variable} ${plexMono.variable} ${vt323.variable} no-js`}
 		>
 			<body className="font-sans antialiased">
 				{/* Photos load straight from the Cloudinary CDN (see
@@ -183,9 +188,7 @@ export default async function RootLayout({
 				{CLOUDINARY_CLOUD_NAME ? (
 					<link rel="preconnect" href="https://res.cloudinary.com" />
 				) : null}
-				<AnimatedBackground />
-				<ChristmasLayer />
-				{/*
+					{/*
 					Removes `no-js` as soon as the HTML is parsed. Until then the
 					`html.no-js` CSS override keeps below-the-fold content visible
 					instead of gated behind `opacity-0` entrance animations, so a slow
@@ -218,7 +221,8 @@ export default async function RootLayout({
 						{/* No route-fade wrapper here by design: an opacity-0-start
 							animation on this tree delayed LCP by ~740ms in lab. */}
 						{children}
-						<ScrollProgress />
+						<Snowfield />
+			<ScrollProgress />
 						<BackToTop />
 						<EasterEgg />
 					</LanguageProvider>

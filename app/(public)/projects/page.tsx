@@ -65,9 +65,9 @@ function ProjectsSkeleton() {
         {/* Skeleton Projects Grid */}
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {/* Highlight card (spans 2 columns on desktop) */}
-          <div className="sm:col-span-2 lg:col-span-2 h-72 bg-muted/60 animate-pulse rounded-xl" />
+          <div className="sm:col-span-2 lg:col-span-2 h-72 bg-muted/60 animate-pulse rounded-lg" />
           {[1, 2, 3, 4].map((n) => (
-            <div key={n} className="h-72 bg-muted/40 animate-pulse rounded-xl" />
+            <div key={n} className="h-72 bg-muted/40 animate-pulse rounded-lg" />
           ))}
         </div>
       </div>

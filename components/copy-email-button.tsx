@@ -62,12 +62,12 @@ export function CopyEmailButton({
 			title={copied ? copiedLabel : copyLabel}
 			aria-label={copied ? copiedLabel : copyLabel}
 			className={cn(
-				"inline-flex items-center justify-center text-muted-foreground transition-colors duration-300 hover:text-primary",
+				"inline-flex items-center justify-center text-muted-foreground transition-colors duration-300 hover:text-foreground",
 				className,
 			)}
 		>
 			{copied ? (
-				<Check className={cn(iconClassName, "text-primary")} aria-hidden="true" />
+				<Check className={cn(iconClassName, "text-foreground")} aria-hidden="true" />
 			) : (
 				<Copy className={iconClassName} aria-hidden="true" />
 			)}

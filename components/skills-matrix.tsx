@@ -169,15 +169,14 @@ export function SkillsMatrix() {
 				<div className="mb-12 sm:mb-16 space-y-4">
 					<p
 						className={cn(
-							"font-mono text-xs uppercase tracking-[0.3em] text-primary opacity-0",
-							isInView && "animate-fade-in-up",
+							"section-kicker"
 						)}
 					>
 						{t.kicker}
 					</p>
 					<h2
 						className={cn(
-							"font-serif text-4xl sm:text-5xl font-medium tracking-tight opacity-0",
+							"font-serif text-2xl sm:text-3xl font-normal tracking-tight",
 							isInView && "animate-fade-in-up stagger-1",
 						)}
 					>
@@ -185,7 +184,7 @@ export function SkillsMatrix() {
 					</h2>
 					<p
 						className={cn(
-							"max-w-2xl text-base sm:text-lg text-muted-foreground leading-relaxed opacity-0",
+							"max-w-2xl text-base sm:text-lg text-muted-foreground leading-relaxed",
 							isInView && "animate-fade-in-up stagger-2",
 						)}
 					>
@@ -199,19 +198,23 @@ export function SkillsMatrix() {
 							<div
 								key={skill.category}
 								className={cn(
-									"group grid gap-2 py-6 sm:grid-cols-[220px_1fr] sm:gap-8",
-									index > 0 && "border-t border-border/70",
+									"grid gap-2 py-6 sm:grid-cols-[200px_1fr] sm:gap-10",
+									index > 0 && "border-t border-border",
 								)}
 							>
-								<h3 className="flex items-baseline gap-3 font-serif text-lg font-medium">
-									<span className="font-mono text-[10px] text-muted-foreground/50">
-										{String(index + 1).padStart(2, "0")}
-									</span>
+								<h3 className="font-serif text-lg font-medium leading-snug">
 									{skill.category}
 								</h3>
-								<p className="text-sm leading-relaxed text-muted-foreground">
-									{skill.items.join(" · ")}
-								</p>
+								<ul className="flex flex-wrap gap-y-1.5">
+									{skill.items.map((item) => (
+										<li
+											key={item}
+											className="text-[13.5px] leading-relaxed text-muted-foreground after:mx-2 after:text-line-strong after:content-['/'] last:after:hidden"
+										>
+											{item}
+										</li>
+									))}
+								</ul>
 							</div>
 						);
 					})}

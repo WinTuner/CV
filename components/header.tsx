@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import dynamic from "next/dynamic";
 import { cn } from "@/lib/utils";
 import { GithubIcon, LinkedinIcon } from "./social-icons";
-import { Gamepad2 } from "lucide-react";
+import { Gamepad2, ArrowUpRight } from "lucide-react";
 import { LanguageToggle } from "./language-toggle";
 import { useLanguage } from "./language-provider";
 import { localePath, stripLocalePath } from "@/constants/languages";
@@ -116,20 +116,17 @@ export function Header() {
 		{ en: "Hire me", th: "จ้างงาน", ja: "採用", zh: "聘用" }[language] ?? "Hire me";
 
 	return (
-		<header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5 print:hidden">
-			<div
-				className={cn(
-					"mx-auto max-w-[1280px] border border-border/70 bg-card/85 backdrop-blur-lg transition-[border-radius,box-shadow] duration-300 ease-out",
-					isMobileMenuOpen ? "rounded-[1.6rem]" : "rounded-full",
-					isScrolled
-						? "shadow-[0_10px_30px_-18px_rgba(0,0,0,0.7)]"
-						: "shadow-[0_8px_24px_-20px_rgba(0,0,0,0.6)]",
-				)}
-			>
-				<div className="flex h-14 items-center justify-between gap-2 px-2 sm:px-3">
+		<header
+			className={cn(
+				"fixed inset-x-0 top-0 z-50 border-b-2 border-border transition-colors duration-200 print:hidden",
+				isScrolled ? "bg-background/95 backdrop-blur-md" : "bg-background/80 backdrop-blur-sm",
+			)}
+		>
+			<div className="mx-auto max-w-[1280px] px-4 sm:px-6">
+				<div className="flex h-14 items-center justify-between gap-4">
 					<Link
 						href={withLocale("/")}
-						className="flex shrink-0 items-center rounded-full px-2 py-1.5 transition-colors hover:bg-secondary/70 sm:px-3"
+						className="flex shrink-0 items-center"
 						onClick={() => {
 							const now = Date.now();
 							const clicks = logoClicksRef.current;
@@ -143,26 +140,23 @@ export function Header() {
 						}}
 						aria-label="WinTuner — home"
 					>
-						<span className="font-display text-[15px] font-bold tracking-tight whitespace-nowrap">
-							WIN
-							<span className="ml-1 rounded-full bg-invert-bg px-2 py-0.5 text-invert-fg">
-								TUNER
-							</span>
+						<span className="font-display text-[10.5px] leading-none whitespace-nowrap">
+							WIN<span className="text-muted-foreground">TUNER</span>
 						</span>
 					</Link>
 
 					{/* Desktop Navigation */}
-					<nav aria-label="Main" className="hidden min-w-0 items-center gap-1 lg:flex">
+					<nav aria-label="Main" className="hidden min-w-0 items-center gap-5 lg:flex">
 						{navItems.map((item) => (
 							<Link
 								key={item.href}
 								href={withLocale(item.href)}
 								aria-current={isActive(item.href) ? "page" : undefined}
 								className={cn(
-									"hud-label rounded-full px-3.5 py-2 transition-colors duration-200",
+									"relative py-1 font-mono text-[12.5px] uppercase tracking-[0.06em] transition-colors duration-200",
 									isActive(item.href)
-										? "bg-secondary text-foreground"
-										: "text-muted-foreground hover:bg-secondary/60 hover:text-foreground",
+										? "text-foreground after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:bg-primary"
+										: "text-muted-foreground hover:text-foreground",
 								)}
 							>
 								{item.label[language]}
@@ -170,8 +164,8 @@ export function Header() {
 						))}
 					</nav>
 
-					<div className="flex shrink-0 items-center gap-1">
-						<div className="hidden items-center gap-0.5 md:flex">
+					<div className="flex shrink-0 items-center gap-2">
+						<div className="hidden items-center gap-3 md:flex">
 							{socialLinks.map((link) => (
 								<a
 									key={link.label}
@@ -180,12 +174,12 @@ export function Header() {
 									rel="noopener noreferrer"
 									aria-label={link.label}
 									title={link.label}
-									className="flex h-9 w-9 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
+									className="flex h-8 w-8 items-center justify-center text-muted-foreground transition-colors hover:text-foreground"
 								>
 									<link.icon className="h-4 w-4" />
 								</a>
 							))}
-							<div className="flex items-center px-0.5">
+							<div className="flex items-center">
 								<CommandPalette />
 							</div>
 							<div className="flex items-center">
@@ -193,9 +187,10 @@ export function Header() {
 							</div>
 							<Link
 								href={withLocale("/#connect")}
-								className="ml-1 hidden h-9 items-center justify-center gap-2 rounded-full bg-invert-bg px-4 font-display text-[13px] font-semibold text-invert-fg transition-transform hover:-translate-y-0.5 sm:inline-flex"
+								className="ml-2 hidden items-center gap-1.5 border-b-2 border-line-strong pb-0.5 font-mono text-[12px] uppercase tracking-[0.06em] text-foreground transition-colors hover:border-primary sm:inline-flex"
 							>
 								{ctaLabel}
+								<ArrowUpRight className="h-3.5 w-3.5" />
 							</Link>
 						</div>
 						<div className="flex items-center md:hidden">
@@ -204,7 +199,7 @@ export function Header() {
 						<button
 							ref={menuToggleRef}
 							onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-							className="flex h-10 w-10 items-center justify-center rounded-full border border-border/70 text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground lg:hidden"
+							className="flex h-9 w-9 items-center justify-center text-muted-foreground transition-colors hover:text-foreground lg:hidden"
 							aria-label="Toggle menu"
 							aria-expanded={isMobileMenuOpen}
 							aria-controls="mobile-menu"
@@ -212,19 +207,19 @@ export function Header() {
 							<div className="flex w-5 flex-col gap-1.5">
 								<span
 									className={cn(
-										"h-0.5 rounded-full bg-current transition-all duration-300 origin-center",
+										"h-0.5 bg-current transition-all duration-300 origin-center",
 										isMobileMenuOpen ? "w-5 translate-y-1 rotate-45" : "w-5",
 									)}
 								/>
 								<span
 									className={cn(
-										"h-0.5 rounded-full bg-current transition-all duration-300",
+										"h-0.5 bg-current transition-all duration-300",
 										isMobileMenuOpen && "opacity-0 translate-x-2",
 									)}
 								/>
 								<span
 									className={cn(
-										"h-0.5 rounded-full bg-current transition-all duration-300 origin-center",
+										"h-0.5 bg-current transition-all duration-300 origin-center",
 										isMobileMenuOpen ? "w-5 -translate-y-1 -rotate-45" : "w-5",
 									)}
 								/>
@@ -239,14 +234,14 @@ export function Header() {
 					className={cn(
 						"grid overflow-hidden transition-all duration-300 ease-in-out lg:hidden",
 						isMobileMenuOpen
-							? "grid-rows-[1fr] opacity-100 border-t border-border/60"
-							: "grid-rows-[0fr] opacity-0",
+							? "grid-rows-[1fr] opacity-100 border-t border-border"
+							: "grid-rows-[0fr]",
 					)}
 				>
 					<div className="overflow-hidden">
 						{/* Safe-area padding lives on the collapsible content (clipped when closed),
 							so phones with gesture bars / home indicators never hide the last row. */}
-						<div ref={mobileMenuRef} className="flex flex-col gap-1 px-3 pt-3 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
+						<div ref={mobileMenuRef} className="flex flex-col divide-y divide-border/70 pt-1 pb-[max(1rem,env(safe-area-inset-bottom))]">
 							{navItems.map((item, index) => (
 								<Link
 									key={item.href}
@@ -255,17 +250,17 @@ export function Header() {
 									ref={index === 0 ? firstMenuLinkRef : undefined}
 									data-menu-inside="true"
 									className={cn(
-										"hud-label flex items-center gap-3 rounded-full px-4 py-3 transition-colors duration-200",
+										"flex items-center gap-3 py-3 font-mono text-[13px] uppercase tracking-[0.06em] transition-colors duration-200",
 										isActive(item.href)
-											? "bg-secondary text-foreground"
-											: "text-muted-foreground hover:bg-secondary/50 hover:text-foreground",
+											? "text-foreground"
+											: "text-muted-foreground hover:text-foreground",
 									)}
 								>
 									{item.label[language]}
 								</Link>
 							))}
 
-							<div className="mt-3 flex flex-wrap items-center gap-2 border-t border-border/60 pt-4 px-1">
+							<div className="mt-3 flex flex-wrap items-center gap-3 pt-4">
 								<CommandPalette />
 								{socialLinks.map((link) => (
 									<a
@@ -274,7 +269,7 @@ export function Header() {
 										target="_blank"
 										rel="noopener noreferrer"
 										aria-label={link.label}
-										className="flex h-10 w-10 items-center justify-center rounded-full border border-border/70 text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
+										className="flex h-9 w-9 items-center justify-center text-muted-foreground transition-colors hover:text-foreground"
 									>
 										<link.icon className="h-4 w-4" />
 									</a>
@@ -282,9 +277,10 @@ export function Header() {
 								<Link
 									href={withLocale("/#connect")}
 									onClick={() => setIsMobileMenuOpen(false)}
-									className="ml-auto inline-flex h-10 items-center rounded-full bg-invert-bg px-5 font-display text-[13px] font-semibold text-invert-fg"
+									className="ml-auto inline-flex h-9 items-center gap-1.5 border-b border-line-strong pb-0.5 text-[13px] font-medium text-foreground"
 								>
 									{ctaLabel}
+									<ArrowUpRight className="h-3.5 w-3.5" />
 								</Link>
 							</div>
 						</div>

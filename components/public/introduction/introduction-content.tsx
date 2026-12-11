@@ -54,7 +54,7 @@ export function IntroductionContent() {
 				<div className="mx-auto max-w-4xl">
 					<div className="space-y-6">
 						<div className="space-y-3">
-							<p className="font-mono text-xs uppercase tracking-[0.3em] text-primary">
+							<p className="section-kicker">
 								{t.pageLabel}
 							</p>
 							<h1 className="font-serif text-4xl font-medium tracking-tight sm:text-5xl lg:text-6xl text-balance">
@@ -65,18 +65,18 @@ export function IntroductionContent() {
 							</p>
 						</div>
 
-						<div className="flex flex-wrap items-center gap-x-6 gap-y-3 font-mono text-xs">
+						<div className="flex flex-wrap items-center gap-x-6 gap-y-3 text-[13px]">
 							<a
 								href={CONTACT_MAILTO}
-								className="group inline-flex items-center gap-2 text-muted-foreground transition-colors hover:text-primary"
+								className="group inline-flex items-center gap-2 text-muted-foreground transition-colors hover:text-foreground"
 							>
-								<Mail className="h-3.5 w-3.5 text-primary" />
+								<Mail className="h-3.5 w-3.5" />
 								<span className="underline-animate">{CONTACT_EMAIL}</span>
 							</a>
 							<div className="flex flex-wrap items-center gap-6" data-pdf-ignore>
 								<button
 									onClick={() => window.print()}
-									className="inline-flex items-center gap-2 text-primary transition-colors hover:text-foreground print:hidden cursor-pointer"
+									className="inline-flex items-center gap-2 text-muted-foreground transition-colors hover:text-foreground print:hidden cursor-pointer"
 								>
 									<Briefcase className="h-3.5 w-3.5" />
 									{language === "th"
@@ -101,10 +101,10 @@ export function IntroductionContent() {
 				{/* 1. Professional Experience */}
 				<section id="experience" className="space-y-12 content-visibility-auto">
 					<div className="space-y-3">
-						<p className="font-mono text-xs uppercase tracking-[0.3em] text-primary">
+						<p className="section-kicker">
 							{t.sectionProf}
 						</p>
-						<h2 className="font-serif text-3xl font-medium tracking-tight sm:text-4xl">
+						<h2 className="tabular text-4xl tracking-tight sm:text-4xl">
 							{t.headingExp}
 						</h2>
 					</div>
@@ -115,7 +115,7 @@ export function IntroductionContent() {
 								keyof typeof t.categories
 							>
 						).map((cat) => (
-							<div key={cat} className="space-y-6 border-t border-border/70 pt-6">
+							<div key={cat} className="space-y-6 border-t border-border pt-6">
 								<h3 className="flex items-center gap-2 font-mono text-[11px] text-muted-foreground">
 									{cat === "production" && <Rocket className="h-3.5 w-3.5" />}
 									{cat === "competition" && <Trophy className="h-3.5 w-3.5" />}
@@ -129,11 +129,11 @@ export function IntroductionContent() {
 									{professionalExperience[language][cat].map((proj) => (
 										<article
 											key={proj.name}
-											className="group relative border-t border-border/60 pt-5"
+											className="group relative border-t border-border pt-5"
 										>
 											<div className="space-y-4">
 												<div className="flex items-start justify-between">
-													<h4 className="font-serif text-lg font-medium group-hover:text-primary transition-colors">
+													<h4 className="font-serif text-lg font-medium transition-colors group-hover:text-foreground">
 														{proj.name}
 													</h4>
 												{"url" in proj && (proj as { url?: string }).url && (
@@ -158,7 +158,7 @@ export function IntroductionContent() {
 														type="button"
 														onClick={() => setActiveImage((proj as { image?: string }).image!)}
 														aria-label={`${t.expandImage}: ${proj.name}`}
-														className="w-full h-[160px] overflow-hidden rounded-lg border border-border/50 cursor-zoom-in relative group p-0 text-left"
+														className="w-full h-[160px] overflow-hidden rounded-md border border-border cursor-zoom-in relative group p-0 text-left"
 													>
 														<Image
 															src={(proj as { image?: string }).image!}
@@ -166,14 +166,8 @@ export function IntroductionContent() {
 															width={800}
 															height={450}
 															sizes="(max-width: 768px) 100vw, 400px"
-															className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+															className="h-full w-full object-cover"
 														/>
-														<div className="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-															<span className="bg-background/85 text-foreground text-[10px] font-mono px-2.5 py-1.5 rounded-full border border-border/50 backdrop-blur-sm flex items-center gap-1.5 animate-scale-in">
-																<span className="w-1.5 h-1.5 rounded-full bg-primary" />
-																{t.expandHint}
-															</span>
-														</div>
 													</button>
 												)}
 
@@ -227,16 +221,16 @@ export function IntroductionContent() {
 				{/* 2. Self-Development */}
 				<section className="space-y-12 content-visibility-auto">
 					<div className="space-y-3">
-						<p className="font-mono text-xs uppercase tracking-[0.3em] text-primary">
+						<p className="section-kicker">
 							{t.sectionSelf}
 						</p>
-						<h2 className="font-serif text-3xl font-medium tracking-tight sm:text-4xl">
+						<h2 className="tabular text-4xl tracking-tight sm:text-4xl">
 							{t.headingSelf}
 						</h2>
 					</div>
 
 					<div className="grid gap-12 md:grid-cols-2">
-						<div className="space-y-6 border-t border-border/70 pt-6">
+						<div className="space-y-6 border-t border-border pt-6">
 							<h3 className="flex items-center gap-2 font-mono text-[11px] text-muted-foreground">
 								<Award className="h-3.5 w-3.5" />
 								{t.certLabel}
@@ -256,7 +250,7 @@ export function IntroductionContent() {
 												type="button"
 												onClick={() => setActiveImage(cert.image)}
 												aria-label={`Expand certificate: ${cert.name}`}
-												className="mt-2 w-full h-[120px] overflow-hidden rounded-lg border border-border/50 max-w-[200px] cursor-zoom-in relative group p-0 text-left"
+												className="mt-2 w-full h-[120px] overflow-hidden rounded-md border border-border max-w-[200px] cursor-zoom-in relative group p-0 text-left"
 											>
 												<Image
 													src={cert.image}
@@ -264,10 +258,10 @@ export function IntroductionContent() {
 													width={400}
 													height={240}
 													sizes="200px"
-													className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+													className="h-full w-full object-cover"
 												/>
 												<div className="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-													<span className="bg-background/85 text-[8px] font-mono px-2 py-1 rounded-full border border-border/50 backdrop-blur-sm flex items-center gap-1 animate-scale-in">
+													<span className="bg-background/85 text-[8px] font-mono px-2 py-1 rounded-full border border-border backdrop-blur-sm flex items-center gap-1 animate-scale-in">
 														<span className="w-1.5 h-1.5 rounded-full bg-primary" />
 														{t.expandLabel}
 													</span>
@@ -278,7 +272,7 @@ export function IntroductionContent() {
 								))}
 							</ul>
 						</div>
-						<div className="space-y-6 border-t border-border/70 pt-6">
+						<div className="space-y-6 border-t border-border pt-6">
 							<h3 className="flex items-center gap-2 font-mono text-[11px] text-muted-foreground">
 								<Lightbulb className="h-3.5 w-3.5" />
 								{t.workshopLabel}
@@ -303,10 +297,10 @@ export function IntroductionContent() {
 				{/* 3. Awards */}
 				<section className="space-y-12 content-visibility-auto">
 					<div className="space-y-3">
-						<p className="font-mono text-xs uppercase tracking-[0.3em] text-primary">
+						<p className="section-kicker">
 							{t.sectionAwards}
 						</p>
-						<h2 className="font-serif text-3xl font-medium tracking-tight sm:text-4xl text-balance">
+						<h2 className="tabular text-4xl tracking-tight sm:text-4xl text-balance">
 							{t.headingAwards}
 						</h2>
 					</div>
@@ -314,13 +308,13 @@ export function IntroductionContent() {
 						{awards[language].competitions.map((comp) => (
 							<div
 								key={comp.name}
-								className="flex flex-col gap-4 border-t border-border/70 pt-5"
+								className="flex flex-col gap-4 border-t border-border pt-5"
 							>
 								<div className="flex items-start gap-3">
-									<Trophy className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+									<Trophy className="mt-0.5 h-4 w-4 shrink-0 text-faint" />
 									<div>
 										<h4 className="font-serif text-lg font-medium">{comp.name}</h4>
-										<p className="text-xs text-primary font-mono">
+										<p className="font-mono text-[11px] text-faint">
 											{comp.rank}
 										</p>
 										<p className="text-xs text-muted-foreground">
@@ -341,14 +335,8 @@ export function IntroductionContent() {
 											width={800}
 											height={450}
 											sizes="(max-width: 768px) 100vw, 500px"
-											className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+											className="w-full h-full object-cover"
 										/>
-										<div className="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-											<span className="bg-background/85 text-foreground text-[10px] font-mono px-2.5 py-1.5 rounded-full border border-border/50 backdrop-blur-sm flex items-center gap-1.5 animate-scale-in">
-												<span className="w-1.5 h-1.5 rounded-full bg-primary" />
-												{t.expandHint}
-											</span>
-										</div>
 									</button>
 								)}
 							</div>
@@ -356,7 +344,7 @@ export function IntroductionContent() {
 						{awards[language].honors.map((hon) => (
 							<div
 								key={hon.name}
-								className="flex items-start gap-3 border-t border-border/70 pt-5"
+								className="flex items-start gap-3 border-t border-border pt-5"
 							>
 								<Award className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground" />
 								<div>
@@ -376,10 +364,10 @@ export function IntroductionContent() {
 				{/* 4. Leadership & Volunteer */}
 				<section className="space-y-12 content-visibility-auto">
 					<div className="space-y-3">
-						<p className="font-mono text-xs uppercase tracking-[0.3em] text-primary">
+						<p className="section-kicker">
 							{t.sectionLead}
 						</p>
-						<h2 className="font-serif text-3xl font-medium tracking-tight sm:text-4xl">
+						<h2 className="tabular text-4xl tracking-tight sm:text-4xl">
 							{t.headingLead}
 						</h2>
 					</div>
@@ -387,7 +375,7 @@ export function IntroductionContent() {
 						{leadership[language].map((item) => (
 							<article
 								key={item.title}
-								className="border-t border-border/70 pt-6"
+								className="border-t border-border pt-6"
 							>
 								<div className="flex flex-col md:flex-row md:items-start justify-between gap-6">
 									<div className="space-y-4 max-w-2xl">
@@ -396,7 +384,7 @@ export function IntroductionContent() {
 												{item.period}
 											</span>
 											<h3 className="font-serif text-xl font-medium">{item.title}</h3>
-											<p className="text-sm text-primary">{item.role}</p>
+											<p className="text-sm text-muted-foreground">{item.role}</p>
 										</div>
 										<p className="text-muted-foreground leading-relaxed">
 											{item.description}
@@ -406,7 +394,7 @@ export function IntroductionContent() {
 												type="button"
 												onClick={() => setActiveImage(item.image)}
 												aria-label={`${t.expandImage}: ${item.title}`}
-												className="mt-4 w-full h-[300px] overflow-hidden rounded-md border border-border/50 max-w-md cursor-zoom-in relative group p-0 text-left"
+												className="mt-4 w-full h-[300px] overflow-hidden rounded-md border border-border max-w-md cursor-zoom-in relative group p-0 text-left"
 											>
 												<Image
 													src={item.image}
@@ -414,14 +402,8 @@ export function IntroductionContent() {
 													width={896}
 													height={600}
 													sizes="(max-width: 768px) 100vw, 448px"
-													className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+													className="h-full w-full object-cover"
 												/>
-												<div className="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-													<span className="bg-background/85 text-foreground text-[10px] font-mono px-2.5 py-1.5 rounded-full border border-border/50 backdrop-blur-sm flex items-center gap-1.5 animate-scale-in">
-														<span className="w-1.5 h-1.5 rounded-full bg-primary" />
-														{t.expandHint}
-													</span>
-												</div>
 											</button>
 										)}
 									</div>
@@ -442,7 +424,7 @@ export function IntroductionContent() {
 				</section>
 
 				{/* Education & Other */}
-				<section className="pt-12 grid gap-12 md:grid-cols-2 border-t border-border/30 content-visibility-auto">
+				<section className="pt-12 grid gap-12 md:grid-cols-2 border-t border-border content-visibility-auto">
 					<div className="space-y-8">
 						<h3 className="font-serif text-2xl font-medium flex items-center gap-3">
 							<GraduationCap className="h-5 w-5 text-muted-foreground" />
@@ -452,11 +434,11 @@ export function IntroductionContent() {
 							{education[language].map((item) => (
 								<div
 									key={item.school}
-									className="space-y-2 relative pl-6 before:absolute before:left-0 before:top-2 before:h-2 before:w-2 before:rounded-full before:bg-primary"
+									className="space-y-2 relative pl-6 before:absolute before:left-0 before:top-[0.55rem] before:h-px before:w-3 before:bg-line-strong"
 								>
 									<div className="flex justify-between items-start gap-4">
 										<h4 className="font-bold text-sm">{item.school}</h4>
-										<span className="font-mono text-[10px] text-primary shrink-0">
+										<span className="font-mono text-[11px] text-faint shrink-0">
 											{item.period}
 										</span>
 									</div>
@@ -469,7 +451,7 @@ export function IntroductionContent() {
 											type="button"
 											onClick={() => setActiveImage(item.image)}
 											aria-label={`${t.expandImage}: ${item.school}`}
-											className="mt-3 w-full h-[200px] overflow-hidden rounded-md border border-border/50 max-w-sm cursor-zoom-in relative group p-0 text-left"
+											className="mt-3 w-full h-[200px] overflow-hidden rounded-md border border-border max-w-sm cursor-zoom-in relative group p-0 text-left"
 										>
 											<Image
 												src={item.image}
@@ -477,14 +459,8 @@ export function IntroductionContent() {
 												width={768}
 												height={432}
 												sizes="(max-width: 768px) 100vw, 384px"
-												className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+												className="h-full w-full object-cover"
 											/>
-											<div className="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-												<span className="bg-background/85 text-foreground text-[10px] font-mono px-2.5 py-1.5 rounded-full border border-border/50 backdrop-blur-sm flex items-center gap-1.5 animate-scale-in">
-													<span className="w-1.5 h-1.5 rounded-full bg-primary" />
-													{t.expandHint}
-												</span>
-											</div>
 										</button>
 									)}
 								</div>
@@ -510,11 +486,11 @@ export function IntroductionContent() {
 										<h4 className="font-bold text-sm">{exp.title}</h4>
 										<div className="flex shrink-0 items-center gap-2">
 											{exp.badge && (
-												<span className="rounded-full border border-primary/40 px-2 py-0.5 text-[10px] font-medium text-primary">
+												<span className="border border-border px-1.5 py-0.5 text-[10.5px] font-medium text-muted-foreground">
 													{exp.badge}
 												</span>
 											)}
-											<span className="font-mono text-[10px] text-primary">
+											<span className="font-mono text-[11px] text-faint">
 												{exp.period}
 											</span>
 										</div>
@@ -523,7 +499,7 @@ export function IntroductionContent() {
 										{exp.points.map((pt) => (
 											<li
 												key={pt}
-												className="text-xs text-muted-foreground list-disc marker:text-primary"
+												className="text-[13px] text-muted-foreground list-disc marker:text-faint"
 											>
 												{renderTextWithLinks(pt)}
 											</li>
@@ -547,7 +523,7 @@ export function IntroductionContent() {
 				>
 					<div
 						onClick={(e) => e.stopPropagation()}
-						className="relative max-w-[95vw] max-h-[95vh] rounded-lg overflow-hidden border border-border/50 bg-card/20 animate-scale-in"
+						className="relative max-w-[95vw] max-h-[95vh] rounded-lg overflow-hidden border border-border bg-card"
 					>
 						<Image
 							src={activeImage}
@@ -561,7 +537,7 @@ export function IntroductionContent() {
 						<button
 							autoFocus
 							onClick={() => setActiveImage(null)}
-							className="absolute top-4 right-4 flex h-11 w-11 items-center justify-center rounded-full border border-border/50 bg-background/80 text-foreground backdrop-blur-sm transition-colors duration-200 hover:border-primary/50 hover:text-primary"
+							className="absolute top-4 right-4 flex h-11 w-11 items-center justify-center border border-border bg-background/90 text-foreground transition-colors hover:border-line-strong"
 							aria-label="Close modal"
 						>
 							<svg

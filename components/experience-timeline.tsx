@@ -1,7 +1,5 @@
 "use client";
 
-import { cn } from "@/lib/utils";
-import { useInView } from "@/lib/use-in-view";
 import { experiences } from "@/constants/cv-data";
 import { useLanguage } from "./language-provider";
 import { renderTextWithLinks } from "@/lib/render-text-with-links";
@@ -31,23 +29,20 @@ const t = {
 
 export function ExperienceTimeline() {
 	const { language } = useLanguage();
-	const { ref: sectionRef, isInView } = useInView<HTMLDivElement>({
-		threshold: 0.08,
-	});
 	const copy = t[language];
 	const items = experiences[language];
 
 	return (
 		<section
 			id="experience"
-			className="px-4 sm:px-6 py-20 sm:py-28 border-t border-border/60 content-visibility-auto"
+			className="px-4 sm:px-6 py-20 sm:py-28 border-t border-border content-visibility-auto"
 		>
-			<div ref={sectionRef} className="mx-auto max-w-7xl">
-				<div className={cn("mb-10 sm:mb-14 space-y-4 opacity-0", isInView && "animate-fade-in-up")}>
-					<p className="font-mono text-xs uppercase tracking-[0.3em] text-primary">
+			<div className="mx-auto max-w-7xl">
+				<div className="mb-10 space-y-4 sm:mb-14">
+					<p className="section-kicker">
 						{copy.kicker}
 					</p>
-					<h2 className="font-serif text-4xl sm:text-5xl font-medium tracking-tight">
+					<h2 className="font-serif text-2xl sm:text-3xl font-normal tracking-tight">
 						{copy.title}
 					</h2>
 					<p className="max-w-2xl text-base sm:text-lg text-muted-foreground leading-relaxed">
@@ -65,14 +60,10 @@ export function ExperienceTimeline() {
 					)}
 
 					<div className="space-y-12 sm:space-y-14">
-						{items.map((exp, index) => (
+						{items.map((exp) => (
 							<article
 								key={exp.title}
-								className={cn(
-									"group relative pl-8 sm:pl-12 opacity-0",
-									isInView && "animate-fade-in-up",
-								)}
-								style={{ animationDelay: `${index * 100 + 150}ms` }}
+								className="group relative pl-8 sm:pl-12"
 							>
 								{/* Timeline dot (14px, centered on the hairline at 7px) */}
 								<span
@@ -81,11 +72,7 @@ export function ExperienceTimeline() {
 								>
 									<span
 										aria-hidden="true"
-										className="h-2 w-2 rounded-full bg-primary"
-									/>
-									<span
-										aria-hidden="true"
-										className="absolute inset-0 rounded-full border border-primary/30"
+										className="h-1.5 w-1.5 bg-line-strong"
 									/>
 								</span>
 
@@ -98,7 +85,7 @@ export function ExperienceTimeline() {
 											{exp.period}
 										</span>
 										{exp.badge && (
-											<span className="shrink-0 rounded-full border border-primary/40 px-2 py-0.5 text-[10px] font-medium text-primary">
+											<span className="shrink-0 border border-border px-1.5 py-0.5 text-[10.5px] font-medium text-muted-foreground">
 												{exp.badge}
 											</span>
 										)}

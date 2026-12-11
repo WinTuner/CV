@@ -187,12 +187,12 @@ export function DownloadResumeButton({
 			type="button"
 			onClick={handleDownload}
 			disabled={isGenerating}
-			className="group flex items-center gap-3 rounded-lg border border-border/50 bg-card/50 px-4 py-3 transition-all duration-300 hover:border-primary/50 hover:bg-card print:hidden disabled:cursor-wait disabled:opacity-60 cursor-pointer"
+			className="group flex items-center gap-3 rounded-lg border border-border bg-card px-4 py-3 transition-all duration-300 hover:border-primary/50 hover:bg-card print:hidden disabled:cursor-wait disabled:opacity-60 cursor-pointer"
 		>
 			{isGenerating ? (
-				<Loader2 className="h-4 w-4 animate-spin text-primary" />
+				<Loader2 className="h-4 w-4 animate-spin text-current" />
 			) : (
-				<FileDown className="h-4 w-4 text-primary group-hover:scale-110 transition-transform" />
+				<FileDown className="h-4 w-4 text-current" />
 			)}
 			<span className="text-sm text-muted-foreground font-semibold group-hover:text-foreground truncate">
 				{language === "th"

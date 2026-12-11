@@ -56,16 +56,16 @@ function LanguageToggleContent() {
   // For 2 languages keep compact segmented for backwards compat, for >2 use dropdown
   if (SUPPORTED_LANGUAGES.length <= 2) {
     return (
-      <div className="flex items-center rounded-lg border border-border/60 bg-card/70 p-0.5">
+      <div className="flex items-center border border-border">
         {SUPPORTED_LANGUAGES.map((lang) => (
           <button
             key={lang.code}
             type="button"
             onClick={() => handleLanguageChange(lang.code)}
             className={cn(
-              "rounded-md min-h-11 min-w-12 px-3 font-mono text-[10px] uppercase tracking-wider transition-colors",
+              "min-h-9 min-w-11 px-2.5 font-mono text-[11px] transition-colors",
               language === lang.code
-                ? "bg-primary text-primary-foreground"
+                ? "bg-invert-bg text-invert-fg"
                 : "text-muted-foreground hover:text-foreground",
             )}
             aria-label={`Switch language to ${lang.nativeLabel}`}
@@ -83,19 +83,19 @@ function LanguageToggleContent() {
       <button
         type="button"
         onClick={() => setOpen(!open)}
-        className="flex items-center gap-1.5 rounded-lg border border-border/60 bg-card/70 px-3 min-h-11 text-muted-foreground hover:text-foreground transition-colors"
+        className="flex min-h-9 items-center gap-1.5 px-1.5 text-muted-foreground transition-colors hover:text-foreground"
         aria-label={`Select language, current: ${current.nativeLabel}`}
         aria-expanded={open}
         aria-haspopup="listbox"
       >
         <Globe className="h-3.5 w-3.5" />
-        <span className="text-xs font-medium">{current.nativeLabel}</span>
+        <span className="font-mono text-[11px]">{current.code.toUpperCase()}</span>
         <ChevronDown className={cn("h-3 w-3 transition-transform", open && "rotate-180")} />
       </button>
       {open && (
         <div
           role="listbox"
-          className="absolute right-0 mt-2 min-w-[160px] rounded-lg border border-border/60 bg-card p-1 shadow-lg z-50 animate-fade-in"
+          className="absolute right-0 z-50 mt-2 min-w-[160px] rounded-md border border-border bg-card p-1 shadow-lg"
         >
           {SUPPORTED_LANGUAGES.map((lang) => (
             <button
@@ -107,7 +107,7 @@ function LanguageToggleContent() {
               className={cn(
                 "flex w-full items-center gap-2 rounded-md px-3 py-2.5 text-left text-sm transition-colors",
                 language === lang.code
-                  ? "bg-primary text-primary-foreground"
+                  ? "text-foreground"
                   : "text-muted-foreground hover:bg-secondary hover:text-foreground",
               )}
             >
@@ -115,7 +115,7 @@ function LanguageToggleContent() {
               {language === lang.code ? (
                 <Check className="h-3.5 w-3.5" />
               ) : (
-                <span className="font-mono text-[10px] uppercase opacity-60">{lang.code}</span>
+                <span className="font-mono text-[10.5px] opacity-60">{lang.code}</span>
               )}
             </button>
           ))}
@@ -127,7 +127,7 @@ function LanguageToggleContent() {
 
 export function LanguageToggle() {
   return (
-    <Suspense fallback={<div className="w-24 h-11 bg-muted animate-pulse rounded-lg" />}>
+    <Suspense fallback={<div className="w-24 h-9 rounded-md bg-secondary" />}>
       <LanguageToggleContent />
     </Suspense>
   )

@@ -50,7 +50,6 @@ export function BlogPostContent({
 	language,
 	relatedPosts,
 }: BlogPostContentProps) {
-	const [isVisible, setIsVisible] = useState(false);
 	const [copied, setCopied] = useState(false);
 	const [bookmarked, setBookmarked] = useState(false);
 	const [activeHeading, setActiveHeading] = useState<string | null>(null);
@@ -120,9 +119,6 @@ export function BlogPostContent({
 	const renderedHtml = useMemo(() => parseMarkdown(post.content), [post.content]);
 
 	useEffect(() => {
-		// eslint-disable-next-line react-hooks/set-state-in-effect -- intentional mount animation trigger
-		setIsVisible(true);
-
 		const handleScroll = () => {
 			const article = articleRef.current;
 			if (!article) return;
@@ -198,7 +194,7 @@ export function BlogPostContent({
 				<SearchParamsHandler />
 			</Suspense>
 			{/* Hero Section */}
-			<section className="relative px-4 sm:px-6 pt-28 sm:pt-32 pb-12 sm:pb-16 border-b border-border/30">
+			<section className="relative px-4 sm:px-6 pt-28 sm:pt-32 pb-12 sm:pb-16 border-b border-border">
 				<div
 					className={cn(
 						"absolute inset-0 bg-gradient-to-br opacity-30 pointer-events-none",
@@ -210,8 +206,7 @@ export function BlogPostContent({
 					<Link
 						href={localePath("/blog", language)}
 						className={cn(
-							"inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors mb-8 group opacity-0",
-							isVisible && "animate-fade-in-up",
+							"inline-flex items-center gap-2 text-[13px] text-muted-foreground hover:text-foreground transition-colors mb-8 group"
 						)}
 					>
 						<ArrowLeft className="h-4 w-4 transition-transform group-hover:-translate-x-1" />
@@ -221,12 +216,11 @@ export function BlogPostContent({
 					{/* Category & Meta */}
 					<div
 						className={cn(
-							"flex flex-wrap items-center gap-3 mb-6 opacity-0",
-							isVisible && "animate-fade-in-up",
+							"flex flex-wrap items-center gap-3 mb-6"
 						)}
 						style={{ animationDelay: "100ms" }}
 					>
-						<span className="rounded-lg border border-primary/50 bg-primary/10 px-3 py-1.5 font-mono text-xs text-primary uppercase tracking-wider">
+						<span className="border border-border px-2 py-0.5 font-mono text-[11px] text-muted-foreground">
 							{post.category}
 						</span>
 						{post.featured && (
@@ -239,8 +233,7 @@ export function BlogPostContent({
 					{/* Title */}
 					<h1
 						className={cn(
-							"text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight mb-6 opacity-0",
-							isVisible && "animate-fade-in-up",
+							"text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight mb-6"
 						)}
 						style={{ animationDelay: "150ms" }}
 					>
@@ -252,8 +245,7 @@ export function BlogPostContent({
 					{/* Excerpt */}
 					<p
 						className={cn(
-							"text-lg sm:text-xl text-muted-foreground leading-relaxed mb-8 opacity-0",
-							isVisible && "animate-fade-in-up",
+							"text-lg sm:text-xl text-muted-foreground leading-relaxed mb-8"
 						)}
 						style={{ animationDelay: "200ms" }}
 					>
@@ -263,8 +255,7 @@ export function BlogPostContent({
 					{/* Author & Meta Row */}
 					<div
 						className={cn(
-							"flex flex-wrap items-center justify-between gap-6 opacity-0",
-							isVisible && "animate-fade-in-up",
+							"flex flex-wrap items-center justify-between gap-6"
 						)}
 						style={{ animationDelay: "250ms" }}
 					>
@@ -304,15 +295,14 @@ export function BlogPostContent({
 					{/* Tags */}
 					<div
 						className={cn(
-							"flex flex-wrap gap-2 mt-6 opacity-0",
-							isVisible && "animate-fade-in-up",
+							"flex flex-wrap gap-2 mt-6"
 						)}
 						style={{ animationDelay: "300ms" }}
 					>
 						{post.tags.map((tag) => (
 							<span
 								key={tag}
-								className="rounded-md bg-secondary/60 border border-border/50 px-3 py-1 font-mono text-xs text-muted-foreground hover:text-foreground hover:border-primary/50 transition-colors cursor-pointer"
+								className="border-b border-border py-1 font-mono text-[11.5px] text-muted-foreground hover:text-foreground cursor-pointer"
 							>
 								#{tag}
 							</span>
@@ -328,8 +318,7 @@ export function BlogPostContent({
 						{/* Table of Contents */}
 						<aside
 							className={cn(
-								"hidden lg:block opacity-0",
-								isVisible && "animate-fade-in-up",
+								"hidden lg:block"
 							)}
 							style={{ animationDelay: "300ms" }}
 						>
@@ -339,18 +328,18 @@ export function BlogPostContent({
 										<List className="h-3.5 w-3.5" />
 										{t.toc}
 									</span>
-									<span className="font-mono text-[10px] text-primary">
+									<span className="font-mono text-[10.5px] text-faint">
 										{readProgress}%
 									</span>
 								</div>
-								<div className="mb-4 h-1 w-full overflow-hidden rounded-full bg-secondary">
+								<div className="mb-4 h-0.5 w-full overflow-hidden bg-secondary">
 									<div
-										className="h-full rounded-full bg-gradient-to-r from-primary to-accent transition-[width] duration-200"
+										className="h-full bg-primary transition-[width] duration-200"
 										style={{ width: `${readProgress}%` }}
 									/>
 								</div>
 								{headings.length > 0 ? (
-									<ul className="space-y-1 border-l border-border/60">
+									<ul className="space-y-1">
 										{headings.map((heading) => (
 											<li key={heading.id}>
 												<button
@@ -361,7 +350,7 @@ export function BlogPostContent({
 														"-ml-px border-l-2 py-1.5 pl-3 text-left font-mono text-[11px] leading-snug transition-all duration-200 hover:text-foreground",
 														heading.level === 2 ? "pl-3" : "pl-6",
 														activeHeading === heading.id
-															? "border-primary text-primary"
+															? "border-primary text-faint"
 															: "border-transparent text-muted-foreground",
 													)}
 												>
@@ -382,19 +371,18 @@ export function BlogPostContent({
 						<article
 							ref={articleRef}
 							className={cn(
-								"prose prose-lg max-w-none dark:prose-invert opacity-0",
+								"prose prose-lg max-w-none dark:prose-invert",
 								"prose-headings:font-semibold prose-headings:tracking-tight",
 								"prose-h2:text-2xl prose-h2:mt-12 prose-h2:mb-4 prose-h2:text-gradient",
 								"prose-h3:text-xl prose-h3:mt-8 prose-h3:mb-3",
 								"prose-p:text-muted-foreground prose-p:leading-relaxed",
-								"prose-a:text-primary prose-a:no-underline hover:prose-a:underline",
+								"prose-a:text-faint prose-a:no-underline hover:prose-a:underline",
 								"prose-strong:text-foreground prose-strong:font-semibold",
-								"prose-code:text-primary prose-code:bg-secondary/60 prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded prose-code:font-mono prose-code:text-sm prose-code:before:content-none prose-code:after:content-none",
-								"prose-pre:bg-card/80 prose-pre:border prose-pre:border-border/50 prose-pre:rounded-xl prose-pre:p-4 prose-pre:overflow-x-auto",
+								"prose-code:text-faint prose-code:bg-secondary/60 prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded prose-code:font-mono prose-code:text-sm prose-code:before:content-none prose-code:after:content-none",
+								"prose-pre:bg-card prose-pre:border prose-pre:border-border prose-pre:rounded-xl prose-pre:p-4 prose-pre:overflow-x-auto",
 								"prose-ul:text-muted-foreground prose-ol:text-muted-foreground",
-								"prose-li:marker:text-primary",
-								"prose-blockquote:border-l-primary prose-blockquote:text-muted-foreground prose-blockquote:italic",
-								isVisible && "animate-fade-in-up",
+								"prose-li:marker:text-faint",
+								"prose-blockquote:border-l-primary prose-blockquote:text-muted-foreground prose-blockquote:italic"
 							)}
 							style={{ animationDelay: "350ms" }}
 							dangerouslySetInnerHTML={{ __html: renderedHtml }}
@@ -403,8 +391,7 @@ export function BlogPostContent({
 						{/* Sticky Share Sidebar */}
 						<aside
 							className={cn(
-								"hidden lg:block opacity-0",
-								isVisible && "animate-fade-in-up",
+								"hidden lg:block"
 							)}
 							style={{ animationDelay: "400ms" }}
 						>
@@ -416,7 +403,7 @@ export function BlogPostContent({
 								<Button
 									variant="outline"
 									size="icon"
-									className="h-10 w-10 rounded-lg border-border/50 hover:border-primary/50 hover:bg-primary/10 bg-transparent"
+									className="h-10 w-10 rounded-md border-border hover:bg-secondary bg-transparent"
 									onClick={() =>
 										window.open(
 											`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(window.location.href)}`,
@@ -430,7 +417,7 @@ export function BlogPostContent({
 								<Button
 									variant="outline"
 									size="icon"
-									className="h-10 w-10 rounded-lg border-border/50 hover:border-primary/50 hover:bg-primary/10 bg-transparent"
+									className="h-10 w-10 rounded-md border-border hover:bg-secondary bg-transparent"
 									onClick={shareOnX}
 								>
 									<XIcon className="h-3.5 w-3.5" />
@@ -440,7 +427,7 @@ export function BlogPostContent({
 									variant="outline"
 									size="icon"
 									className={cn(
-										"h-10 w-10 rounded-lg border-border/50 hover:border-primary/50 hover:bg-primary/10 bg-transparent",
+										"h-10 w-10 rounded-md border-border hover:bg-secondary bg-transparent",
 										copied && "border-primary/50 bg-primary/10",
 									)}
 									onClick={handleCopyLink}
@@ -456,8 +443,8 @@ export function BlogPostContent({
 										bookmarked ? t.bookmarked : t.bookmark
 									}
 									className={cn(
-										"h-10 w-10 rounded-lg border-border/50 hover:border-primary/50 hover:bg-primary/10 bg-transparent",
-										bookmarked && "border-primary/50 bg-primary/10 text-primary",
+										"h-10 w-10 rounded-md border-border hover:bg-secondary bg-transparent",
+										bookmarked && "border-primary/50 bg-primary/10 text-faint",
 									)}
 									onClick={toggleBookmark}
 								>
@@ -473,8 +460,7 @@ export function BlogPostContent({
 					{/* Mobile Share Bar */}
 					<div
 						className={cn(
-							"lg:hidden flex items-center justify-center gap-4 mt-12 pt-8 border-t border-border/30 opacity-0",
-							isVisible && "animate-fade-in-up",
+							"lg:hidden flex items-center justify-center gap-4 mt-12 pt-8 border-t border-border"
 						)}
 						style={{ animationDelay: "450ms" }}
 					>
@@ -485,7 +471,7 @@ export function BlogPostContent({
 						<Button
 							variant="outline"
 							size="icon"
-							className="h-11 w-11 rounded-lg border-border/50 bg-transparent"
+							className="h-11 w-11 rounded-md border-border bg-transparent"
 							onClick={() =>
 								window.open(
 									`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(window.location.href)}`,
@@ -498,7 +484,7 @@ export function BlogPostContent({
 						<Button
 							variant="outline"
 							size="icon"
-							className="h-11 w-11 rounded-lg border-border/50 bg-transparent"
+							className="h-11 w-11 rounded-md border-border bg-transparent"
 							onClick={shareOnX}
 						>
 							<XIcon className="h-4 w-4" />
@@ -507,7 +493,7 @@ export function BlogPostContent({
 							variant="outline"
 							size="icon"
 							className={cn(
-								"h-11 w-11 rounded-lg border-border/50",
+								"h-11 w-11 rounded-md border-border",
 								copied && "border-primary/50 bg-primary/10",
 							)}
 							onClick={handleCopyLink}
@@ -519,8 +505,8 @@ export function BlogPostContent({
 							size="icon"
 							aria-pressed={bookmarked}
 							className={cn(
-								"h-11 w-11 rounded-lg border-border/50 bg-transparent",
-								bookmarked && "border-primary/50 bg-primary/10 text-primary",
+								"h-11 w-11 rounded-md border-border bg-transparent",
+								bookmarked && "border-primary/50 bg-primary/10 text-faint",
 							)}
 							onClick={toggleBookmark}
 						>
@@ -532,12 +518,12 @@ export function BlogPostContent({
 
 			{/* Related Posts */}
 			{relatedPosts.length > 0 && (
-				<section className="px-4 sm:px-6 py-16 sm:py-20 border-t border-border/30">
+				<section className="px-4 sm:px-6 py-16 sm:py-20 border-t border-border">
 					<div className="mx-auto max-w-4xl">
 						<div className="mb-8">
 							<h2 className="font-serif text-2xl font-medium tracking-tight sm:text-3xl">
 								{t.related}{" "}
-								<span className="text-primary">{t.reading}</span>
+								<span className="text-faint">{t.reading}</span>
 							</h2>
 						</div>
 
@@ -546,13 +532,13 @@ export function BlogPostContent({
 								<Link
 									key={relatedPost.id}
 									href={localePath(`/blog/${relatedPost.slug}`, language)}
-									className="group -mx-3 border-t border-border/70 px-3 py-5 transition-colors duration-200 hover:bg-warm/70"
+									className="group -mx-3 border-t border-border px-3 py-5 transition-colors duration-200 hover:bg-secondary/60"
 								>
 									<div>
 										<span className="mb-2 block font-mono text-xs text-muted-foreground">
 											{relatedPost.category}
 										</span>
-										<h3 className="mb-2 line-clamp-2 font-serif text-lg font-medium transition-colors duration-200 group-hover:text-primary">
+										<h3 className="mb-2 line-clamp-2 font-serif text-lg font-medium text-foreground">
 											{relatedPost.title}
 										</h3>
 										<p className="mb-4 line-clamp-2 text-sm text-muted-foreground">

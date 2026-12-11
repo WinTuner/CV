@@ -86,7 +86,7 @@ function GithubContributionsSkeleton() {
 	return (
 		<section
 			aria-hidden="true"
-			className="px-4 sm:px-6 py-20 sm:py-28 border-t border-border/60 content-visibility-auto"
+			className="px-4 sm:px-6 py-20 sm:py-28 border-t border-border content-visibility-auto"
 		>
 			<div className="mx-auto max-w-7xl">
 				<div className="mb-12 sm:mb-16 space-y-4 animate-pulse">
@@ -94,7 +94,7 @@ function GithubContributionsSkeleton() {
 					<div className="h-10 sm:h-12 w-2/3 max-w-lg bg-muted rounded-md" />
 					<div className="h-6 w-full max-w-2xl bg-muted rounded-md" />
 				</div>
-				<div className="h-72 sm:h-80 rounded-lg border border-border/70 bg-card/50 animate-pulse" />
+				<div className="h-72 sm:h-80 rounded-lg border border-border bg-card animate-pulse" />
 			</div>
 		</section>
 	);
@@ -104,7 +104,7 @@ function ProjectsSkeleton() {
 	return (
 		<section
 			aria-hidden="true"
-			className="px-4 sm:px-6 py-20 sm:py-28 border-t border-border/60 content-visibility-auto"
+			className="px-4 sm:px-6 py-20 sm:py-28 border-t border-border content-visibility-auto"
 		>
 			<div className="mx-auto max-w-7xl">
 				<div className="mb-10 sm:mb-14 space-y-4 animate-pulse">
@@ -125,7 +125,7 @@ function WorkbenchSkeleton() {
 	return (
 		<section
 			aria-hidden="true"
-			className="px-4 sm:px-6 py-20 sm:py-28 border-t border-border/60 content-visibility-auto"
+			className="px-4 sm:px-6 py-20 sm:py-28 border-t border-border content-visibility-auto"
 		>
 			<div className="mx-auto max-w-7xl">
 				<div className="mb-10 sm:mb-14 space-y-4 animate-pulse">

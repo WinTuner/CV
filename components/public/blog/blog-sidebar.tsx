@@ -6,7 +6,6 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { cn } from "@/lib/utils";
 import { Mail, Rss, Search, Tag, TrendingUp, X } from "lucide-react";
 import { Input } from "@/components/ui/input";
-import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/components/language-provider";
 import { localePath } from "@/constants/languages";
 import type { BlogPost } from "@/lib/blog-data";
@@ -230,7 +229,7 @@ export function BlogSidebar({ posts = [] }: BlogSidebarProps) {
 						placeholder={t.search}
 						value={searchValue}
 						onChange={(e) => setSearchValue(e.target.value)}
-						className="h-9 rounded-none border-0 border-b border-border bg-transparent pl-6 pr-10 font-mono text-xs shadow-none focus-visible:border-primary focus-visible:ring-0 dark:bg-transparent"
+						className="h-9 rounded-none border-0 border-b border-border bg-transparent pl-6 pr-10 font-mono text-xs shadow-none focus-visible:border-line-strong focus-visible:ring-0 dark:bg-transparent"
 					/>
 					{searchValue && (
 						<button
@@ -259,9 +258,9 @@ export function BlogSidebar({ posts = [] }: BlogSidebarProps) {
 							key={category.slug}
 							onClick={() => handleCategoryClick(category.slug)}
 							className={cn(
-								"flex min-h-10 w-full items-center justify-between border-b border-border/50 py-2 font-mono text-[13px] transition-colors duration-200",
+								"flex min-h-10 w-full items-center justify-between border-b border-border py-2 text-[13px] transition-colors duration-200",
 								activeCategory === category.slug
-									? "text-primary"
+									? "text-foreground"
 									: "text-muted-foreground hover:text-foreground",
 							)}
 						>
@@ -302,13 +301,13 @@ export function BlogSidebar({ posts = [] }: BlogSidebarProps) {
 								key={tag}
 								onClick={() => handleTagClick(tag)}
 								className={cn(
-									"font-mono text-xs transition-colors duration-200",
+									"font-mono text-[11.5px] transition-colors duration-200",
 									isActive
-										? "text-primary"
-										: "text-muted-foreground hover:text-primary",
+										? "text-foreground"
+										: "text-muted-foreground hover:text-foreground",
 								)}
 							>
-								#{tag}
+								{tag}
 							</button>
 						);
 					})}
@@ -316,7 +315,7 @@ export function BlogSidebar({ posts = [] }: BlogSidebarProps) {
 			</div>
 
 			{/* Newsletter */}
-			<div className="border-t border-border/70 pt-6">
+			<div className="border-t border-border pt-6">
 				<div className="mb-3 flex items-center gap-2">
 					<Mail className="h-3.5 w-3.5 text-muted-foreground" />
 					<h3 className="font-mono text-[11px] text-muted-foreground">
@@ -326,12 +325,12 @@ export function BlogSidebar({ posts = [] }: BlogSidebarProps) {
 				<p className="mb-4 text-sm leading-relaxed text-muted-foreground">{t.newsletterDesc}</p>
 				{subscribeState === "success" ? (
 					<div className="space-y-2">
-						<div role="status" aria-live="polite" className="border-l-2 border-primary/40 pl-3 text-xs text-primary">
+						<div role="status" aria-live="polite" className="pl-3 text-xs text-faint">
 							{t.subscribed}
 						</div>
 						<a
 							href="/feed.xml"
-							className="inline-flex items-center gap-1.5 font-mono text-[10px] text-muted-foreground transition-colors hover:text-primary"
+							className="inline-flex items-center gap-1.5 font-mono text-[10.5px] text-muted-foreground transition-colors hover:text-foreground"
 						>
 							<Rss className="h-3 w-3" />
 							{t.rss}
@@ -345,15 +344,15 @@ export function BlogSidebar({ posts = [] }: BlogSidebarProps) {
 							value={email}
 							onChange={(e) => setEmail(e.target.value)}
 							disabled={subscribeState === "sending"}
-							className="h-9 rounded-none border-0 border-b border-border bg-transparent font-mono text-xs shadow-none focus-visible:border-primary focus-visible:ring-0 dark:bg-transparent"
+							className="h-9 rounded-none border-0 border-b border-border bg-transparent font-mono text-xs shadow-none focus-visible:border-line-strong focus-visible:ring-0 dark:bg-transparent"
 						/>
-						<Button
+						<button
 							type="submit"
 							disabled={subscribeState === "sending"}
-							className="w-full rounded-none font-mono text-[11px]"
+							className="btn-hud w-full text-[13px]"
 						>
 							{subscribeState === "sending" ? t.sending : t.subscribe}
-						</Button>
+						</button>
 						{subscribeState === "error" && (
 							<p role="alert" className="text-[10px] leading-snug text-rose-400">
 								{subscribeError}
@@ -367,7 +366,7 @@ export function BlogSidebar({ posts = [] }: BlogSidebarProps) {
 			<div>
 				<a
 					href="/feed.xml"
-					className="inline-flex items-center gap-1.5 font-mono text-[11px] text-muted-foreground transition-colors duration-200 hover:text-primary"
+					className="inline-flex items-center gap-1.5 font-mono text-[11px] text-muted-foreground transition-colors duration-200 hover:text-foreground"
 				>
 					<Rss className="h-3.5 w-3.5" />
 					<span>{t.rss}</span>

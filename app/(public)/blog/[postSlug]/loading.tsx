@@ -12,7 +12,7 @@ export default function BlogPostLoading() {
         </div>
         <div className="h-12 w-full bg-muted rounded-lg" />
         <div className="h-12 w-2/3 bg-muted rounded-lg" />
-        <div className="flex items-center gap-3 pt-4 border-t border-border/40">
+        <div className="flex items-center gap-3 pt-4 border-t border-border">
           <div className="h-10 w-10 rounded-full bg-muted" />
           <div className="space-y-1">
             <div className="h-4.5 w-28 bg-muted rounded" />
@@ -23,7 +23,7 @@ export default function BlogPostLoading() {
 
       {/* Main Content Area skeleton */}
       <div className="space-y-8 animate-pulse">
-        <div className="h-[300px] w-full bg-muted rounded-xl" />
+        <div className="h-[300px] w-full bg-muted rounded-lg" />
         <div className="space-y-4">
           <div className="h-4 w-full bg-muted rounded" />
           <div className="h-4 w-full bg-muted rounded" />
