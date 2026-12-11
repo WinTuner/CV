@@ -62,8 +62,8 @@
   --card-foreground: #eef2f8;
   --popover: #0b0f16;
   --popover-foreground: #eef2f8;
-  --primary: #ff3b3b;
-  --primary-foreground: #0a0a0a;
+  --primary: #7cc4ff;
+  --primary-foreground: #05060a;
   --secondary: #131a26;
   --secondary-foreground: #d7e1ef;
   --muted: #0f1520;
@@ -83,7 +83,7 @@
   --input: #263349;
   --ring: #9ed9ff;
   --chart-1: #9ed9ff;
-  --chart-2: #ff3b3b;
+  --chart-2: #7cc4ff;
   --chart-3: #6fa8ff;
   --chart-4: #cfe0f2;
   --chart-5: #4b5f7d;
@@ -91,7 +91,7 @@
   --shadow-card-hover: none;
   --sidebar: #05060a;
   --sidebar-foreground: #eef2f8;
-  --sidebar-primary: #ff3b3b;
+  --sidebar-primary: #7cc4ff;
   --sidebar-primary-foreground: #0a0a0a;
   --sidebar-accent: #131a26;
   --sidebar-accent-foreground: #d7e1ef;
@@ -445,7 +445,7 @@ html.no-js main .opacity-0 {
 }
 
 /* ─── Editorial kit: hairlines, ink type, one flat mark ─── */
-/* ─── Snowdin kit: 8-bit boxes, snow-blue hairlines, one red soul ─── */
+/* ─── Snowdin kit: 8-bit boxes, snow-blue hairlines, one blue soul ─── */
 .text-gradient {
   color: var(--ink-strong);
 }
@@ -570,7 +570,7 @@ html.no-js main .opacity-0 {
   color: var(--accent);
 }
 
-/* The soul: a small red heart, the only looping motion on the page. */
+/* The soul: a small blue heart, the only looping motion on the page. */
 .soul {
   width: 18px;
   height: 18px;
