@@ -473,7 +473,8 @@ export async function getRepoContributors(
 			{ next: { revalidate: 3600 }, headers: githubHeaders() },
 		);
 		if (!response.ok) {
-			console.error(
+			const warn = response.status === 403 ? console.warn : console.error;
+			warn(
 				`Failed to fetch contributors for ${owner}/${repo}: ${response.status} ${response.statusText}`,
 			);
 			return cached?.data ?? [];
