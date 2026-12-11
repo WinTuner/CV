@@ -1,4 +1,4 @@
-import { AUTHOR_AVATAR, AUTHOR_NAME, MEDIUM_FEED_URL as FEED_URL } from "./site"
+import { AUTHOR_AVATAR, AUTHOR_NAME, MEDIUM_FEED_URL as FEED_URL, SITE_URL } from "./site"
 
 interface MediumPost {
   id: number
@@ -83,9 +83,14 @@ function slugFromLink(link: string, fallbackId: number) {
 }
 
 async function getMediumPosts(limit = 12): Promise<MediumPost[]> {
-  const response = await fetch(FEED_URL, { next: { revalidate: 900 } })
-  if (!response.ok) {
-    throw new Error(`Failed to fetch Medium feed: ${response.status}`)
+  // Networks that block medium.com (Thai ISPs do) get the same feed through
+  // this site's own passthrough route.
+  let response = await fetch(FEED_URL, { next: { revalidate: 900 } }).catch(() => null)
+  if (!response?.ok && !process.env.VERCEL) {
+    response = await fetch(`${SITE_URL}/api/medium`, { next: { revalidate: 900 } }).catch(() => null)
+  }
+  if (!response?.ok) {
+    throw new Error(`Failed to fetch Medium feed: ${response?.status ?? "network"}`)
   }
 
   const xml = await response.text()

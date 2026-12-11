@@ -4,7 +4,6 @@ import { Header } from "@/components/header";
 import { HeroSection } from "@/components/hero-section";
 import {
 	getGithubRepos,
-	getGithubWipItems,
 	getGithubContributions,
 } from "@/lib/github";
 import {
@@ -45,10 +44,6 @@ const ProjectsGrid = dynamic(
 	() => import("@/components/projects-grid").then((m) => m.ProjectsGrid),
 	{ ssr: true, loading: () => <ProjectsSkeleton /> },
 );
-const Workbench = dynamic(
-	() => import("@/components/workbench").then((m) => m.Workbench),
-	{ ssr: true, loading: () => <WorkbenchSkeleton /> },
-);
 const ContactSection = dynamic(
 	() => import("@/components/contact-section").then((m) => m.ContactSection),
 	{ ssr: true },
@@ -75,11 +70,6 @@ async function GithubContributionsSection() {
 async function ProjectsSection() {
 	const projects = await getGithubRepos();
 	return <ProjectsGrid projects={projects} />;
-}
-
-async function WorkbenchSection() {
-	const wipItems = await getGithubWipItems();
-	return <Workbench wipItems={wipItems} />;
 }
 
 function GithubContributionsSkeleton() {
@@ -121,26 +111,6 @@ function ProjectsSkeleton() {
 	);
 }
 
-function WorkbenchSkeleton() {
-	return (
-		<section
-			aria-hidden="true"
-			className="px-4 sm:px-6 py-20 sm:py-28 border-t border-border content-visibility-auto"
-		>
-			<div className="mx-auto max-w-7xl">
-				<div className="mb-10 sm:mb-14 space-y-4 animate-pulse">
-					<div className="h-4 w-24 bg-muted rounded-md" />
-					<div className="h-10 sm:h-12 w-2/3 max-w-lg bg-muted rounded-md" />
-				</div>
-				<div className="space-y-3 animate-pulse">
-					<div className="h-24 bg-muted/50 rounded-lg" />
-					<div className="h-24 bg-muted/40 rounded-lg" />
-					<div className="h-24 bg-muted/40 rounded-lg" />
-				</div>
-			</div>
-		</section>
-	);
-}
 
 export default async function Home() {
 	const baseUrl = SITE_URL;
@@ -173,9 +143,6 @@ export default async function Home() {
 					</Suspense>
 					<Suspense fallback={<GithubContributionsSkeleton />}>
 						<GithubContributionsSection />
-					</Suspense>
-					<Suspense fallback={<WorkbenchSkeleton />}>
-						<WorkbenchSection />
 					</Suspense>
 					<ContactSection />
 					<Footer />

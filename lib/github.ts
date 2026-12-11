@@ -139,11 +139,6 @@ interface GitHubRepo {
 	default_branch: string;
 }
 
-interface GitHubPullRequest {
-	title: string;
-	merged: boolean;
-}
-
 const API_URL = `${GITHUB_API_BASE}/users/${GITHUB_USERNAME}/repos?sort=pushed&per_page=100`;
 
 const globalForGithub = globalThis as unknown as {
@@ -177,18 +172,6 @@ const REPO_DESCRIPTIONS: Record<string, string> = {
 	"sample-boot-pubsub": "Backend Programming (MFU) event-driven session: the borrow service announces changes and other services react via pub/sub.",
 	"sample-boot-basic": "Backend Programming (MFU) starter: a simple Spring Boot application used to learn basic web service development.",
 	"asg-backend-682110174": "Assignment: Spring Data JPA domain model with relationships, H2 database, RESTful API controller, and unit tests.",
-};
-
-const WIP_DEFAULTS: Record<string, { progress: number; branch: string }> = {
-	AutoOS: { progress: 65, branch: "master" },
-	DotDoctor: { progress: 57, branch: "main" },
-	"aim4-mod": { progress: 80, branch: "main" },
-	"AEGIS-1-Terminal-Twine-game": { progress: 90, branch: "main" },
-	"linux-vs-windows-latency": { progress: 40, branch: "main" },
-	"sample-boot-3tier": { progress: 35, branch: "main" },
-	"sample-boot-microservice": { progress: 45, branch: "main" },
-	"sample-boot-pubsub": { progress: 50, branch: "main" },
-	"asg-backend-682110174": { progress: 55, branch: "main" },
 };
 
 function describeRepo(repo: GitHubRepo): string {
@@ -273,72 +256,12 @@ function mapRepoToProject(repo: GitHubRepo, index: number): Project {
 	};
 }
 
-function estimateWipProgress(repo: GitHubRepo): { progress: number } {
-	const preset = WIP_DEFAULTS[repo.name];
-	if (preset) return { progress: preset.progress };
-	return {
-		progress: Math.min(95, Math.max(25, 30 + repo.stargazers_count * 5 + (Math.round(repo.size / 15) % 65))),
-	};
-}
-
-function mapRepoToWipItem(repo: GitHubRepo): WipItem {
-	const { progress } = estimateWipProgress(repo);
-	const preset = WIP_DEFAULTS[repo.name];
-	return {
-		id: repo.id,
-		name: repo.name,
-		description: describeRepo(repo) || `Active development on ${repo.name} repository.`,
-		progress,
-		lastUpdated: repo.pushed_at,
-		url: repoUrl(repo),
-		branch: preset?.branch || repo.default_branch || "main",
-		commits: null,
-	};
-}
-
 /**
  * Real commit count on the repo's default branch. GitHub reports the total in
  * the `Link: rel="last"` header of a one-item page; when the REST API is rate
  * limited (no token is configured in production) fall back to the count in the
  * public repo page HTML. Returns null when neither source answers.
  */
-async function fetchCommitCount(
-	owner: string,
-	repo: string,
-	headers: Record<string, string>,
-): Promise<number | null> {
-	try {
-		const response = await fetch(
-			`${GITHUB_API_BASE}/repos/${owner}/${repo}/commits?per_page=1`,
-			{ next: { revalidate: 3600 }, headers },
-		);
-		if (response.ok) {
-			const last = response.headers
-				.get("link")
-				?.match(/[?&]page=(\d+)>;\s*rel="last"/);
-			if (last) return Number(last[1]);
-			const commits = (await response.json()) as unknown;
-			// No Link header means the repo fits on one page: 0 or 1 commits.
-			return Array.isArray(commits) ? (commits.length > 0 ? 1 : 0) : null;
-		}
-	} catch {
-		// Fall through to the HTML count below.
-	}
-
-	try {
-		const response = await fetch(`https://github.com/${owner}/${repo}`, {
-			next: { revalidate: 3600 },
-			headers: { "User-Agent": GITHUB_USER_AGENT },
-		});
-		if (!response.ok) return null;
-		const html = await response.text();
-		const match = html.match(/([\d,]+)\s*Commits/);
-		return match ? Number(match[1].replace(/,/g, "")) : null;
-	} catch {
-		return null;
-	}
-}
-
 const fallbackProjects: Project[] = [
 	{
 		id: 1305752375,
@@ -509,62 +432,9 @@ const fallbackProjects: Project[] = [
 	},
 ];
 
-const fallbackWipItems: WipItem[] = [
-	{
-		id: 1305752375,
-		name: "AutoOS",
-		description:
-			"AutoOS is a Native AOT WinUI 3 application that automates migrating to a new Windows installation on a separate partition. With minimal user effort, it seamlessly configures a cleaner and faster system optimized for gaming performance and productivity while preserving all system compatibility.",
-		progress: 65,
-		lastUpdated: "2026-07-21T07:40:26Z",
-		url: AUTOOS_URL,
-		branch: "master",
-		commits: null,
-	},
-	{
-		id: 100,
-		name: "DotDoctor",
-		description:
-			"🩺 The ultimate config doctor & dependency checker for Hyprland and modular dotfiles.",
-		progress: 57,
-		lastUpdated: "2026-06-26T18:00:00Z",
-		url: githubRepoUrl("DotDoctor"),
-		branch: "main",
-		commits: null,
-	},
-	{
-		id: 101,
-		name: "aim4-mod",
-		description:
-			"A modified version of the Autonomous Intersection Management (AIM4) micro-simulator for autonomous vehicle traffic control.",
-		progress: 80,
-		lastUpdated: "2026-06-23T12:00:00Z",
-		url: githubRepoUrl("aim4-mod"),
-		branch: "main",
-		commits: null,
-	},
-];
+;
 
-const fallbackActivities: ActivityItem[] = [
-	{
-		type: "commit",
-		project: "AutoOS",
-		message: "Optimize partition migration logic and WinUI 3 layouts",
-		time: "2026-07-21T07:40:26Z",
-	},
-	{
-		type: "commit",
-		project: "DotDoctor",
-		message: "Initial public release of dependency monitor",
-		time: "2026-06-26T18:00:00Z",
-	},
-	{
-		type: "commit",
-		project: "aim4-mod",
-		message: "Tune micro-simulator vehicle traffic parameters",
-		time: "2026-06-23T12:00:00Z",
-	},
-];
+;
 
 interface GitHubContributor {
 	login?: string;
@@ -673,225 +543,6 @@ export async function getGithubRepos(): Promise<Project[]> {
 	} catch (error) {
 		console.error("Error fetching GitHub repos:", error);
 		return fallbackProjects;
-	}
-}
-
-export async function getGithubWipItems(): Promise<WipItem[]> {
-	const now = Date.now();
-	if (
-		globalForGithub.githubWipCache &&
-		now - globalForGithub.githubWipCache.timestamp < CACHE_DURATION
-	) {
-		return globalForGithub.githubWipCache.data;
-	}
-
-	try {
-		const response = await fetch(API_URL, {
-			next: { revalidate: 3600 },
-			headers: githubHeaders(),
-		});
-
-		if (!response.ok) {
-			return fallbackWipItems;
-		}
-
-		const repos = await response.json();
-		if (!Array.isArray(repos)) {
-			return fallbackWipItems;
-		}
-
-		// Filter non-archived repos and sort by pushed_at desc
-		const activeRepos = repos
-			.filter((repo: GitHubRepo) => !repo.archived)
-			.sort(
-				(a: GitHubRepo, b: GitHubRepo) =>
-					new Date(b.pushed_at).getTime() - new Date(a.pushed_at).getTime(),
-			);
-
-		// Take the 3 most recently pushed repos and fill in their real commit
-		// counts, so the workbench matches GitHub instead of an estimate.
-		const headers = githubHeaders();
-		const result = await Promise.all(
-			activeRepos.slice(0, 3).map(async (repo: GitHubRepo) => {
-				const item = mapRepoToWipItem(repo);
-				const source =
-					repo.name === "AutoOS"
-						? { owner: "tinodin", repo: "AutoOS" }
-						: { owner: GITHUB_USERNAME, repo: repo.name };
-				const commits = await fetchCommitCount(
-					source.owner,
-					source.repo,
-					headers,
-				);
-				return commits === null ? item : { ...item, commits };
-			}),
-		);
-
-		globalForGithub.githubWipCache = { data: result, timestamp: now };
-		return result;
-	} catch (error) {
-		console.error("Error fetching WIP items:", error);
-		return fallbackWipItems;
-	}
-}
-
-type PrAction = "opened" | "closed" | "merged";
-
-const PR_ACTION_TH: Record<PrAction, string> = {
-	opened: "เปิด",
-	closed: "ปิด",
-	merged: "รวม",
-};
-
-function isPrAction(action: string): action is PrAction {
-	return action === "opened" || action === "closed" || action === "merged";
-}
-
-async function fetchPrDetails(
-	project: string,
-	prNumber: number,
-	headers: Record<string, string>,
-): Promise<GitHubPullRequest | undefined> {
-	const cacheKey = `pr-${project}-${prNumber}`;
-	const cache = globalForGithub as unknown as Record<string, GitHubPullRequest | undefined>;
-	if (cache[cacheKey]) return cache[cacheKey];
-	try {
-		const prResponse = await fetch(
-			`${GITHUB_API_BASE}/repos/${GITHUB_USERNAME}/${project}/pulls/${prNumber}`,
-			{ next: { revalidate: 3600 }, headers },
-		);
-		if (!prResponse.ok) return undefined;
-		const prDetails = (await prResponse.json()) as GitHubPullRequest;
-		cache[cacheKey] = prDetails;
-		return prDetails;
-	} catch (e) {
-		console.error("Error fetching PR details:", e);
-		return undefined;
-	}
-}
-
-interface GitHubEvent {
-	type: string;
-	repo: { name: string };
-	created_at: string;
-	payload: {
-		commits?: Array<{ message: string }>;
-		action?: string;
-		pull_request?: { number?: number; title?: string };
-		ref_type?: string;
-	};
-}
-
-function buildPushActivity(event: GitHubEvent, project: string, time: string): ActivityItem | null {
-	const commits = event.payload.commits || [];
-	if (commits.length === 0) return null;
-	return { type: "commit", project, message: commits[0].message, time };
-}
-
-async function buildPrActivity(
-	event: GitHubEvent,
-	project: string,
-	time: string,
-	headers: Record<string, string>,
-): Promise<ActivityItem | null> {
-	const prNumber = event.payload.pull_request?.number;
-	let title = event.payload.pull_request?.title as string | undefined;
-	let action = event.payload.action as string;
-
-	if (prNumber) {
-		const prDetails = await fetchPrDetails(project, prNumber, headers);
-		if (prDetails) {
-			title = prDetails.title;
-			if (action === "closed" && prDetails.merged) action = "merged";
-		}
-	}
-
-	// Only surface meaningful PR lifecycle events; noise actions like
-	// "reopened"/"edited"/"synchronize" would otherwise render with a
-	// misleading "closed" badge downstream.
-	if (!isPrAction(action)) return null;
-
-	const finalTitle = title || `PR #${prNumber}`;
-	return {
-		type: "pr",
-		project,
-		message: {
-			en: `${action.toUpperCase()}: ${finalTitle}`,
-			th: `${PR_ACTION_TH[action]} PR: ${finalTitle}`,
-		},
-		time,
-		prAction: action,
-		prTitle: finalTitle,
-	};
-}
-
-function buildCreateActivity(event: GitHubEvent, project: string, time: string): ActivityItem | null {
-	if (event.type !== "CreateEvent" || event.payload.ref_type !== "repository") return null;
-	return {
-		type: "create",
-		project,
-		message: {
-			en: `Created repository ${project}`,
-			th: `สร้างรีโพสิทอรี ${project}`,
-		},
-		time,
-	};
-}
-
-export async function getGithubRecentActivity(): Promise<ActivityItem[]> {
-	const now = Date.now();
-	if (
-		globalForGithub.githubActivityCache &&
-		now - globalForGithub.githubActivityCache.timestamp < CACHE_DURATION
-	) {
-		return globalForGithub.githubActivityCache.data;
-	}
-
-	const EVENTS_URL = `${GITHUB_API_BASE}/users/${GITHUB_USERNAME}/events?per_page=30`;
-	const headers = githubHeaders();
-
-	try {
-		const response = await fetch(EVENTS_URL, {
-			next: { revalidate: 900 }, // Cache events for 15 minutes
-			headers,
-		});
-
-		if (!response.ok) {
-			return fallbackActivities;
-		}
-
-		const events = await response.json();
-		if (!Array.isArray(events)) {
-			return fallbackActivities;
-		}
-
-		const activity: ActivityItem[] = [];
-
-		for (const event of events) {
-			// Limit to 5 recent activities
-			if (activity.length >= 5) break;
-
-			const project = event.repo.name.replace(`${GITHUB_USERNAME}/`, "");
-			const time = event.created_at;
-
-			if (event.type === "PushEvent") {
-				const item = buildPushActivity(event, project, time);
-				if (item) activity.push(item);
-			} else if (event.type === "PullRequestEvent") {
-				const item = await buildPrActivity(event, project, time, headers);
-				if (item) activity.push(item);
-			} else {
-				const item = buildCreateActivity(event, project, time);
-				if (item) activity.push(item);
-			}
-		}
-
-		const result = activity.length > 0 ? activity : fallbackActivities;
-		globalForGithub.githubActivityCache = { data: result, timestamp: now };
-		return result;
-	} catch (error) {
-		console.error("Error fetching recent activity:", error);
-		return fallbackActivities;
 	}
 }
 

@@ -17,7 +17,6 @@ TypeScript, Tailwind CSS v4 and Radix UI primitives. Fully multilingual
 | `/introduction` | CV / introduction with education timeline and expandable image lightbox |
 | `/projects` | Featured projects pulled from the GitHub API (ISR, 1h) |
 | `/blog` | Blog — Notion-backed posts (with local fallback) merged with Medium, category/tag/search filtering |
-| `/workbench` | Curated tool stack |
 
 ## Getting started
 
@@ -62,7 +61,7 @@ Open <http://localhost:3000>.
 ## Features
 
 - **Multilingual (EN/TH/JA/ZH)** — persisted language choice, all pages translated
-- **Live GitHub presence** — repos, contribution activity, and events with ISR caching; the workbench refreshes activity every 30s via `/api/activity`
+- **Live GitHub presence** — repos, contribution activity, and events with ISR caching
 - **Blog** — Notion CMS integration with local fallback, Medium merge, tag/category/search, RSS feed (`/feed.xml`)
 - **Newsletter + contact forms** — webhook-driven API routes (Formspree/Zapier/Make/Upstash), safe-by-default 501s when unconfigured
 - **SEO** — dynamic sitemap, robots.txt, Open Graph images, JSON-LD structured data
@@ -142,7 +141,7 @@ With `npm run dev` running on <http://localhost:3000>:
 
 4. **Run the end-to-end suite** — `npx playwright test` boots the dev server on
    port 3100 itself (see `playwright.config.ts`) and runs the specs in `e2e/`
-   (language toggle, projects, blog, workbench, print flow, security headers,
+   (language toggle, projects, blog, print flow, security headers,
    axe accessibility scans).
 
    ```bash

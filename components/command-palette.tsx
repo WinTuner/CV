@@ -7,7 +7,6 @@ import {
 	Home,
 	FileText,
 	FolderGit2,
-	Wrench,
 	Newspaper,
 	Search,
 	Loader2,
@@ -66,12 +65,6 @@ const pageItems: Array<{
 		icon: FileText,
 		label: { en: "Muanjai case study", th: "กรณีศึกษา Muanjai", ja: "Muanjai ケーススタディ", zh: "Muanjai 案例研究" },
 		subtitle: { en: "Thai RAG, PromptPay & webhooks", th: "RAG ภาษาไทย PromptPay และ webhook", ja: "タイ語RAG・PromptPay・Webhook", zh: "泰语RAG、PromptPay与Webhook" },
-	},
-	{
-		href: "/workbench",
-		icon: Wrench,
-		label: { en: "Workbench", th: "เวิร์กเบนช์", ja: "ワークベンチ", zh: "工作台" },
-		subtitle: { en: "Tools in progress", th: "เครื่องมือที่กำลังพัฒนา", ja: "開発中のツール", zh: "开发中的工具" },
 	},
 	{
 		href: "/blog",

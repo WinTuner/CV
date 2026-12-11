@@ -36,7 +36,7 @@ Target: **WCAG 2.1 Level AA** (in progress — baseline is implemented).
 ## Known Gaps / Next Steps
 
 Axe audit coverage lives in `e2e/a11y.spec.ts` — `@axe-core/playwright` over
-six routes (`/`, `/projects`, `/introduction`, `/blog`, `/workbench`,
+six routes (`/`, `/projects`, `/introduction`, `/blog`,
 `/case-study/muanjai`) with `wcag2a`/`wcag2aa` tags, blocking on
 critical/serious violations. Run it with:
 

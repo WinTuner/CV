@@ -19,11 +19,6 @@ const pages = [
 		title: "Projects & Experiments",
 	},
 	{
-		file: "og-image-workbench.png",
-		kicker: "WinTuner · Digital Laboratory",
-		title: "Workbench — Active Experiments",
-	},
-	{
 		file: "og-image-blog.png",
 		kicker: "WinTuner · Digital Laboratory",
 		title: "Blog — Technical Articles",

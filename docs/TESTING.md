@@ -113,9 +113,8 @@ Failures write traces and screenshots to `test-results/`.
 | `e2e/projects.spec.ts` | Category filter narrows the grid, clear restores it, search filters cards by title |
 | `e2e/print.spec.ts` | `?print=true` auto-triggers `window.print` once, manual print button, photos stay visible when printing |
 | `e2e/blog.spec.ts` | RSS feed entry point, post page content + JSON-LD |
-| `e2e/workbench.spec.ts` | Activity panel live freshness indicator |
 | `e2e/security.spec.ts` | Baseline hardening headers on every route, no CSP violations on interactive pages, theme-aware favicons |
-| `e2e/a11y.spec.ts` | axe scan of `/`, `/projects`, `/introduction`, `/blog`, `/workbench`, `/case-study/muanjai` |
+| `e2e/a11y.spec.ts` | axe scan of `/`, `/projects`, `/introduction`, `/blog`, `/case-study/muanjai` |
 
 The axe spec freezes entrance animations (injected CSS overriding
 `animation-duration`/`transition-duration`) and waits 500 ms so it measures the
