@@ -102,7 +102,7 @@
 @theme inline {
   --font-sans: var(--font-plex-thai), "IBM Plex Sans Thai", system-ui, sans-serif;
   --font-mono: var(--font-plex-mono), "IBM Plex Mono", ui-monospace, monospace;
-  /* Snowdin pairing: an 8-bit display face for Latin, a sturdy Thai sans behind it. */
+  /* 8-bit display face for Latin, a sturdy Thai sans behind it. */
   --font-serif: var(--font-press-start), var(--font-pixel-thai), var(--font-plex-thai), "IBM Plex Sans Thai", monospace;
   --font-display: var(--font-press-start), var(--font-pixel-thai), var(--font-plex-thai), "IBM Plex Sans Thai", monospace;
   --font-serif-accent: var(--font-press-start), var(--font-pixel-thai), var(--font-plex-thai), monospace;
@@ -445,7 +445,7 @@ html.no-js main .opacity-0 {
 }
 
 /* ─── Editorial kit: hairlines, ink type, one flat mark ─── */
-/* ─── Snowdin kit: 8-bit boxes, snow-blue hairlines, one blue soul ─── */
+/* ─── 8-bit winter kit: boxes, snow-blue hairlines, one blue heart ─── */
 .text-gradient {
   color: var(--ink-strong);
 }
@@ -465,7 +465,7 @@ html.no-js main .opacity-0 {
   letter-spacing: 0;
 }
 
-/* Accent line: snow blue, the colour of the lights over Snowdin. */
+/* Accent line: snow blue. */
 .serif-accent {
   font-family: var(--font-press-start), var(--font-plex-thai), "IBM Plex Sans Thai", monospace;
   font-weight: 400;
