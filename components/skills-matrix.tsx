@@ -202,7 +202,7 @@ export function SkillsMatrix() {
 									index > 0 && "border-t border-border",
 								)}
 							>
-								<h3 className="font-serif text-lg font-medium leading-snug">
+								<h3 className="font-mono text-[12.5px] uppercase tracking-[0.08em] leading-relaxed text-foreground">
 									{skill.category}
 								</h3>
 								<ul className="flex flex-wrap gap-y-1.5">
