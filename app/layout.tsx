@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
 import { IBM_Plex_Mono, IBM_Plex_Sans_Thai, Press_Start_2P, VT323 } from "next/font/google";
+import localFont from "next/font/local";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { ThemeProvider } from "@/components/theme-provider";
@@ -25,10 +26,18 @@ const SKIP_LINK_LABEL = {
 	zh: "跳到主要内容",
 } as const;
 
-// Snowdin pair: an 8-bit display face for Latin, a sturdy Thai sans behind it.
+// Snowdin pair: an 8-bit display face for Latin, a pixel Thai face for Thai
+// headings, and a sturdy Thai sans for everything else.
 const pressStart = Press_Start_2P({
 	subsets: ["latin"],
 	variable: "--font-press-start",
+	weight: "400",
+	display: "swap",
+});
+// ThaiThai (OFL, GGBotNet): pixel Thai that keeps stacked marks intact.
+const pixelThai = localFont({
+	src: "./fonts/thaithai-pixel.woff2",
+	variable: "--font-pixel-thai",
 	weight: "400",
 	display: "swap",
 });
@@ -179,7 +188,7 @@ export default async function RootLayout({
 			lang={initialLanguage}
 			suppressHydrationWarning
 			data-scroll-behavior="smooth"
-			className={`${pressStart.variable} ${plexThai.variable} ${plexMono.variable} ${vt323.variable} no-js`}
+			className={`${pressStart.variable} ${pixelThai.variable} ${plexThai.variable} ${plexMono.variable} ${vt323.variable} no-js`}
 		>
 			<body className="font-sans antialiased">
 				{/* Photos load straight from the Cloudinary CDN (see

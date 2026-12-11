@@ -103,9 +103,9 @@
   --font-sans: var(--font-plex-thai), "IBM Plex Sans Thai", system-ui, sans-serif;
   --font-mono: var(--font-plex-mono), "IBM Plex Mono", ui-monospace, monospace;
   /* Snowdin pairing: an 8-bit display face for Latin, a sturdy Thai sans behind it. */
-  --font-serif: var(--font-press-start), var(--font-plex-thai), "IBM Plex Sans Thai", monospace;
-  --font-display: var(--font-press-start), var(--font-plex-thai), "IBM Plex Sans Thai", monospace;
-  --font-serif-accent: var(--font-press-start), var(--font-plex-thai), monospace;
+  --font-serif: var(--font-press-start), var(--font-pixel-thai), var(--font-plex-thai), "IBM Plex Sans Thai", monospace;
+  --font-display: var(--font-press-start), var(--font-pixel-thai), var(--font-plex-thai), "IBM Plex Sans Thai", monospace;
+  --font-serif-accent: var(--font-press-start), var(--font-pixel-thai), var(--font-plex-thai), monospace;
   --font-pixel: var(--font-vt323), var(--font-plex-mono), monospace;
   --color-line: var(--line);
   --color-line-strong: var(--line-strong);
