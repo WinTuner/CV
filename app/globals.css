@@ -586,11 +586,24 @@ html.no-js main .opacity-0 {
   .soul { animation: none; }
 }
 
-/* Thai pixel headings need vertical room for stacked marks. */
+/* Thai pixel headings need vertical room for stacked marks. ThaiThai's hairlines
+   also vanish and its marks collide under ~48px, so Thai display text uses the
+   body face; only the hero statement keeps the pixel face. */
 :where([lang="th"]) .font-serif,
-:where([lang="th"]) .font-display {
+:where([lang="th"]) .font-display,
+:where([lang="th"]) .serif-accent {
+  font-family: var(--font-press-start), var(--font-plex-thai), ui-sans-serif, system-ui, sans-serif !important;
   line-height: 1.4 !important;
   letter-spacing: 0 !important;
+  font-weight: 600;
+}
+
+:where([lang="th"]) #hero .font-display,
+:where([lang="th"]) #hero .font-serif,
+:where([lang="th"]) #hero .serif-accent {
+  font-family: var(--font-press-start), var(--font-pixel-thai), var(--font-plex-thai), ui-sans-serif, sans-serif !important;
+  line-height: 1.5 !important;
+  font-weight: 400;
 }
 
 /* Numerals: tall, thin, counters. */

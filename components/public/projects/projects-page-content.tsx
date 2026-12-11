@@ -168,7 +168,7 @@ export function ProjectsHero() {
           <p className="flex flex-wrap items-center gap-3 section-kicker">
             {t[language].kicker}
           </p>
-          <h1 className="font-serif text-2xl sm:text-3xl font-normal tracking-tight">{t[language].title}</h1>
+          <h1 className="font-serif text-3xl sm:text-4xl font-normal tracking-tight">{t[language].title}</h1>
           <p className="max-w-2xl text-base sm:text-lg text-muted-foreground leading-relaxed">
             {t[language].desc}
           </p>

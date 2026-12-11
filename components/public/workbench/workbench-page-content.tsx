@@ -90,7 +90,7 @@ export function WorkbenchPageContent({
             {t.kicker}
             <LivePill updatedAt={wipUpdatedAt} isLive={isWipLive} label={t.live} language={language} />
           </p>
-          <h1 className="font-serif text-2xl sm:text-3xl font-normal tracking-tight">{t.title}</h1>
+          <h1 className="font-serif text-3xl sm:text-4xl font-normal tracking-tight">{t.title}</h1>
           <p className="max-w-2xl text-base sm:text-lg text-muted-foreground leading-relaxed">{t.desc}</p>
         </div>
 

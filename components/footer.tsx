@@ -108,7 +108,7 @@ export function Footer() {
 							<p className="section-kicker">
 								{t.connect}
 							</p>
-							<h2 className="font-serif text-2xl sm:text-3xl font-normal tracking-tight text-balance">
+							<h2 className="font-serif text-3xl sm:text-4xl font-normal tracking-tight text-balance">
 								{t.togetherA}
 								{language === "th" ? "" : " "}
 								<span className="serif-accent">{t.togetherB}</span>

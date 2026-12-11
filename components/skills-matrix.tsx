@@ -176,7 +176,7 @@ export function SkillsMatrix() {
 					</p>
 					<h2
 						className={cn(
-							"font-serif text-2xl sm:text-3xl font-normal tracking-tight",
+							"font-serif text-3xl sm:text-4xl font-normal tracking-tight",
 							isInView && "animate-fade-in-up stagger-1",
 						)}
 					>

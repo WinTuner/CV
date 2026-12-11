@@ -110,7 +110,7 @@ export function GithubContributionGraph({
 					<p className="section-kicker">
 						{t.kicker}
 					</p>
-					<h2 className="font-serif text-2xl sm:text-3xl font-normal tracking-tight">
+					<h2 className="font-serif text-3xl sm:text-4xl font-normal tracking-tight">
 						{t.title}
 					</h2>
 					<p className="max-w-2xl text-base sm:text-lg text-muted-foreground leading-relaxed">

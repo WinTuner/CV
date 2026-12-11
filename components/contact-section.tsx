@@ -150,7 +150,7 @@ export function ContactSection() {
 							<p className={cn("section-kicker", isInView && "animate-fade-in")}>
 								{t.kicker}
 							</p>
-							<h2 className={cn("font-serif text-2xl sm:text-3xl lg:text-4xl font-normal leading-[1.05] tracking-tight text-balance")}>
+							<h2 className={cn("font-serif text-3xl sm:text-4xl lg:text-4xl font-normal leading-[1.05] tracking-tight text-balance")}>
 								{t.title}
 							</h2>
 							<p className={cn("max-w-lg text-base sm:text-lg text-muted-foreground leading-relaxed", isInView && "animate-fade-in-up stagger-1")}>

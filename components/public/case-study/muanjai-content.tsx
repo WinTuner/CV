@@ -25,7 +25,7 @@ export function MuanjaiContent() {
 					<p className="mt-8 section-kicker">
 						{t.kicker}
 					</p>
-					<h1 className="mt-3 font-serif text-2xl sm:text-3xl font-normal tracking-tight text-balance">
+					<h1 className="mt-3 font-serif text-3xl sm:text-4xl font-normal tracking-tight text-balance">
 						{t.title}
 					</h1>
 					<p className="mt-4 max-w-3xl text-base sm:text-lg leading-relaxed text-muted-foreground">
@@ -77,7 +77,7 @@ export function MuanjaiContent() {
 								<span className="font-mono text-[11px] text-faint">
 									{String(index + 1).padStart(2, "0")}
 								</span>
-								<h2 className="font-serif text-2xl sm:text-3xl font-medium tracking-tight">
+								<h2 className="font-serif text-3xl sm:text-4xl font-medium tracking-tight">
 									{section.title}
 								</h2>
 							</div>

@@ -83,7 +83,7 @@ export function ProjectsGrid({ projects: initialProjects = [] }: { projects?: Pr
 							{t.kicker}
 							<LivePill updatedAt={updatedAt} isLive={isLive} label={t.liveBadge} language={language} />
 						</p>
-						<h2 className="font-serif text-2xl sm:text-3xl font-normal tracking-tight">
+						<h2 className="font-serif text-3xl sm:text-4xl font-normal tracking-tight">
 							{t.title}
 						</h2>
 					</div>
