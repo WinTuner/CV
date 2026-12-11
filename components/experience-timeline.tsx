@@ -78,7 +78,7 @@ export function ExperienceTimeline() {
 
 								<div className="flex flex-col gap-1.5">
 									<div className="flex flex-col gap-2 sm:flex-row sm:items-baseline sm:gap-4">
-										<h3 className="font-serif text-xl sm:text-2xl font-medium tracking-tight text-foreground">
+										<h3 className="text-xl sm:text-2xl font-semibold tracking-tight text-foreground">
 											{exp.title}
 										</h3>
 										<span className="shrink-0 font-mono text-xs text-muted-foreground">

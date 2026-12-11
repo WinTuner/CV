@@ -25,7 +25,7 @@ export function ProjectRow({ project, labels }: { project: Project; labels: Proj
 				)}
 			</div>
 
-			<h3 className="mt-2 font-serif text-[21px] font-medium leading-snug tracking-tight">
+			<h3 className="mt-2 text-[21px] font-semibold leading-snug tracking-tight">
 				<a
 					href={project.homepage || project.url}
 					target="_blank"

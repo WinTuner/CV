@@ -133,7 +133,7 @@ export function IntroductionContent() {
 										>
 											<div className="space-y-4">
 												<div className="flex items-start justify-between">
-													<h4 className="font-serif text-lg font-medium transition-colors group-hover:text-foreground">
+													<h4 className="text-lg font-semibold tracking-tight transition-colors group-hover:text-foreground">
 														{proj.name}
 													</h4>
 												{"url" in proj && (proj as { url?: string }).url && (
@@ -313,7 +313,7 @@ export function IntroductionContent() {
 								<div className="flex items-start gap-3">
 									<Trophy className="mt-0.5 h-4 w-4 shrink-0 text-faint" />
 									<div>
-										<h4 className="font-serif text-lg font-medium">{comp.name}</h4>
+										<h4 className="text-lg font-semibold tracking-tight">{comp.name}</h4>
 										<p className="font-mono text-[11px] text-faint">
 											{comp.rank}
 										</p>
@@ -348,7 +348,7 @@ export function IntroductionContent() {
 							>
 								<Award className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground" />
 								<div>
-									<h4 className="font-serif text-lg font-medium">{hon.name}</h4>
+									<h4 className="text-lg font-semibold tracking-tight">{hon.name}</h4>
 									<p className="text-sm text-muted-foreground">
 										{hon.institution}
 									</p>
@@ -383,7 +383,7 @@ export function IntroductionContent() {
 											<span className="font-mono text-[11px] text-muted-foreground">
 												{item.period}
 											</span>
-											<h3 className="font-serif text-xl font-medium">{item.title}</h3>
+											<h3 className="text-xl font-semibold tracking-tight">{item.title}</h3>
 											<p className="text-sm text-muted-foreground">{item.role}</p>
 										</div>
 										<p className="text-muted-foreground leading-relaxed">

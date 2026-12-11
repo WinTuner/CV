@@ -586,6 +586,12 @@ html.no-js main .opacity-0 {
   .soul { animation: none; }
 }
 
+/* Thai pixel headings need vertical room for stacked marks. */
+:where([lang="th"]) .font-serif,
+:where([lang="th"]) .font-display {
+  line-height: 1.4 !important;
+}
+
 /* Numerals: tall, thin, counters. */
 .tabular {
   font-family: var(--font-vt323), var(--font-plex-mono), monospace;
