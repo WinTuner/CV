@@ -61,7 +61,8 @@ function extractFirst(text: string, regex: RegExp): string {
 }
 
 function buildExcerptFromPlain(plain: string) {
-  return plain.length > 180 ? `${plain.slice(0, 177)}...` : plain
+  const text = plain.replace(/https?:\/\/\S+/g, "").replace(/\s{2,}/g, " ").trim()
+  return text.length > 180 ? `${text.slice(0, 177)}...` : text
 }
 
 function estimateReadTimeFromPlain(plain: string) {

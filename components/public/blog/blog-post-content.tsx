@@ -195,12 +195,6 @@ export function BlogPostContent({
 			</Suspense>
 			{/* Hero Section */}
 			<section className="relative px-4 sm:px-6 pt-28 sm:pt-32 pb-12 sm:pb-16 border-b border-border">
-				<div
-					className={cn(
-						"absolute inset-0 bg-gradient-to-br opacity-30 pointer-events-none",
-						post.color,
-					)}
-				/>
 				<div className="mx-auto max-w-4xl relative z-10">
 					{/* Back Link */}
 					<Link
@@ -224,22 +218,15 @@ export function BlogPostContent({
 							{post.category}
 						</span>
 						{post.featured && (
-							<span className="rounded-lg border border-amber-500/50 bg-amber-500/10 px-3 py-1.5 font-mono text-xs text-amber-400">
+							<span className="border border-border px-2 py-0.5 font-mono text-[11px] text-muted-foreground">
 								{t.featured}
 							</span>
 						)}
 					</div>
 
 					{/* Title */}
-					<h1
-						className={cn(
-							"text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight mb-6"
-						)}
-						style={{ animationDelay: "150ms" }}
-					>
-						<span className="bg-gradient-to-l from-primary/50 to-accent text-transparent bg-clip-text">
-							{post.title}
-						</span>
+					<h1 className="mb-6 text-3xl font-semibold leading-[1.35] tracking-tight text-ink-strong sm:text-4xl lg:text-[2.75rem]">
+						{post.title}
 					</h1>
 
 					{/* Excerpt */}

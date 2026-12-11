@@ -44,13 +44,13 @@ const pixelThai = localFont({
 const plexThai = IBM_Plex_Sans_Thai({
 	subsets: ["thai", "latin"],
 	variable: "--font-plex-thai",
-	weight: ["400", "500", "600", "700"],
+	weight: ["400", "500", "600"],
 	display: "swap",
 });
 const plexMono = IBM_Plex_Mono({
 	subsets: ["latin"],
 	variable: "--font-plex-mono",
-	weight: ["400", "500", "600"],
+	weight: ["400", "500"],
 	display: "swap",
 });
 const vt323 = VT323({

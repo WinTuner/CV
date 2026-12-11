@@ -61,7 +61,7 @@ export function BlogList({ posts, language }: BlogListProps) {
 						</div>
 					) : null}
 
-					<h2 className="max-w-[24ch] font-serif text-3xl font-normal leading-[1.15] tracking-tight text-foreground sm:text-4xl">
+					<h2 className="max-w-[26ch] text-2xl font-semibold leading-[1.35] tracking-tight text-foreground sm:text-3xl">
 						{lead.title}
 					</h2>
 
@@ -100,7 +100,7 @@ export function BlogList({ posts, language }: BlogListProps) {
 									<span>{post.readTime}</span>
 								</div>
 
-								<h3 className="font-serif text-xl font-normal leading-snug tracking-tight text-foreground sm:text-2xl">
+								<h3 className="text-lg font-semibold leading-snug tracking-tight text-foreground sm:text-xl">
 									{post.title}
 								</h3>
 

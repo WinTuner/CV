@@ -15,6 +15,8 @@ const nextConfig = {
   },
   // Trim icon/radix barrels — up to ~80KB saved on first-load JS
   experimental: {
+    // Inline the small global stylesheet: removes a render-blocking round trip.
+    inlineCss: true,
     optimizePackageImports: [
       'lucide-react',
       'lenis',
