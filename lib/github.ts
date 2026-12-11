@@ -516,8 +516,13 @@ export async function getGithubRepos(): Promise<Project[]> {
 		});
 
 		if (!response.ok) {
-			console.error(
-				`Failed to fetch GitHub repos: ${response.status} ${response.statusText}`,
+			// 403 without GITHUB_TOKEN just means the rate limit is spent; the
+			// bundled fallback below is the intended result, not an error.
+			const warn = response.status === 403 ? console.warn : console.error;
+			warn(
+				`Failed to fetch GitHub repos: ${response.status} ${response.statusText}${
+					response.status === 403 ? " (set GITHUB_TOKEN to raise the limit)" : ""
+				}`,
 			);
 			return fallbackProjects;
 		}
