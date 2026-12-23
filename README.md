@@ -1,11 +1,11 @@
 <div align="center">
 
-<a href="https://thanatphong.is-a.dev"><img src="docs/images/readme/hero.svg" width="880" alt="WinTuner: forging digital interfaces and systems, in a snowy pixel landscape"></a>
+<a href="https://thanatphong.is-a.dev"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/readme/banner-dark.svg"><img src="docs/images/readme/banner-light.svg" width="880" alt="WinTuner banner: the site's avatar with a blue bird, the WinTuner name and the line Forging digital interfaces and systems, over snowy pixel hills"></picture></a>
 
 **The personal site and CV of Thanatphong Tarin (WinTuner)**<br>
 Software engineering student at Chiang Mai University, co-founder & CTO of Muanjai
 
-<a href="https://thanatphong.is-a.dev"><img src="docs/images/readme/visit.svg" width="320" alt="Visit thanatphong.is-a.dev"></a>
+<a href="https://thanatphong.is-a.dev"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/readme/visit-dark.svg"><img src="docs/images/readme/visit-light.svg" width="260" alt="Visit thanatphong.is-a.dev"></picture></a>
 
 [![CI](https://github.com/WinTuner/CV/actions/workflows/ci.yml/badge.svg)](https://github.com/WinTuner/CV/actions/workflows/ci.yml)
 [![Next.js 16](https://img.shields.io/badge/Next.js-16-05060a?logo=nextdotjs&logoColor=white)](https://nextjs.org)
@@ -13,7 +13,7 @@ Software engineering student at Chiang Mai University, co-founder & CTO of Muanj
 [![Tailwind CSS v4](https://img.shields.io/badge/Tailwind-v4-05060a?logo=tailwindcss&logoColor=7cc4ff)](https://tailwindcss.com)
 [![MIT License](https://img.shields.io/badge/License-MIT-05060a)](LICENSE)
 
-[Features](#features) · [Getting started](#getting-started) · [Pages](#pages) · [Configuration](#configuration) · [Testing](#testing) · [Docs](#documentation)
+[Features](#features) · [Getting started](#getting-started) · [Pages](#pages) · [Configuration](#configuration) · [Testing](#testing) · [Docs](#documentation) · [Credits](#credits)
 
 </div>
 
@@ -25,20 +25,25 @@ November 1 to January 6.
 
 <table>
 <tr>
-<td width="50%" valign="top"><img src="docs/images/readme/languages.svg" width="440" alt="The language in the URL changes from en to th, ja and zh, and the headline changes with it"><br><b>Four languages</b><br>English, Thai, Japanese and Chinese, each with its own URL prefix. First-time visitors are sent to the language their browser asks for.</td>
-<td width="50%" valign="top"><img src="docs/images/readme/palette.svg" width="440" alt="Ctrl K opens a search box; typing resume leaves only the resume page"><br><b>Command palette</b><br><kbd>Ctrl</kbd>/<kbd>⌘</kbd> + <kbd>K</kbd> jumps to any page, project or post with fuzzy search.</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/readme/languages-dark.svg"><img src="docs/images/readme/languages-light.svg" width="440" alt="Choosing Thai, Japanese and then Chinese from the language menu changes the page text and the address"></picture><br><b>Four languages</b><br>Pick English, Thai, Japanese or Chinese from the header. Each has its own address, such as <code>/th</code>, and first-time visitors start in the language their browser asks for.</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/readme/search-dark.svg"><img src="docs/images/readme/search-light.svg" width="440" alt="The search icon opens a list of pages; the arrow keys move to Projects and Enter opens it"></picture><br><b>Site search</b><br>Open it from the search icon, type to find projects and posts, or use the arrow keys and <kbd>Enter</kbd> to jump to a page.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img src="docs/images/readme/projects.svg" width="440" alt="Typing boot in the project search narrows six projects to three"><br><b>Projects from GitHub</b><br>Repositories load from the GitHub API, with search, filters and sorting. A bundled list takes over when the API is down.</td>
-<td width="50%" valign="top"><img src="docs/images/readme/contributions.svg" width="440" alt="A contribution calendar fills in week by week"><br><b>Contribution calendar</b><br>GitHub activity drawn in the site's own colors and refreshed while the page is open.</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/readme/projects-dark.svg"><img src="docs/images/readme/projects-light.svg" width="440" alt="Typing boot in the project search changes the list from 39 projects to 6"></picture><br><b>Projects from GitHub</b><br>Repositories load from the GitHub API, with search, filters and sorting. A bundled list takes over when the API is down.</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/readme/contributions-dark.svg"><img src="docs/images/readme/contributions-light.svg" width="440" alt="Pointing at a day in the contribution calendar shows its date and number of contributions"></picture><br><b>Contribution calendar</b><br>A year of GitHub activity. Point at a day for its count. It refreshes every minute while the page is open.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img src="docs/images/readme/resume.svg" width="440" alt="Adding print=true to the resume address feeds a printed page out of a printer"><br><b>Printable resume</b><br>The CV has its own print layout. <code>/introduction?print=true</code> opens the print dialog straight away.</td>
-<td width="50%" valign="top"><img src="docs/images/readme/konami.svg" width="440" alt="Entering the Konami code starts party mode with falling characters"><br><b>One secret</b><br><kbd>↑</kbd> <kbd>↑</kbd> <kbd>↓</kbd> <kbd>↓</kbd> <kbd>←</kbd> <kbd>→</kbd> <kbd>←</kbd> <kbd>→</kbd> <kbd>B</kbd> <kbd>A</kbd></td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/readme/resume-dark.svg"><img src="docs/images/readme/resume-light.svg" width="440" alt="Clicking Print / Save PDF brings up a black and white print version of the resume"></picture><br><b>Printable resume</b><br>The CV has its own print layout. Adding <code>?print=true</code> to the address opens the print dialog straight away.</td>
+<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/readme/secret-dark.svg"><img src="docs/images/readme/secret-light.svg" width="440" alt="Entering the Konami code fills the screen with falling characters and a Party mode message"></picture><br><b>One secret</b><br><kbd>↑</kbd> <kbd>↑</kbd> <kbd>↓</kbd> <kbd>↓</kbd> <kbd>←</kbd> <kbd>→</kbd> <kbd>←</kbd> <kbd>→</kbd> <kbd>B</kbd> <kbd>A</kbd></td>
 </tr>
 </table>
 
-<sub>These are illustrations, not recordings. They hold still if your system asks for reduced motion.</sub>
+> [!NOTE]
+> These are drawings of the site, not recordings. The contribution calendar is
+> **sample data**, and the project list is a **sample** copied from the site on
+> December 23, 2026. The site itself is dark only; the light versions are
+> recolored for reading GitHub in light mode. If your system asks for reduced
+> motion, each picture stays still.
 
 Also included:
 
@@ -70,7 +75,7 @@ Open <http://localhost:3000>. No environment variables are required.
 | `npm test` | Vitest unit and component tests |
 | `npm run analyze` | Production build with the bundle analyzer |
 | `npm run upload:images` | Upload `public/` photos to Cloudinary |
-| `node scripts/generate-readme-art.mjs` | Redraw the images in this README |
+| `node scripts/generate-readme-art.mjs` | Redraw the images in this README, after `npm run build` |
 
 ## Pages
 
@@ -158,6 +163,29 @@ production build and Lighthouse checks.
 [Accessibility](docs/accessibility.md) ·
 [Performance](docs/performance.md) ·
 [Deployment](docs/deployment.md)
+
+## Credits
+
+**Ideas for this README.** Everything here was drawn and written for this
+project; no text, images, icons or code were copied from these two.
+
+| Project | What it inspired |
+| --- | --- |
+| [Argus](https://github.com/Ray-lea/Argus) by Ray-lea | Looping SVG scenes that act out one feature each, laid out two per row, with dark and light versions |
+| [SynToolkit](https://github.com/Synergy-Tweaks/SynToolkit) by Synergy-Tweaks | Leading with the project's own artwork, short captions under each picture, and a credits table |
+
+**Ideas and code for the site**
+
+| Project | Used for |
+| --- | --- |
+| [EinCode](https://eindev.ir) by Ehsan Ghaffar (MIT) | The template this site started from |
+| [OpenKodo](https://openkodo.ai) | The idea of a Christmas tree in the corner and a sleigh crossing the page, redrawn here as pixel art |
+| [Lucide](https://lucide.dev) (ISC, some icons MIT) | Icons on the site and in the pictures above |
+| [Press Start 2P](https://fonts.google.com/specimen/Press+Start+2P), [VT323](https://fonts.google.com/specimen/VT323), [IBM Plex](https://github.com/IBM/plex), [ThaiThai](app/fonts/OFL-ThaiThai.txt) (SIL OFL 1.1) | Type on the site and in the pictures above |
+| [Adafruit GFX Library](https://github.com/adafruit/Adafruit-GFX-Library) (BSD) | Many letter shapes in the social preview images match its 5×7 font |
+
+License texts for the pictures are in
+[NOTICE.md](docs/images/readme/NOTICE.md).
 
 ## License
 
