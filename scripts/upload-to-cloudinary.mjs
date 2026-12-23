@@ -7,7 +7,9 @@
  *   CLOUDINARY_API_SECRET=xxx
  *   NEXT_PUBLIC_CLOUDINARY_FOLDER=cv (optional)
  *
- * Run: node scripts/upload-to-cloudinary.mjs
+ * Run: node scripts/upload-to-cloudinary.mjs [file ...]
+ *   Files are relative to public/, e.g. og-image.png og-images/my-post.png.
+ *   With none given, everything below is uploaded.
  *
  * Uploads every *.png/*.jpg in /public (except icons/favicon/manifest/svg)
  * with public_id = `<folder>/<filename-without-ext>`.
@@ -88,7 +90,14 @@ function collect(dir, prefix = "") {
 }
 
 // public/* photos + public/og-images/<slug>.png (matches lib/images.ts public_ids).
-const files = [...collect(pubDir), ...collect(join(pubDir, "og-images"), "og-images/")];
+const available = [...collect(pubDir), ...collect(join(pubDir, "og-images"), "og-images/")];
+const requested = process.argv.slice(2);
+const unknown = requested.filter((file) => !available.includes(file));
+if (unknown.length > 0) {
+	console.error(`Not found in public/: ${unknown.join(", ")}`);
+	process.exit(1);
+}
+const files = requested.length > 0 ? requested : available;
 
 if (files.length === 0) {
 	console.log("Nothing to upload.");

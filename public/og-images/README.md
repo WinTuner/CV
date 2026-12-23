@@ -1,6 +1,7 @@
 # Open Graph images
 
-Social preview images, 1200×630 PNG. The files are not in git: they are
+Social preview images, 1200×630 PNG, drawn in the site's 8-bit style with the
+helpers in `scripts/pixel-art.mjs`. The files are not in git: they are
 uploaded to Cloudinary, and `absoluteImg()` in `lib/images.ts` builds their
 URLs. Without Cloudinary configured, the site looks for them in `public/`.
 
@@ -14,18 +15,18 @@ URLs. Without Cloudinary configured, the site looks for them in `public/`.
 ## Adding one for a new post
 
 1. Add the slug and title to `posts` in `scripts/generate-og-images.mjs`.
-2. Generate the images. This redraws every image except `og-image.png`, which
-   the script does not make:
+2. Generate the images. This redraws all of them into `public/`; add a folder
+   name to write a preview there instead:
 
    ```bash
    node scripts/generate-og-images.mjs
    ```
 
-3. Upload them. This needs the `CLOUDINARY_*` variables in `.env.local` and
-   uploads every photo in `public/`, not only the new one:
+3. Upload the new one. This needs the `CLOUDINARY_*` variables in `.env.local`.
+   Without a file name it uploads every photo in `public/`:
 
    ```bash
-   npm run upload:images
+   npm run upload:images -- og-images/<slug>.png
    ```
 
 Posts written in Notion need an image named after their slug too, otherwise

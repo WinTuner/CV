@@ -10,73 +10,16 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { C, HEART, esc, hill, pine, pixelWidth, pixels, rect, sprite } from "./pixel-art.mjs";
 
 const OUT = resolve(dirname(fileURLToPath(import.meta.url)), "../docs/images/readme");
 
-// Dark tokens from app/globals.css.
-const C = {
-	bg: "#05060a",
-	card: "#0b0f16",
-	raised: "#131a26",
-	line: "#263349",
-	frame: "#dfe7f2",
-	ink: "#ffffff",
-	text: "#eef2f8",
-	muted: "#9fb0c9",
-	faint: "#7d8da6",
-	primary: "#7cc4ff",
-	accent: "#9ed9ff",
-};
-
-// 5x7 bitmap font, one byte per column, lowest bit on top.
-const FONT = Object.fromEntries(
-	`A7E1111117E B7F49494936 C3E41414122 D7F4141221C E7F49494941 F7F09090901
-	G3E4149497A H7F0808087F I00417F4100 J2040413F01 K7F08142241 L7F40404040
-	M7F020C027F N7F0408107F O3E4141413E P7F09090906 Q3E4151215E R7F09192946
-	S4649494931 T01017F0101 U3F4040403F V1F2040201F W3F4038403F X6314081463
-	Y0708700807 Z6151494543 03E5149453E 100427F4000 24261514946 32141454B31
-	41814127F10 52745454539 63C4A494930 70171090503 83649494936 9064949291E
-	&3649552250 .0060600000 /2010080402 -0808080808 +08083E0808 !00005F0000`
-		.split(/\s+/)
-		.map((entry) => [entry[0], entry.slice(1).match(/../g).map((byte) => parseInt(byte, 16))]),
-);
-
-const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-const rect = (x, y, w, h, fill, extra = "") =>
-	`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}" ${extra}/>`;
 const box = (x, y, w, h, stroke = C.line, fill = C.card, width = 1) =>
 	rect(x, y, w, h, fill, `stroke="${stroke}" stroke-width="${width}"`);
 // Mono text gets a fixed length, so it lines up whatever font the viewer has.
 const text = (x, y, value, { fill = C.muted, size = 12, anchor = "start", weight = 400, sans = false } = {}) =>
 	`<text x="${x}" y="${y}" fill="${fill}" font-size="${size}" text-anchor="${anchor}" font-weight="${weight}" ${sans ? 'class="s"' : `textLength="${(value.length * size * 0.6).toFixed(1)}"`}>${esc(value)}</text>`;
 
-/** Pixel text; `px` is the size of one pixel. */
-function pixels(x, y, value, px, fill = C.ink) {
-	let d = "";
-	[...value].forEach((char, index) => {
-		if (char === " ") return;
-		if (!FONT[char]) throw new Error(`No glyph for "${char}"`);
-		FONT[char].forEach((bits, column) => {
-			for (let row = 0; row < 7; row++) {
-				if (bits & (1 << row)) d += `M${x + (index * 6 + column) * px} ${y + row * px}h${px}v${px}h-${px}z`;
-			}
-		});
-	});
-	return `<path d="${d}" fill="${fill}" shape-rendering="crispEdges"/>`;
-}
-const pixelWidth = (value, px) => (value.length * 6 - 1) * px;
-
-/** Pixel art from rows of palette characters. */
-function sprite(x, y, rows, px, colors) {
-	return rows
-		.flatMap((row, r) =>
-			[...row.matchAll(/([^.])\1*/g)].map((m) =>
-				rect(x + m.index * px, y + r * px, m[0].length * px, px, colors[m[1]], 'shape-rendering="crispEdges"'),
-			),
-		)
-		.join("");
-}
-const HEART = [".rr.rr.", "rrrrrrr", "rrrrrrr", ".rrrrr.", "..rrr..", "...r..."];
 const POINTER = ["k......", "kk.....", "kwk....", "kwwk...", "kwwwk..", "kwwwwk.", "kwwkkkk", "kwkwk..", "kk.kwk.", "....kk."];
 
 /** One looping timeline per image. Times are percentages of the loop. */
@@ -163,17 +106,6 @@ function hero() {
 	s.add(rect(0, 0, 880, 360, C.bg));
 	for (let i = 0; i < 40; i++) s.add(rect((i * 223) % 880, (i * 71) % 230, 2, 2, C.faint, `opacity="${0.2 + (i % 4) * 0.12}"`));
 
-	// Snowy hills and pines.
-	const hill = (base, step, height, fill, seed) => {
-		let d = `M0 360`;
-		for (let x = 0; x < 880; x += step) {
-			const y = Math.round((base - height * (Math.sin((x + seed) / 130) + Math.sin((x + seed) / 57) * 0.4)) / 4) * 4;
-			d += `V${y}H${x + step}`;
-		}
-		return `<path d="${d}V360z" fill="${fill}" shape-rendering="crispEdges"/>`;
-	};
-	const pine = (x, y, px) =>
-		sprite(x, y, ["....w....", "...wgd...", "..ggggd..", "...wgd...", "..wgggd..", ".gggggdd.", "..wgggd..", ".wggggdd.", "ggggggddd", "....t...."], px, { w: "#cfe0f2", g: "#1c3a4f", d: "#142a3b", t: "#2a2119" });
 	s.add(hill(298, 8, 20, "#0e1522", 40));
 	for (const [x, y, px] of [[22, 254, 5], [84, 272, 4], [760, 262, 5], [822, 246, 6], [716, 284, 4]]) s.add(pine(x, y, px));
 	s.add(hill(326, 8, 13, "#1b2434", 300), hill(346, 8, 7, "#dfe7f2", 90));

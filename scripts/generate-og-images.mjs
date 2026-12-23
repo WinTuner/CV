@@ -1,51 +1,30 @@
 /**
- * Generate missing Open Graph images (1200x630) for the sub-pages.
+ * Generate the Open Graph images (1200x630) in the site's 8-bit style.
  *
- * Run: node scripts/generate-og-images.mjs
+ * Run: node scripts/generate-og-images.mjs [output folder]
  *
- * Rasterizes an SVG template (site gradient + page title) with sharp —
- * the same sky->purple palette as the site theme.
+ * Writes to public/ unless a folder is given, which is handy for a preview.
+ * All type is drawn as pixels, so the result does not depend on local fonts.
  */
-import sharp from "sharp";
+import { mkdirSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import sharp from "sharp";
+import { C, HEART, hill, pine, pixelWidth, pixels, rect, sprite } from "./pixel-art.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+const out = process.argv[2] ? resolve(process.argv[2]) : resolve(root, "public");
+
+const W = 1200;
+const H = 630;
+const BOX = { x: 80, y: 72, w: 1040, h: 400 };
+const PAD = 56;
 
 const pages = [
-	{
-		file: "og-image-projects.png",
-		kicker: "WinTuner · Digital Laboratory",
-		title: "Projects & Experiments",
-	},
-	{
-		file: "og-image-blog.png",
-		kicker: "WinTuner · Digital Laboratory",
-		title: "Blog — Technical Articles",
-	},
+	{ file: "og-image.png", kicker: "Thanatphong Tarin", title: "Forging digital", accent: "interfaces & systems" },
+	{ file: "og-image-projects.png", kicker: "Projects", title: "Open source", accent: "projects & experiments" },
+	{ file: "og-image-blog.png", kicker: "Blog", title: "Writing", accent: "code, AI and the web" },
 ];
-
-function svg(kicker, title) {
-	const esc = (s) =>
-		s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-	kicker = esc(kicker);
-	title = esc(title);
-	return `<svg width="1200" height="630" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#0ea5e9"/>
-      <stop offset="55%" stop-color="#6366f1"/>
-      <stop offset="100%" stop-color="#7c3aed"/>
-    </linearGradient>
-  </defs>
-  <rect width="1200" height="630" fill="url(#bg)"/>
-  <rect width="1200" height="630" fill="rgba(9,9,11,0.45)"/>
-  <rect x="80" y="80" width="1040" height="470" rx="24" fill="rgba(9,9,11,0.35)" stroke="rgba(255,255,255,0.18)"/>
-  <text x="120" y="200" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="28" letter-spacing="4" fill="#7dd3fc">${kicker}</text>
-  <text x="120" y="340" font-family="system-ui, sans-serif" font-size="64" font-weight="bold" fill="#ffffff">${title}</text>
-  <text x="120" y="480" font-family="ui-monospace, monospace" font-size="24" fill="#e2e8f0">&gt; thanatphong.is-a.dev</text>
-</svg>`;
-}
 
 const posts = [
 	{ slug: "mcp-protocol-llm-applications", title: "MCP Protocol in LLM Applications" },
@@ -59,58 +38,63 @@ const posts = [
 	},
 ];
 
-function wrap(title, max = 26) {
-	const lines = [""];
-	for (const w of title.split(" ")) {
-		const cur = lines[lines.length - 1];
-		if (cur && `${cur} ${w}`.length > max) lines.push(w);
-		else lines[lines.length - 1] = cur ? `${cur} ${w}` : w;
+/** Break text into lines that fit `width` at pixel size `px`. */
+function wrap(value, px, width) {
+	const lines = [];
+	for (const word of value.split(" ")) {
+		const longer = lines.length ? `${lines.at(-1)} ${word}` : word;
+		if (lines.length && pixelWidth(longer, px) <= width) lines[lines.length - 1] = longer;
+		else lines.push(word);
 	}
-	const shown = lines.slice(0, 3);
-	if (lines.length > 3) shown[2] += "…";
-	return shown;
+	return lines;
 }
 
-function postSvg(title) {
-	const esc = (s) =>
-		s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-	const shown = wrap(title);
-	const size = shown.some((l) => l.length > 20) ? 52 : 64;
-	const texts = shown
-		.map(
-			(l, i) =>
-				`<text x="120" y="${300 + i * 72}" font-family="system-ui, sans-serif" font-size="${size}" font-weight="bold" fill="#ffffff">${esc(l)}</text>`,
-		)
-		.join("\n  ");
-	return `<svg width="1200" height="630" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#0ea5e9"/>
-      <stop offset="55%" stop-color="#6366f1"/>
-      <stop offset="100%" stop-color="#7c3aed"/>
-    </linearGradient>
-  </defs>
-  <rect width="1200" height="630" fill="url(#bg)"/>
-  <rect width="1200" height="630" fill="rgba(9,9,11,0.45)"/>
-  <rect x="80" y="80" width="1040" height="470" rx="24" fill="rgba(9,9,11,0.35)" stroke="rgba(255,255,255,0.18)"/>
-  <text x="120" y="190" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="28" letter-spacing="4" fill="#7dd3fc">WinTuner · Blog</text>
-  ${texts}
-  <text x="120" y="500" font-family="ui-monospace, monospace" font-size="24" fill="#e2e8f0">&gt; thanatphong.is-a.dev</text>
-</svg>`;
+/** Largest pixel size at which the title fits the box. */
+function layout(parts) {
+	const width = BOX.w - PAD * 2;
+	for (let px = 9; px >= 4; px--) {
+		const lines = parts.flatMap(({ value, fill }) => wrap(value.toUpperCase(), px, width).map((line) => ({ line, fill })));
+		const step = px * 11;
+		const height = lines.length * step - px * 4;
+		const fits = lines.every(({ line }) => pixelWidth(line, px) <= width);
+		if (fits && height <= 212) return { px, lines, step, height };
+	}
+	throw new Error(`Title too long: ${parts.map((p) => p.value).join(" ")}`);
 }
 
-for (const page of pages) {
-	await sharp(Buffer.from(svg(page.kicker, page.title)))
-		.resize(1200, 630)
-		.png({ compressionLevel: 9 })
-		.toFile(resolve(root, "public", page.file));
-	console.log(`generated public/${page.file}`);
+function draw({ kicker, title, accent }) {
+	const parts = [{ value: title, fill: C.ink }];
+	if (accent) parts.push({ value: accent, fill: C.accent });
+	const { px, lines, step, height } = layout(parts);
+	const { x, y, w, h } = BOX;
+
+	let svg = rect(0, 0, W, H, C.bg);
+	for (let i = 0; i < 60; i++) svg += rect((i * 223) % W, (i * 71) % 420, 3, 3, C.faint, `opacity="${0.25 + (i % 4) * 0.12}"`);
+
+	svg += hill(530, 12, 26, "#0e1522", 40, W, H);
+	for (const [px0, py, size] of [[14, 446, 8], [118, 486, 6], [968, 480, 6], [1034, 454, 8], [1112, 430, 9]]) svg += pine(px0, py, size);
+	svg += hill(578, 12, 16, "#1b2434", 300, W, H) + hill(604, 12, 8, "#dfe7f2", 90, W, H);
+	for (let i = 0; i < 70; i++) {
+		const size = 3 + ((i * 7) % 4);
+		svg += rect((i * 197) % W, (i * 131) % 600, size, size, "#e8f1fb", `opacity="${0.25 + ((i * 11) % 40) / 100}"`);
+	}
+
+	svg += rect(x + 12, y + 12, w, h, "#000", 'opacity=".6"') + rect(x, y, w, h, C.card, `stroke="${C.frame}" stroke-width="5"`);
+	svg += sprite(x + PAD, y - 15, HEART, 5, { r: C.primary });
+	svg += pixels(x + PAD, y + 48, `* ${kicker.toUpperCase()}`, 4, C.accent);
+	const top = y + 104 + Math.round((212 - height) / 2);
+	lines.forEach(({ line, fill }, i) => (svg += pixels(x + PAD, top + i * step, line, px, fill)));
+	svg += pixels(x + PAD, y + h - 60, "THANATPHONG.IS-A.DEV", 3, C.muted);
+	svg += pixels(x + w - PAD - pixelWidth("WINTUNER", 3), y + h - 60, "WINTUNER", 3, C.faint);
+
+	return `<svg width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg">${svg}</svg>`;
 }
 
-for (const post of posts) {
-	await sharp(Buffer.from(postSvg(post.title)))
-		.resize(1200, 630)
-		.png({ compressionLevel: 9 })
-		.toFile(resolve(root, "public", "og-images", `${post.slug}.png`));
-	console.log(`generated public/og-images/${post.slug}.png`);
-}
+mkdirSync(resolve(out, "og-images"), { recursive: true });
+const jobs = [...pages, ...posts.map(({ slug, title }) => ({ file: `og-images/${slug}.png`, kicker: "Blog", title }))];
+await Promise.all(
+	jobs.map(async (job) => {
+		await sharp(Buffer.from(draw(job))).png({ compressionLevel: 9, palette: true }).toFile(resolve(out, job.file));
+		console.log(`generated ${job.file}`);
+	}),
+);
