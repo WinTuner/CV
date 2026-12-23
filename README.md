@@ -181,7 +181,7 @@ project; no text, images, icons or code were copied from these two.
 | [EinCode](https://eindev.ir) by Ehsan Ghaffar (MIT) | The template this site started from |
 | [OpenKodo](https://openkodo.ai) | The idea of a Christmas tree in the corner and a sleigh crossing the page, redrawn here as pixel art |
 | [Lucide](https://lucide.dev) (ISC, some icons MIT) | Icons on the site and in the pictures above |
-| [Press Start 2P](https://fonts.google.com/specimen/Press+Start+2P), [VT323](https://fonts.google.com/specimen/VT323), [IBM Plex](https://github.com/IBM/plex), [ThaiThai](https://ggbot.net) (SIL OFL 1.1) | Type on the site and in the pictures above |
+| [Press Start 2P](https://fonts.google.com/specimen/Press+Start+2P), [VT323](https://fonts.google.com/specimen/VT323), [IBM Plex](https://github.com/IBM/plex), [ThaiThai](app/fonts/OFL-ThaiThai.txt) (SIL OFL 1.1) | Type on the site and in the pictures above |
 | [Adafruit GFX Library](https://github.com/adafruit/Adafruit-GFX-Library) (BSD) | Many letter shapes in the social preview images match its 5×7 font |
 
 License texts for the pictures are in
