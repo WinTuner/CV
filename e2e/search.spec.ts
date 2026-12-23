@@ -9,7 +9,6 @@ test.describe("site search", () => {
 	for (const [name, viewport] of Object.entries({ desktop: DESKTOP, phone: PHONE })) {
 		test(`Ctrl+K opens one dialog that finds projects (${name})`, async ({ page }) => {
 			await page.setViewportSize(viewport);
-			// The shortcut works once the lazy search chunk has loaded.
 			await page.goto("/en", { waitUntil: "networkidle" });
 
 			await page.keyboard.press("Control+k");
@@ -31,6 +30,29 @@ test.describe("site search", () => {
 			await expect(dialog).toHaveCount(0);
 		});
 	}
+
+	test("Ctrl+K pressed before the search code loads still opens it", async ({ page }) => {
+		// Hold every script requested after hydration, which includes the palette.
+		let release = () => {};
+		const held = new Promise<void>((resolve) => (release = resolve));
+		let holding = false;
+		await page.route(/command-palette|\/_next\/static\/chunks\//, async (route) => {
+			if (holding) await held;
+			await route.continue();
+		});
+		page.on("domcontentloaded", () => (holding = true));
+
+		await page.goto("/en", { waitUntil: "domcontentloaded" });
+		// Hydrated once the header reacts to scrolling.
+		await expect(async () => {
+			await page.mouse.wheel(0, 200);
+			await expect(page.locator("header").first()).toHaveClass(/bg-background\/95/, { timeout: 500 });
+		}).toPass();
+		await page.keyboard.press("Control+k");
+		await expect(page.locator("[role=dialog]")).toHaveCount(0);
+		release();
+		await expect(page.locator("[role=dialog]")).toHaveCount(1);
+	});
 
 	test("the header icon opens search", async ({ page }) => {
 		await page.setViewportSize(DESKTOP);

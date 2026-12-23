@@ -85,6 +85,19 @@ export function Header() {
 		};
 	}, []);
 
+	// Listen here, not in the lazy palette: a press before its code arrives then
+	// opens the dialog as soon as it does.
+	useEffect(() => {
+		const onKeyDown = (e: KeyboardEvent) => {
+			if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+				e.preventDefault();
+				setIsSearchOpen((open) => !open);
+			}
+		};
+		window.addEventListener("keydown", onKeyDown);
+		return () => window.removeEventListener("keydown", onKeyDown);
+	}, []);
+
 	// Close mobile menu with Escape key + manage focus + trap Tab (a11y)
 	useEffect(() => {
 		if (!isMobileMenuOpen) {

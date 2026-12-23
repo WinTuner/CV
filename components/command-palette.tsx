@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
 import { useRouter } from "next/navigation";
 import {
@@ -148,8 +148,8 @@ function buildPostItems(
 }
 
 /**
- * Site search dialog. Mount it once: it owns the Ctrl/Cmd+K shortcut, while the
- * header owns `open` so several buttons can open the same dialog.
+ * Site search dialog. Mount it once: the header owns `open`, so its search
+ * buttons and the Ctrl/Cmd+K shortcut all share one dialog.
  */
 export function CommandPalette({
 	open,
@@ -168,27 +168,15 @@ export function CommandPalette({
 	const listRef = useRef<HTMLDivElement>(null);
 	const fetchRef = useRef<Promise<void> | null>(null);
 
-	const changeOpen = useCallback(
-		(next: boolean) => {
-			if (!next) {
-				setQuery("");
-				setFailed(false);
-			}
-			onOpenChange(next);
-		},
-		[onOpenChange],
-	);
-
-	useEffect(() => {
-		const onKeyDown = (e: KeyboardEvent) => {
-			if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
-				e.preventDefault();
-				changeOpen(!open);
-			}
-		};
-		window.addEventListener("keydown", onKeyDown);
-		return () => window.removeEventListener("keydown", onKeyDown);
-	}, [open, changeOpen]);
+	// Start fresh next time, whichever way the dialog was closed.
+	const [wasOpen, setWasOpen] = useState(open);
+	if (open !== wasOpen) {
+		setWasOpen(open);
+		if (!open) {
+			setQuery("");
+			setFailed(false);
+		}
+	}
 
 	// Load on open, however it was opened. A failed load is retried next time.
 	useEffect(() => {
@@ -222,7 +210,7 @@ export function CommandPalette({
 	const hasQuery = query.trim().length > 0;
 
 	const selectItem = (item: PaletteItem) => {
-		changeOpen(false);
+		onOpenChange(false);
 		if (/^https?:\/\//.test(item.url)) {
 			window.open(item.url, "_blank", "noopener,noreferrer");
 		} else {
@@ -269,7 +257,7 @@ export function CommandPalette({
 	const t = getUiText(language);
 
 	return (
-		<Dialog.Root open={open} onOpenChange={changeOpen}>
+		<Dialog.Root open={open} onOpenChange={onOpenChange}>
 			<Dialog.Portal>
 				<Dialog.Overlay className="fixed inset-0 z-[70] bg-black/60 backdrop-blur-sm" />
 				<Dialog.Content
