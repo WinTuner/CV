@@ -5,15 +5,30 @@ const PHONE = { width: 390, height: 844 };
 const searchButton = (page: Page) =>
 	page.getByRole("button", { name: "Search", exact: true });
 
+/**
+ * Every search dialog, even one hidden behind another. Matched by its list, as
+ * the Next.js dev overlay also has the dialog role.
+ */
+const searchDialog = (page: Page) =>
+	page.locator("[role=dialog]").filter({ has: page.locator("#command-palette-list") });
+
+/** Open the home page and wait until it reacts, shown by the header on scroll. */
+async function openHome(page: Page) {
+	await page.goto("/en", { waitUntil: "domcontentloaded" });
+	await expect(async () => {
+		await page.mouse.wheel(0, 200);
+		await expect(page.locator("header").first()).toHaveClass(/bg-background\/95/, { timeout: 500 });
+	}).toPass();
+}
+
 test.describe("site search", () => {
 	for (const [name, viewport] of Object.entries({ desktop: DESKTOP, phone: PHONE })) {
 		test(`Ctrl+K opens one dialog that finds projects (${name})`, async ({ page }) => {
 			await page.setViewportSize(viewport);
-			await page.goto("/en", { waitUntil: "networkidle" });
+			await openHome(page);
 
 			await page.keyboard.press("Control+k");
-			// Matched by attribute: a second dialog would hide the first from roles.
-			const dialog = page.locator("[role=dialog]");
+			const dialog = searchDialog(page);
 			await expect(dialog).toHaveCount(1);
 
 			await expect(page.getByRole("combobox")).toBeFocused();
@@ -32,34 +47,29 @@ test.describe("site search", () => {
 	}
 
 	test("Ctrl+K pressed before the search code loads still opens it", async ({ page }) => {
-		// Hold every script requested after hydration, which includes the palette.
+		// Hold back only the script that contains the search dialog.
 		let release = () => {};
 		const held = new Promise<void>((resolve) => (release = resolve));
-		let holding = false;
-		await page.route(/command-palette|\/_next\/static\/chunks\//, async (route) => {
-			if (holding) await held;
-			await route.continue();
+		await page.route(/\/_next\/static\/.*\.js/, async (route) => {
+			const response = await route.fetch();
+			const body = await response.text();
+			if (body.includes("command-palette-list")) await held;
+			await route.fulfill({ response, body });
 		});
-		page.on("domcontentloaded", () => (holding = true));
 
-		await page.goto("/en", { waitUntil: "domcontentloaded" });
-		// Hydrated once the header reacts to scrolling.
-		await expect(async () => {
-			await page.mouse.wheel(0, 200);
-			await expect(page.locator("header").first()).toHaveClass(/bg-background\/95/, { timeout: 500 });
-		}).toPass();
+		await openHome(page);
 		await page.keyboard.press("Control+k");
-		await expect(page.locator("[role=dialog]")).toHaveCount(0);
+		await expect(searchDialog(page)).toHaveCount(0);
 		release();
-		await expect(page.locator("[role=dialog]")).toHaveCount(1);
+		await expect(searchDialog(page)).toHaveCount(1);
 	});
 
 	test("the header icon opens search", async ({ page }) => {
 		await page.setViewportSize(DESKTOP);
 		await page.goto("/en");
 		await searchButton(page).first().click();
-		await expect(page.getByRole("dialog")).toHaveCount(1);
-		await expect(page.getByRole("dialog").getByText("Posts", { exact: true })).toBeVisible();
+		await expect(searchDialog(page)).toHaveCount(1);
+		await expect(searchDialog(page).getByText("Posts", { exact: true })).toBeVisible();
 	});
 
 	test("the icon in the phone menu opens search", async ({ page }) => {
@@ -67,10 +77,10 @@ test.describe("site search", () => {
 		await page.goto("/en");
 		await page.getByRole("button", { name: "Toggle menu" }).click();
 		await searchButton(page).last().click();
-		await expect(page.getByRole("dialog")).toHaveCount(1);
+		await expect(searchDialog(page)).toHaveCount(1);
 		await page.keyboard.type("boot");
 		await expect(
-			page.getByRole("dialog").getByRole("button", { name: /sample-boot/ }).first(),
+			searchDialog(page).getByRole("button", { name: /sample-boot/ }).first(),
 		).toBeVisible();
 	});
 });
