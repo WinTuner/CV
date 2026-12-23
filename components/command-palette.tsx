@@ -146,63 +146,66 @@ function buildPostItems(
 		icon: FileText,
 	}));
 }
-export function CommandPalette() {
+
+/**
+ * Site search dialog. Mount it once: it owns the Ctrl/Cmd+K shortcut, while the
+ * header owns `open` so several buttons can open the same dialog.
+ */
+export function CommandPalette({
+	open,
+	onOpenChange,
+}: {
+	open: boolean;
+	onOpenChange: (open: boolean) => void;
+}) {
 	const { language } = useLanguage();
 	const router = useRouter();
-	const [open, setOpen] = useState(false);
 	const [query, setQuery] = useState("");
 	const [results, setResults] = useState<SearchResult | null>(null);
-	const [loading, setLoading] = useState(false);
+	const [failed, setFailed] = useState(false);
 	const [activeIndex, setActiveIndex] = useState(0);
 	const inputRef = useRef<HTMLInputElement>(null);
 	const listRef = useRef<HTMLDivElement>(null);
-	const fetchRef = useRef<Promise<SearchResult> | null>(null);
+	const fetchRef = useRef<Promise<void> | null>(null);
+
+	const changeOpen = useCallback(
+		(next: boolean) => {
+			if (!next) {
+				setQuery("");
+				setFailed(false);
+			}
+			onOpenChange(next);
+		},
+		[onOpenChange],
+	);
 
 	useEffect(() => {
 		const onKeyDown = (e: KeyboardEvent) => {
 			if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
 				e.preventDefault();
-				setOpen((prev) => !prev);
+				changeOpen(!open);
 			}
 		};
 		window.addEventListener("keydown", onKeyDown);
 		return () => window.removeEventListener("keydown", onKeyDown);
-	}, []);
+	}, [open, changeOpen]);
 
-	const loadResults = useCallback(async () => {
-		if (results) return;
-		if (!fetchRef.current) {
-			fetchRef.current = fetch("/api/search")
-				.then((res) => {
-					if (!res.ok) throw new Error(`Search failed: ${res.status}`);
-					return res.json();
-				})
-				.then((data) => {
-					setResults(data as SearchResult);
-					return data as SearchResult;
-				})
-				.catch((err) => {
-					fetchRef.current = null;
-					setResults(null);
-					throw err;
-				});
-		}
-		return fetchRef.current;
-	}, [results]);
+	// Load on open, however it was opened. A failed load is retried next time.
+	useEffect(() => {
+		if (!open || results || fetchRef.current) return;
+		fetchRef.current = fetch("/api/search")
+			.then((res) => {
+				if (!res.ok) throw new Error(`Search failed: ${res.status}`);
+				return res.json();
+			})
+			.then((data) => setResults(data as SearchResult))
+			.catch(() => {
+				fetchRef.current = null;
+				setFailed(true);
+			});
+	}, [open, results]);
 
-	const handleOpenChange = (next: boolean) => {
-		setOpen(next);
-		if (next) {
-			setQuery("");
-			setActiveIndex(0);
-			if (!results && !fetchRef.current) {
-				setLoading(true);
-				loadResults()
-					.catch(() => {})
-					.finally(() => setLoading(false));
-			}
-		}
-	};
+	const loading = open && !results && !failed;
 
 	const flatItems = useMemo<PaletteItem[]>(() => {
 		const pages = buildPageItems(language);
@@ -219,7 +222,7 @@ export function CommandPalette() {
 	const hasQuery = query.trim().length > 0;
 
 	const selectItem = (item: PaletteItem) => {
-		setOpen(false);
+		changeOpen(false);
 		if (/^https?:\/\//.test(item.url)) {
 			window.open(item.url, "_blank", "noopener,noreferrer");
 		} else {
@@ -266,125 +269,114 @@ export function CommandPalette() {
 	const t = getUiText(language);
 
 	return (
-		<>
-			<button
-				type="button"
-				onClick={() => handleOpenChange(true)}
-				className="flex size-9 items-center justify-center text-muted-foreground transition-colors duration-200 hover:text-foreground"
-				aria-label={t.placeholder}
-			>
-				<Search className="size-4" />
-			</button>
+		<Dialog.Root open={open} onOpenChange={changeOpen}>
+			<Dialog.Portal>
+				<Dialog.Overlay className="fixed inset-0 z-[70] bg-black/60 backdrop-blur-sm" />
+				<Dialog.Content
+					className="fixed left-1/2 top-[15vh] z-[80] w-[min(92vw,42rem)] -translate-x-1/2 rounded-md border border-border bg-card shadow-2xl outline-none"
+					aria-describedby={undefined}
+					onKeyDown={handleKeyDown}
+				>
+					<div className="flex items-center gap-3 border-b border-border px-5">
+						<Search className="size-4 shrink-0 text-muted-foreground" />
+						<Dialog.Title className="sr-only">{t.placeholder}</Dialog.Title>
+						<input
+							ref={inputRef}
+							type="text"
+							value={query}
+							onChange={(e) => setQuery(e.target.value)}
+							placeholder={t.placeholder}
+							className="h-14 w-full bg-transparent text-base outline-none placeholder:text-muted-foreground/70"
+							role="combobox"
+							aria-expanded="true"
+							aria-controls="command-palette-list"
+							aria-autocomplete="list"
+						/>
+						{loading && <Loader2 className="size-4 shrink-0 animate-spin text-muted-foreground" />}
+						<kbd className="hidden shrink-0 items-center gap-1 border border-border px-1.5 py-0.5 font-mono text-[10px] text-faint sm:flex">
+							<CornerDownLeft className="size-3" />
+							{t.hint}
+						</kbd>
+					</div>
 
-			<Dialog.Root open={open} onOpenChange={handleOpenChange}>
-				<Dialog.Portal>
-					<Dialog.Overlay className="fixed inset-0 z-[70] bg-black/60 backdrop-blur-sm" />
-					<Dialog.Content
-						className="fixed left-1/2 top-[15vh] z-[80] w-[min(92vw,42rem)] -translate-x-1/2 rounded-md border border-border bg-card shadow-2xl outline-none"
-						aria-describedby={undefined}
-						onKeyDown={handleKeyDown}
+					<div
+						ref={listRef}
+						id="command-palette-list"
+						className="max-h-[50vh] overflow-y-auto p-2"
 					>
-						<div className="flex items-center gap-3 border-b border-border px-5">
-							<Search className="size-4 shrink-0 text-muted-foreground" />
-							<Dialog.Title className="sr-only">{t.placeholder}</Dialog.Title>
-							<input
-								ref={inputRef}
-								type="text"
-								value={query}
-								onChange={(e) => setQuery(e.target.value)}
-								placeholder={t.placeholder}
-								className="h-14 w-full bg-transparent text-base outline-none placeholder:text-muted-foreground/70"
-								role="combobox"
-								aria-expanded="true"
-								aria-controls="command-palette-list"
-								aria-autocomplete="list"
-							/>
-							{loading && <Loader2 className="size-4 shrink-0 animate-spin text-muted-foreground" />}
-							<kbd className="hidden shrink-0 items-center gap-1 border border-border px-1.5 py-0.5 font-mono text-[10px] text-faint sm:flex">
-								<CornerDownLeft className="size-3" />
-								{t.hint}
-							</kbd>
-						</div>
-
-						<div
-							ref={listRef}
-							id="command-palette-list"
-							className="max-h-[50vh] overflow-y-auto p-2"
-						>
-							{flatItems.length === 0 && (
-								<p className="px-4 py-10 text-center font-mono text-sm text-muted-foreground">
-									{t.empty}
-								</p>
-							)}
-
-							{flatItems.map((item, index) => {
-								const prev = flatItems[index - 1];
-								const showSectionHeader = !prev || prev.section !== item.section;
-								return (
-									<div key={item.id}>
-										{showSectionHeader && (
-											<p className="px-4 pb-1 pt-3 font-mono text-[10.5px] text-faint">
-												{item.section}
-											</p>
-										)}
-										<button
-											type="button"
-											data-index={index}
-											onClick={() => selectItem(item)}
-											onMouseMove={() => setActiveIndex(index)}
-											className={cn(
-												"flex w-full items-center gap-3 rounded-lg px-4 py-2.5 text-left transition-colors duration-150",
-												activeIndex === index
-													? "bg-secondary text-foreground"
-													: "text-foreground",
-											)}
-										>
-											<item.icon className="size-4 shrink-0" />
-											<span className="min-w-0 flex-1">
-												<span className="block truncate text-sm font-medium">
-													{item.title}
-												</span>
-												{item.subtitle && (
-													<span className="block truncate text-xs text-muted-foreground">
-														{item.subtitle}
-													</span>
-												)}
-											</span>
-											{index === activeIndex && (
-												<CornerDownLeft className="size-3.5 shrink-0 text-muted-foreground" />
-											)}
-										</button>
-									</div>
-								);
-							})}
-
-							{hasQuery && loading && flatItems.length === 0 && (
-								<div className="space-y-2 px-2 py-2">
-									{[0, 1, 2].map((n) => (
-										<div key={n} className="h-12 rounded-md bg-secondary" />
-									))}
-								</div>
-							)}
-						</div>
-
-						<div className="flex items-center justify-between border-t border-border px-5 py-2.5">
-							<p className="font-mono text-[10px] text-muted-foreground">
-								↑↓ {language === "th" ? "เลือก" : language === "ja" ? "選択" : language === "zh" ? "选择" : "navigate"} · ↵{" "}
-								{language === "th" ? "เปิด" : language === "ja" ? "開く" : language === "zh" ? "打开" : "open"}
+						{flatItems.length === 0 && (
+							<p className="px-4 py-10 text-center font-mono text-sm text-muted-foreground">
+								{t.empty}
 							</p>
-							<Dialog.Close asChild>
-								<button
-									type="button"
-									className="flex size-7 items-center justify-center rounded text-muted-foreground transition-colors hover:text-foreground"
-									aria-label={t.close}
-								>
-									<X className="size-4" />
-								</button>
-							</Dialog.Close>
-						</div>
-					</Dialog.Content>
-				</Dialog.Portal>
-			</Dialog.Root>
-		</>
+						)}
+
+						{flatItems.map((item, index) => {
+							const prev = flatItems[index - 1];
+							const showSectionHeader = !prev || prev.section !== item.section;
+							return (
+								<div key={item.id}>
+									{showSectionHeader && (
+										<p className="px-4 pb-1 pt-3 font-mono text-[10.5px] text-faint">
+											{item.section}
+										</p>
+									)}
+									<button
+										type="button"
+										data-index={index}
+										onClick={() => selectItem(item)}
+										onMouseMove={() => setActiveIndex(index)}
+										className={cn(
+											"flex w-full items-center gap-3 rounded-lg px-4 py-2.5 text-left transition-colors duration-150",
+											activeIndex === index
+												? "bg-secondary text-foreground"
+												: "text-foreground",
+										)}
+									>
+										<item.icon className="size-4 shrink-0" />
+										<span className="min-w-0 flex-1">
+											<span className="block truncate text-sm font-medium">
+												{item.title}
+											</span>
+											{item.subtitle && (
+												<span className="block truncate text-xs text-muted-foreground">
+													{item.subtitle}
+												</span>
+											)}
+										</span>
+										{index === activeIndex && (
+											<CornerDownLeft className="size-3.5 shrink-0 text-muted-foreground" />
+										)}
+									</button>
+								</div>
+							);
+						})}
+
+						{hasQuery && loading && flatItems.length === 0 && (
+							<div className="space-y-2 px-2 py-2">
+								{[0, 1, 2].map((n) => (
+									<div key={n} className="h-12 rounded-md bg-secondary" />
+								))}
+							</div>
+						)}
+					</div>
+
+					<div className="flex items-center justify-between border-t border-border px-5 py-2.5">
+						<p className="font-mono text-[10px] text-muted-foreground">
+							↑↓ {language === "th" ? "เลือก" : language === "ja" ? "選択" : language === "zh" ? "选择" : "navigate"} · ↵{" "}
+							{language === "th" ? "เปิด" : language === "ja" ? "開く" : language === "zh" ? "打开" : "open"}
+						</p>
+						<Dialog.Close asChild>
+							<button
+								type="button"
+								className="flex size-7 items-center justify-center rounded text-muted-foreground transition-colors hover:text-foreground"
+								aria-label={t.close}
+							>
+								<X className="size-4" />
+							</button>
+						</Dialog.Close>
+					</div>
+				</Dialog.Content>
+			</Dialog.Portal>
+		</Dialog.Root>
 	);
 }

@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import dynamic from "next/dynamic";
 import { cn } from "@/lib/utils";
 import { GithubIcon, LinkedinIcon } from "./social-icons";
-import { Gamepad2, ArrowUpRight } from "lucide-react";
+import { Gamepad2, ArrowUpRight, Search } from "lucide-react";
 import { LanguageToggle } from "./language-toggle";
 import { useLanguage } from "./language-provider";
 import { localePath, stripLocalePath } from "@/constants/languages";
@@ -34,9 +34,26 @@ const socialLinks = [
 	{ label: "Gearz", href: SOCIAL_LINKS.gearz, icon: Gamepad2 },
 ];
 
+const SEARCH_LABEL = { en: "Search", th: "ค้นหา", ja: "検索", zh: "搜索" } as const;
+
+function SearchButton({ onClick }: { onClick: () => void }) {
+	const { language } = useLanguage();
+	return (
+		<button
+			type="button"
+			onClick={onClick}
+			className="flex size-9 items-center justify-center text-muted-foreground transition-colors duration-200 hover:text-foreground"
+			aria-label={SEARCH_LABEL[language]}
+		>
+			<Search className="size-4" />
+		</button>
+	);
+}
+
 export function Header() {
 	const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 	const [isScrolled, setIsScrolled] = useState(false);
+	const [isSearchOpen, setIsSearchOpen] = useState(false);
 	const menuToggleRef = useRef<HTMLButtonElement>(null);
 	const firstMenuLinkRef = useRef<HTMLAnchorElement>(null);
 	const mobileMenuRef = useRef<HTMLDivElement>(null);
@@ -179,7 +196,7 @@ export function Header() {
 								</a>
 							))}
 							<div className="flex items-center">
-								<CommandPalette />
+								<SearchButton onClick={() => setIsSearchOpen(true)} />
 							</div>
 							<div className="flex items-center">
 								<LanguageToggle />
@@ -260,7 +277,7 @@ export function Header() {
 							))}
 
 							<div className="mt-3 flex flex-wrap items-center gap-3 pt-4">
-								<CommandPalette />
+								<SearchButton onClick={() => setIsSearchOpen(true)} />
 								{socialLinks.map((link) => (
 									<a
 										key={link.label}
@@ -286,6 +303,8 @@ export function Header() {
 					</div>
 				</div>
 			</div>
+			{/* One dialog for both search buttons and the Ctrl/Cmd+K shortcut. */}
+			<CommandPalette open={isSearchOpen} onOpenChange={setIsSearchOpen} />
 		</header>
 	);
 }

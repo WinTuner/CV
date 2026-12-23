@@ -111,6 +111,7 @@ Failures write traces and screenshots to `test-results/`.
 | --- | --- |
 | `e2e/language.spec.ts` | Switching to Thai via the dropdown changes the URL prefix and survives a reload, unprefixed paths redirect to a language, `/th` deep links render Thai |
 | `e2e/projects.spec.ts` | Category filter narrows the grid, clear restores it, search filters cards by title |
+| `e2e/search.spec.ts` | Ctrl+K opens and closes a single search dialog on desktop and phone, results load, both header icons open it |
 | `e2e/print.spec.ts` | `?print=true` auto-triggers `window.print` once, manual print button, photos stay visible when printing |
 | `e2e/blog.spec.ts` | RSS feed entry point, post page content + JSON-LD |
 | `e2e/security.spec.ts` | Baseline hardening headers on every route, no CSP violations on interactive pages, theme-aware favicons |
