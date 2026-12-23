@@ -124,6 +124,11 @@ jobs:
           echo "Playwright install failed after 3 attempts"
           exit 1
 
+      # Test what ships. The dev server compiles pages on demand and reloads
+      # them mid-test, which made specs flaky.
+      - name: Build
+        run: npm run build
+
       - name: Run Playwright (smoke + axe)
         run: npx playwright test --project=chromium
 

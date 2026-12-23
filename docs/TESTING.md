@@ -55,7 +55,8 @@ Configuration (`playwright.config.ts`):
 - `forbidOnly: !!process.env.CI` — a stray `test.only` fails the CI run.
 - Port **3100** by default (`PORT = process.env.E2E_PORT ?? 3100`), overridable
   with `E2E_PORT`; the full base URL is overridable with `E2E_BASE_URL`.
-- `webServer` boots `npm run dev -- --port 3100` automatically with a 120 s
+- `webServer` boots the dev server on port 3100 automatically, or the production
+  build (`npm run start`) when `CI` is set, with a 120 s
   timeout and `reuseExistingServer: true` — if something already answers on the
   URL (e.g. a preview deploy pointed to by `E2E_BASE_URL`), no server is started.
 
@@ -195,8 +196,9 @@ on `ubuntu-24.04` with Node 22 and `npm ci`, and both set
 1. Cache `~/.cache/ms-playwright`, keyed on the lockfile hash
 2. `npx playwright install --with-deps chromium`, retried up to 3 times with a
    20 s backoff (the runner's apt mirror flakes)
-3. `npx playwright test --project=chromium` — starts the dev server on port 3100
-4. On failure, uploads `test-results/` as the `playwright-traces` artifact
+3. `npm run build`
+4. `npx playwright test --project=chromium` — serves that build on port 3100
+5. On failure, uploads `test-results/` as the `playwright-traces` artifact
    (7-day retention)
 
 Playwright is not run if `verify` fails, so unit failures block the E2E job.

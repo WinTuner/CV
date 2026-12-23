@@ -69,8 +69,8 @@ These are not app configuration, but the code branches on them.
 | `NODE_ENV` | No | set by Next.js | In `next.config.mjs`: selects `distDir` (`.next-build` for non-Vercel production builds), enables console stripping, production asset caching, and drops `'unsafe-eval'` from the CSP. |
 | `VERCEL` | No | unset | Set to `"1"` by Vercel. Forces `distDir` to `.next` and gates `<Analytics />` / `<SpeedInsights />` in `app/layout.tsx` (their scripts 404 outside Vercel). |
 | `ANALYZE` | No | unset | `ANALYZE=true` enables `@next/bundle-analyzer` (`next.config.mjs`). `npm run analyze` sets it. |
-| `CI` | No | unset | Set by GitHub Actions. Controls Playwright retries (2), workers (2), reporter (`github`), and `forbidOnly`. |
-| `E2E_PORT` | No | `3100` | Port Playwright boots `next dev` on and targets at `http://localhost:<port>`. |
+| `CI` | No | unset | Set by GitHub Actions. Controls Playwright retries (2), workers (2), reporter (`github`), and `forbidOnly`, and makes it test the production build instead of the dev server. |
+| `E2E_PORT` | No | `3100` | Port Playwright boots its server on and targets at `http://localhost:<port>`. |
 | `E2E_BASE_URL` | No | `http://localhost:<E2E_PORT>` | Overrides the base URL, e.g. to run the same specs against a preview deploy. |
 | `CLOUDINARY_CLOUD_NAME` | Yes (upload script only) | unset | Cloudinary account cloud name for `npm run upload:images`. |
 | `CLOUDINARY_API_KEY` | Yes (upload script only) | unset | Cloudinary API key for the upload script. |

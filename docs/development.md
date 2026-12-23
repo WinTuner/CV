@@ -207,8 +207,8 @@ imports read `@/lib/github`, `@/components/ui/button`.
      `npm run build`, then Lighthouse CI against
      `config/lighthouserc.json` (performance ≥ 0.80; accessibility, best
      practices, and SEO ≥ 0.90).
-  2. **e2e** — runs only after `verify` passes; installs Chromium and runs
-     `npx playwright test --project=chromium`, uploading `test-results/`
+  2. **e2e** — runs only after `verify` passes; installs Chromium, builds the
+     site, and runs `npx playwright test --project=chromium`, uploading `test-results/`
      traces on failure.
 - Before pushing, run the local gates:
   `npx tsc --noEmit && npm run lint -- --max-warnings=0 && npm test`.

@@ -5,7 +5,8 @@ const BASE_URL = process.env.E2E_BASE_URL ?? `http://localhost:${PORT}`;
 
 /**
  * E2E suite: smoke specs for language toggle, project filters, print flow,
- * plus axe-core accessibility scans. The dev server is booted automatically;
+ * plus axe-core accessibility scans. A server is booted automatically: the dev
+ * server locally, the production build in CI (run `npm run build` first);
  * point E2E_BASE_URL at a preview deploy to run the same specs remotely
  * (webServer is skipped when the port already answers).
  */
@@ -27,7 +28,7 @@ export default defineConfig({
 		},
 	],
 	webServer: {
-		command: `npm run dev -- --port ${PORT}`,
+		command: `npm run ${process.env.CI ? "start" : "dev"} -- --port ${PORT}`,
 		url: BASE_URL,
 		reuseExistingServer: true,
 		timeout: 120_000,
