@@ -13,6 +13,7 @@ import { SmoothScroll } from "@/components/smooth-scroll";
 import { ScrollProgress } from "@/components/scroll-progress";
 import { BackToTop } from "@/components/back-to-top";
 import { EasterEgg } from "@/components/easter-egg";
+import { ChristmasLayer, isChristmasWindow } from "@/components/christmas-layer";
 import { Snowfield } from "@/components/snowfield";
 import "./globals.css";
 import { SITE_URL } from "@/lib/site";
@@ -231,6 +232,7 @@ export default async function RootLayout({
 							animation on this tree delayed LCP by ~740ms in lab. */}
 						{children}
 						<Snowfield />
+						{isChristmasWindow(new Date()) ? <ChristmasLayer /> : null}
 			<ScrollProgress />
 						<BackToTop />
 						<EasterEgg />
