@@ -1,6 +1,7 @@
 # Deployment
 
-The site is a standard Next.js 16 app with ISR. It runs anywhere a Node
+The site is a standard Next.js 16 app. Pages render per request on top of
+cached data. It runs anywhere a Node
 server runs — Vercel, Netlify, Railway, or your own VPS.
 
 ## Vercel (recommended)
@@ -30,26 +31,26 @@ Everything is optional — the site degrades gracefully when unset:
 | `NEXT_PUBLIC_SITE_URL` | Canonical URL for sitemap/OG/RSS | Production URL |
 | `GITHUB_TOKEN` | Higher GitHub API rate limits + real contribution calendar | Bundled fallback data |
 | `NOTION_API_KEY`, `NOTION_DATABASE_ID` | Blog via Notion CMS | Bundled posts |
-| — (no env var) | Medium posts merge from the RSS feed URL in `lib/site.ts` (`MEDIUM_FEED_URL`) | No Medium posts |
+| `MEDIUM_FEED_URL` | Medium RSS feed merged into the blog | The owner's feed |
+| `NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME` | Serves photos, which are not in git | Local `public/` files, so photos 404 on a fresh clone |
 | `NEWSLETTER_WEBHOOK_URL` | Newsletter signup endpoint | `501` + graceful UI |
 | `CONTACT_WEBHOOK_URL` | Contact form endpoint | `501` + graceful UI |
-| `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN` | Optional rate limiting for webhooks | — |
+| `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN` | Stores newsletter emails when no newsletter webhook is set | `501` + graceful UI |
 
 ## CI (GitHub Actions)
 
 `.github/workflows/ci.yml` runs on every push/PR to `main`:
-`npm ci` → `npx tsc --noEmit` → `npm run lint` → `npm test` → `npm run build`.
-A red CI blocks merging; keep the build green before deploying.
+`npm ci` → `npx tsc --noEmit` → `npm run lint` → `npm test` → `npm run build` →
+Lighthouse CI, then the Playwright suite as a second job. `main` requires both
+jobs to pass, but the owner can bypass that by pushing directly.
 
 ## Caching & Data Freshness
 
 | Data | Strategy |
 | --- | --- |
-| GitHub repos / WIP | `revalidate = 3600` + 10-min in-memory cache |
-| GitHub activity events | `revalidate = 900` + 10-min in-memory cache |
-| GitHub contribution calendar | `revalidate = 3600` (GraphQL, token only) |
-| Homepage GitHub aggregate | No route-level `revalidate`; its GitHub fetches use `revalidate = 3600` |
-| Blog posts (Notion/Medium) | ISR with a revalidation schedule |
+| GitHub repos | `revalidate = 3600` + 10-min in-memory cache |
+| GitHub contribution calendar | `revalidate = 3600` + 10-min in-memory cache (GraphQL, token only) |
+| Blog posts | Notion `revalidate = 60` + 2-min in-memory cache; Medium `revalidate = 900` |
 | Static assets | Next.js immutable caching under `/_next/static` |
 
 ## Self-Hosting (alternative)
@@ -57,7 +58,7 @@ A red CI blocks merging; keep the build green before deploying.
 ```bash
 npm ci
 npm run build
-npm start          # serves the ISR build on :3000
+npm start          # serves the build on :3000
 ```
 
 Behind nginx: proxy `http://localhost:3000`, enable gzip, and cache
@@ -79,4 +80,4 @@ self-host.
 
 ---
 
-**Last updated**: August 2026
+**Last updated**: December 2026

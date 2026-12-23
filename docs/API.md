@@ -1,9 +1,9 @@
 <!-- generated-by: gsd-doc-writer -->
 # API
 
-The site exposes eight route handlers under `app/api/`. Six are read-only `GET`s that serve data already cached server-side, and two are `POST`s used by the contact form and newsletter form. Every handler is a thin wrapper: validation and rate limiting live in the route file, data fetching and caching live in `lib/github.ts`, `lib/notion-blog.ts`, and `lib/security.ts`.
+The site exposes seven route handlers under `app/api/`. Five are read-only `GET`s that serve data already cached server-side, and two are `POST`s used by the contact form and newsletter form. Every handler is a thin wrapper: validation and rate limiting live in the route file, data fetching and caching live in `lib/github.ts`, `lib/notion-blog.ts`, and `lib/security.ts`.
 
-There is no OpenAPI/Swagger spec and no API versioning — these routes exist to serve this site's own client components (terminal widget, workbench, project grid, contribution graph, command palette) rather than third-party consumers.
+There is no OpenAPI/Swagger spec and no API versioning — these routes exist to serve this site's own client components (project lists, contribution graph, contributor avatars, command palette) rather than third-party consumers.
 
 ## Authentication
 
@@ -19,41 +19,17 @@ Base URL: the deployment origin (`NEXT_PUBLIC_SITE_URL`, default `https://thanat
 
 | Method | Path | Description | Auth Required | Rate limited |
 | --- | --- | --- | --- | --- |
-| GET | `/api/activity` | Recent GitHub activity (commits, PRs, repo creation) | No | No |
 | GET | `/api/contributors` | Upstream repo contributor list (`?owner=&repo=`) | No | No |
 | GET | `/api/contributions` | Contribution calendar (weeks of days + total) | No | No |
 | GET | `/api/repos` | Live GitHub projects, newest push first | No | No |
 | GET | `/api/search` | Search index: projects + localized blog posts | No | No |
-| GET | `/api/wip` | Top 3 active repos as "work in progress" items | No | No |
+| GET | `/api/medium` | The Medium RSS feed, forwarded as XML | No | No |
 | POST | `/api/contact` | Forward a contact-form submission to a webhook | No | Yes (5/min) |
 | POST | `/api/subscribe` | Capture a newsletter email (webhook or Upstash Redis) | No | Yes (5/min) |
 
-All handlers set `Content-Type: application/json`. Every response body is JSON, including errors.
+Every handler returns JSON, including errors, except `/api/medium`, which returns RSS XML.
 
 ## Request/response formats
-
-### GET /api/activity
-
-No parameters. Returns an array of `ActivityItem` (`lib/github.ts`):
-
-```json
-[
-  {
-    "type": "pr",
-    "project": "AutoOS",
-    "message": { "en": "Opened pull request", "th": "เปิด pull request" },
-    "time": "2026-06-23T12:00:00Z",
-    "prAction": "opened",
-    "prTitle": "Add simulator telemetry hooks"
-  }
-]
-```
-
-`type` is one of `commit | pr | create | branch`; `message` is either a `{ en, th }` object or a plain string. `prAction` (`opened | closed | merged`) and `prTitle` appear only on PR items. Falls back to curated static activity when GitHub is unreachable.
-
-- Route segment: `export const revalidate = 30`
-- `Cache-Control: public, max-age=15, s-maxage=60, stale-while-revalidate=300`
-- `lib/github.ts`: 10-minute in-memory cache + 15-minute upstream ISR
 
 ### GET /api/contributors
 
@@ -148,30 +124,14 @@ Returns `{ projects, posts }` using the same `Project` shape as `/api/repos` and
 - Route segment: `export const dynamic = "force-dynamic"`
 - No explicit `Cache-Control` header; the underlying `getGithubRepos()` / `getLocalizedBlogPostsFromBackend()` caches absorb repeat calls.
 
-### GET /api/wip
+### GET /api/medium
 
-No parameters. Returns an array of `WipItem` (top 3 active repos):
+No parameters. Forwards the feed at `MEDIUM_FEED_URL` unchanged, as `application/rss+xml`. It exists because some networks block medium.com: outside Vercel, `lib/medium-blog.ts` falls back to this route on the production site when the direct request fails.
 
-```json
-[
-  {
-    "id": 123456789,
-    "name": "AutoOS",
-    "description": "…",
-    "progress": 60,
-    "lastUpdated": "2026-06-23T12:00:00Z",
-    "url": "https://github.com/WinTuner/AutoOS",
-    "branch": "main",
-    "commits": 128
-  }
-]
-```
+Returns `502` with an empty body when the feed cannot be fetched.
 
-`commits` is `null` when the commit count could not be read from GitHub. Falls back to curated static items when GitHub is unreachable.
-
-- Route segment: `export const revalidate = 30`
-- `Cache-Control: public, max-age=30, s-maxage=120, stale-while-revalidate=600`
-- `lib/github.ts`: 10-minute in-memory cache + 1-hour upstream ISR
+- Route segment: `export const revalidate = 900`
+- `Cache-Control: public, s-maxage=900, stale-while-revalidate=3600`
 
 ### POST /api/contact
 
@@ -211,7 +171,7 @@ If neither backend is configured: `501 {"error":"Subscription service is not rea
 
 ## Error codes
 
-Errors are JSON: `{ "error": "human-readable message" }`. The two POST routes never cache errors.
+Errors are JSON: `{ "error": "human-readable message" }`, except the empty `502` from `/api/medium`. The `501` responses are sent with `Cache-Control: no-store`.
 
 | Status | Meaning | Where |
 | --- | --- | --- |
@@ -220,9 +180,9 @@ Errors are JSON: `{ "error": "human-readable message" }`. The two POST routes ne
 | `429` | Rate limit exceeded; includes `Retry-After` in seconds | `contact`, `subscribe` |
 | `500` | Deployer misconfiguration — webhook URL is not a safe absolute `https:` URL | `contact`, `subscribe` |
 | `501` | Feature not configured — the relevant environment variable(s) are unset | `contact`, `subscribe` |
-| `502` | Upstream webhook/Redis failed or was unreachable | `contact`, `subscribe` |
+| `502` | Upstream webhook, Redis or Medium feed failed or was unreachable | `contact`, `subscribe`, `medium` |
 
-The `GET` routes do not produce error responses for upstream GitHub/Notion failures; they return static fallbacks (repos, activity, WIP) or empty/offline data (contributors, contributions) with `200`.
+The JSON `GET` routes do not produce error responses for upstream GitHub/Notion failures; they return static fallbacks (repos) or empty/offline data (contributors, contributions) with `200`.
 
 ## Rate limits
 

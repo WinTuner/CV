@@ -109,7 +109,7 @@ Failures write traces and screenshots to `test-results/`.
 
 | Spec | Covers |
 | --- | --- |
-| `e2e/language.spec.ts` | EN/TH toggle via the dropdown, `?lang=th` deep links, persistence across reload |
+| `e2e/language.spec.ts` | Switching to Thai via the dropdown changes the URL prefix and survives a reload, unprefixed paths redirect to a language, `/th` deep links render Thai |
 | `e2e/projects.spec.ts` | Category filter narrows the grid, clear restores it, search filters cards by title |
 | `e2e/print.spec.ts` | `?print=true` auto-triggers `window.print` once, manual print button, photos stay visible when printing |
 | `e2e/blog.spec.ts` | RSS feed entry point, post page content + JSON-LD |
@@ -147,7 +147,7 @@ the assertions see.
 - Assert on roles and ARIA attributes (`getByRole`, `toHaveAttribute`,
   `[role="status"]`) rather than CSS classes — the component tests follow this
   pattern.
-- Time-dependent UI (e.g. Christmas layer) takes an explicit date argument
+- Time-dependent UI (e.g. the Christmas layer) takes an explicit date argument
   rather than mocking `Date` — see `components/__tests__/christmas-layer.test.ts`.
 
 ### E2E tests

@@ -8,12 +8,13 @@ The codebase has already adopted the baseline optimizations:
 | --- | --- |
 | Image formats | ✅ AVIF + WebP configured, remote patterns allowed |
 | Type safety | ✅ `ignoreBuildErrors: false`, `npx tsc --noEmit` runs in CI |
-| Fonts | ✅ Geist + Geist Mono + Mitr via `next/font`, `display: swap`, used as CSS vars |
-| ISR / caching | ✅ GitHub & blog data revalidate on a schedule + 10-min in-memory cache (Notion 2-min) |
-| Loading states | ✅ `loading.tsx` skeletons at the root, blog, blog post, projects and workbench routes |
+| Fonts | ✅ Five families via `next/font`, `display: swap`, used as CSS vars |
+| CSS | ✅ Global stylesheet inlined (`experimental.inlineCss`) |
+| Data caching | ✅ GitHub & blog data revalidate on a schedule + 10-min in-memory cache (Notion 2-min) |
+| Loading states | ✅ `loading.tsx` skeletons at the root, blog, blog post and projects routes |
 | Error boundaries | ✅ `error.tsx` at root and per-route-group |
 | Streaming | ✅ Suspense around async data fetching (home page streams the
-  GitHub-backed sections; projects & workbench pages stream their lists) |
+  GitHub-backed sections; the projects page streams its list) |
 | Scroll performance | ✅ `content-visibility-auto` on below-the-fold sections |
 | Hydration | ✅ Client widgets kept small and memoized; server-first sections |
 | Progressive enhancement | ✅ `html.no-js` fallback keeps `opacity-0`-gated content
@@ -22,34 +23,32 @@ The codebase has already adopted the baseline optimizations:
 
 ## What's Already In Place
 
-- **Font loading**: `app/layout.tsx` loads Geist + Geist Mono + Mitr
-  (rounded display family, Latin + Thai at weights 400–700) with `subsets`,
-  `variable`, and `display: swap`, wired into
-  `--font-sans` / `--font-mono` / `--font-serif` via `@theme inline`.
-- **Image pipeline**: `next.config.mjs` enables AVIF/WebP and a permissive
-  `remotePatterns` block (images are also pre-optimized by
+- **Font loading**: `app/layout.tsx` loads IBM Plex Sans Thai (400, 500, 600)
+  for body text, IBM Plex Mono (400, 500), Press Start 2P for display type,
+  VT323 for numerals, and the local ThaiThai pixel face for the Thai hero. All
+  use `display: swap` and are exposed through `@theme inline`.
+- **Image pipeline**: `next.config.mjs` enables AVIF/WebP and an explicit
+  `remotePatterns` allowlist (images are also pre-optimized by
   `scripts/optimize-images.mjs`).
-- **Reduced motion**: `@media (prefers-reduced-motion: reduce)` disables the
-  ambient animation set in `app/globals.css`.
+- **Reduced motion**: `@media (prefers-reduced-motion: reduce)` turns off
+  the snow, sleigh and other ambient animation in `app/globals.css`.
 - **Paint containment**: `.content-visibility-auto` on long sections.
 
-## Bundle Size (measured October 2026)
+## Bundle Size (measured December 23, 2026)
 
-First-load JS (uncompressed) per route, from `.next-build/diagnostics/route-bundle-stats.json`
-(local production builds use `distDir: .next-build`, Vercel builds use `.next`),
-after the CommandPalette lazy-mount optimization; re-measured
-September 2026 after the 16.3.6 patch round — down ~20–40KB per route;
-re-measured October 2026 after adding Lenis smooth-scroll — lazy chunk,
-off the first-load bundle; re-measured Oct 2026 after the 16.3.8 patch
-round; re-measured Oct 20, 2026 — up ~25KB per route vs the September
-figures, still under the 800KiB budget):
+First-load JS (uncompressed) per route, from
+`.next-build/diagnostics/route-bundle-stats.json` (local production builds use
+`distDir: .next-build`, Vercel builds use `.next`). October 2026 figures are
+kept for comparison:
 
-| Route | First-load JS |
-| --- | --- |
-| `/` (home) | ~682KB |
-| `/introduction` | ~653KB |
-| `/blog` | ~610KB |
-| `/projects` | ~603KB |
+| Route | December | October |
+| --- | --- | --- |
+| `/` (home) | ~670KB | ~682KB |
+| `/introduction` | ~656KB | ~653KB |
+| `/blog` | ~593KB | ~610KB |
+| `/blog/[postSlug]` | ~590KB | — |
+| `/projects` | ~579KB | ~603KB |
+| `/case-study/muanjai` | ~578KB | — |
 
 Notes:
 - The bulk (~370KB) is the Next.js 16 + React 19 framework runtime that every
@@ -69,8 +68,9 @@ Notes:
 ## CI Guardrails
 
 - **Lighthouse CI** — `.github/workflows/ci.yml` runs `treosh/lighthouse-ci-action`
-  after each build (scores: performance ≥0.85, accessibility ≥0.9,
-  best-practices ≥0.9, SEO ≥0.9) across `/`, `/introduction`, `/projects`, `/blog`.
+  after each build (scores: performance ≥0.80, accessibility ≥0.9,
+  best-practices ≥0.9, SEO ≥0.9) across the English
+  home, resume, projects and blog pages.
 - **Resource budgets** — `config/budgets.json` fails the build if scripts exceed
   800KiB or the total page weight exceeds 2500KiB on any audited URL.
 - **Vercel Speed Insights** — ✅ installed (`@vercel/speed-insights/next`)
@@ -78,6 +78,10 @@ Notes:
   Vitals now show in the Vercel dashboard.
 
 ## Local Lighthouse audit (October 20, 2026)
+
+A record of one audit, taken before the 8-bit redesign and the removal of
+`/workbench`. The fonts it mentions are no longer used, and it has not been
+repeated since.
 
 Medians of 2–3 runs per route, simulated mobile, production build served
 by `npm start`, Playwright Chromium (no system Chrome on the machine).
@@ -123,14 +127,11 @@ What did move things:
 
 ## Remaining Opportunities
 
-1. `/projects` TBT (~250–390ms) is the last route-specific drag: the
-   card grid uses `transition-all` on every card; switching to explicit
-   properties (`transition-[border-color,box-shadow]`) is the obvious
-   candidate but was not measured yet.
+1. **Repeat the audit** — the numbers above predate the current design.
 2. **Dependency audit** — `depcheck` is not a project dependency, so run it
    ad hoc (`npx depcheck`) to confirm nothing is orphaned; `npm ls --depth=0`
    covers the quick check.
-3. Home's simulated LCP (~5.1s) is dominated by the throttled
+3. In the October audit, home's simulated LCP (~5.1s) was dominated by the throttled
    critical-path transfer (HTML 33KB + CSS 23KB + fonts ~140KB + hero).
    If prod Speed Insights ever shows mobile LCP > 2.5s, the remaining
    lever is the DOM itself (home SSR HTML is ~342KB).
@@ -138,18 +139,17 @@ What did move things:
 ## Notes
 
 - The homepage streams the GitHub-backed sections (contribution graph, projects
-  grid, workbench) behind Suspense boundaries, so the hero and static content
+  grid) behind Suspense boundaries, so the hero and static content
   paint immediately and only the data sections wait on the GitHub API. Each
-  fetch still honors `revalidate = 3600` (900 for activity events) + a 10-min
-  in-memory cache.
-- Below-the-fold sections gate entrance animations behind `useInView`; an
-  inline script in `app/layout.tsx` removes the `no-js` class from `<html>` at
-  parse time, and `html.no-js main .opacity-0 { opacity: 1 !important;
-  animation: none !important }` in `app/globals.css` guarantees content is
-  visible even before the JS bundle hydrates.
-- The workbench pages poll `/api/activity` (server-cached) every 30s via
-  `useLiveGithubActivity`; intervals are cleaned up on unmount.
+  fetch still honors `revalidate = 3600` + a 10-min in-memory cache.
+- An inline script in `app/layout.tsx` removes the `no-js` class from `<html>`
+  at parse time. Until then, `html.no-js main .opacity-0` in `app/globals.css`
+  keeps any content that starts at `opacity-0` visible.
+- The project lists and contribution calendar poll server-cached routes every
+  60s; intervals are cleaned up on unmount.
+- The snow, tree and sleigh are server-rendered and animated in CSS only, so
+  they add no client JavaScript.
 
 ---
 
-**Last updated**: October 2026
+**Last updated**: December 2026

@@ -33,8 +33,10 @@ npx tsc --noEmit && npm run lint && npm test
 - **Tabs** for indentation; existing style is tabs everywhere.
 - **`cn()`** (`@/lib/utils`) composes Tailwind classes — use it for
   conditional styles.
-- **Bilingual copy**: UI text lives in a `{ en, th }` object inside the
+- **Four languages**: UI text lives in a `{ en, th, ja, zh }` object inside the
   component, selected via `useLanguage()`. Never hardcode English strings.
+- **Internal links**: wrap them in `localePath(href, language)`
+  (`@/constants/languages`) so they keep the language prefix.
 - **Theme tokens**: use semantic utilities (`bg-card`, `text-muted-foreground`,
   `border-border`, `text-primary`…). Custom colors are CSS variables in
   `app/globals.css`, exposed through `@theme inline`.
@@ -45,7 +47,7 @@ npx tsc --noEmit && npm run lint && npm test
 
 ### CV / Resume content
 
-All CV data lives in `constants/cv-data.ts` as `{ en, th }` maps typed by
+All CV data lives in `constants/cv-data.ts` as `{ en, th, ja, zh }` maps typed by
 `types/cv.ts`. Add experiences, awards, certifications, leadership entries,
 or education there — the `/introduction` page renders it automatically.
 
@@ -55,7 +57,7 @@ Two sources:
 
 1. **Bundled posts**: `lib/blog-data.tsx` — add a `BlogPost` object
    (title, excerpt, markdown `content`, date, category, tags).
-2. **Notion** (when `NOTION_API_KEY` is set): create a page in the connected
+2. **Notion** (when `NOTION_API_KEY` and `NOTION_DATABASE_ID` are set): create a page in the connected
    database; schema is defined in `lib/notion-blog.ts`.
 
 Medium posts merge automatically from the RSS feed URL defined in
@@ -66,21 +68,33 @@ Medium posts merge automatically from the RSS feed URL defined in
 
 GitHub repos drive `/projects` and the homepage grid through
 `lib/github.ts` (category/status heuristics + curated descriptions for known
-repos). To pin a specific repo's blurb, extend the `repo.name` special-cases
-in `getGithubRepos()`, or edit the `fallbackProjects` array used offline.
+repos). To pin a specific repo's blurb, add it to `REPO_DESCRIPTIONS`, or edit the `fallbackProjects` array used offline.
 
 ### Hero section
 
-`components/hero-section.tsx` renders the editorial hero; the typewriter
-accent line lives in `components/hero/hero-typewriter.tsx` (roles defined in
-`lib/hero-utils.ts`), and the framed portrait in
+`components/hero-section.tsx` renders the hero. Its text comes from `heroCopy`
+in `lib/hero-utils.ts`, and the framed portrait from
 `components/hero/hero-portrait.tsx`.
+
+### Seasonal decoration
+
+`components/christmas-layer.tsx` draws the tree and sleigh from rows of
+characters, one per pixel. `isChristmasWindow` sets the dates (Nov 1 – Jan 6);
+the animation is in `app/globals.css`.
+
+### README images
+
+The animated SVGs in `docs/images/readme/` are generated. Edit
+`scripts/generate-readme-art.mjs`, then run
+`node scripts/generate-readme-art.mjs`.
 
 ## Adding a Page
 
-1. Create `app/(public)/<route>/page.tsx` with `metadata` + `generateMetadata`.
+1. Create `app/(public)/<route>/page.tsx` whose `generateMetadata` returns
+   `withLocaleAlternates(pageMetadata, "/<route>")` from `lib/seo.ts`.
 2. Add a page-specific component under `components/public/<route>/`.
 3. Register the link in `components/header.tsx` (`navItems`).
+4. Add the route to `app/sitemap.ts` and to `ROUTES` in `e2e/a11y.spec.ts`.
 
 ## Testing
 
@@ -92,8 +106,7 @@ accent line lives in `components/hero/hero-typewriter.tsx` (roles defined in
 ### End-to-end and accessibility tests
 
 Playwright specs live in `e2e/` and cover language switching, project
-filters, the resume print flow, the blog/RSS output, workbench freshness,
-security headers, and axe-core accessibility scans (`e2e/a11y.spec.ts`).
+filters, the resume print flow, the blog/RSS output, security headers, and axe-core accessibility scans (`e2e/a11y.spec.ts`).
 `playwright.config.ts` starts the dev server on port 3100 automatically
 (override with `E2E_PORT` or point `E2E_BASE_URL` at a preview deploy).
 
@@ -115,7 +128,7 @@ files matching `**/*.test.{ts,tsx}`.
 | `app/api/<name>/route.ts` | JSON route handlers; keep them thin (see below) |
 | `components/public/<route>/` | Components used by one page only |
 | `components/ui/` | Reusable primitives (`button`, `input`, `avatar`, `skeleton`) |
-| `components/hero/` | Hero-only pieces (portrait, typewriter) |
+| `components/hero/` | Hero-only pieces (portrait) |
 | `components/` (root) | Cross-page widgets (header, footer, grids, sections) |
 | `lib/` | Server integrations, client hooks (`use-*.ts`), and pure helpers |
 | `constants/` | Content data (CV, case study, languages) |
@@ -163,15 +176,16 @@ imports read `@/lib/github`, `@/components/ui/button`.
   `getGithubRepos()`, `getLocalizedBlogPostsFromBackend()`, etc. — nothing
   else calls an external API.
 - **Cache at the fetch.** Server fetches pass `next: { revalidate: N }`
-  (GitHub 1 h, events 15 min, Notion 60 s, Medium 15 min) and may layer a
+  (GitHub 1 h, Notion 60 s, Medium 15 min) and may layer a
   `globalThis` in-memory cache on top. Route-level `revalidate` and
   `Cache-Control` headers are the outer layers.
 - **Always fall back.** GitHub/Notion/Medium helpers return curated static
   data (or `[]`) when the upstream fails or is rate-limited, so pages render
   without a token or network. Keep that contract when adding a data source.
-- **Server-side cookies.** Read the language cookie with `cookies()` in
-  server components/handlers rather than duplicating the client precedence
-  rules (`?lang=` → cookie → `localStorage`).
+- **Request language.** In server components, call `getRequestLocale()` from
+  `lib/seo.ts`; it reads the language the proxy took from the URL. Route
+  handlers under `/api` have no prefix, so `/api/search` reads the
+  `site-language` cookie instead.
 - **Environment access stays server-side.** `GITHUB_TOKEN`, `NOTION_API_KEY`,
   `NOTION_DATABASE_ID`, and webhook URLs are read in `lib/` or route
   handlers, never in client components. See `docs/CONFIGURATION.md`.
@@ -184,7 +198,7 @@ imports read `@/lib/github`, `@/components/ui/button`.
   1. **verify** — `npm ci`, `npm audit --audit-level=high` (warning only),
      `npx tsc --noEmit`, `npm run lint -- --max-warnings=0`, `npm test`,
      `npm run build`, then Lighthouse CI against
-     `config/lighthouserc.json` (performance ≥ 0.85; accessibility, best
+     `config/lighthouserc.json` (performance ≥ 0.80; accessibility, best
      practices, and SEO ≥ 0.90).
   2. **e2e** — runs only after `verify` passes; installs Chromium and runs
      `npx playwright test --project=chromium`, uploading `test-results/`
@@ -200,4 +214,4 @@ imports read `@/lib/github`, `@/components/ui/button`.
 
 ---
 
-**Last updated**: August 2026
+**Last updated**: December 2026

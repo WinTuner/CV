@@ -58,7 +58,8 @@ npm run dev
 Open <http://localhost:3000>. The dev script is `next dev --webpack`, so the
 dev server runs on webpack (not Turbopack) and hot-reloads on save.
 
-Confirm the install is healthy by visiting `/` (landing page), `/projects`
+You are redirected to a language prefix such as `/en`. Confirm the install is
+healthy by visiting `/` (landing page), `/projects`
 (GitHub-backed project list), and `/blog` (Notion-backed posts, local fallback
 when Notion is unconfigured).
 

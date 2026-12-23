@@ -3,7 +3,7 @@
 
 The site has no configuration library or schema. Behavior is controlled by three things:
 
-1. **Environment variables** read directly with `process.env` (mostly in `lib/site.ts`, `lib/images.ts`, `lib/github.ts`, `lib/notion-blog.ts`, and the two API routes).
+1. **Environment variables** read directly with `process.env` (mostly in `lib/site.ts`, `lib/images.ts`, `lib/github.ts`, `lib/notion-blog.ts`, and the two `POST` API routes).
 2. **`next.config.mjs`** — build/runtime behavior, image allowlist, redirects, headers.
 3. **`lib/site.ts`** — the single source of truth for site identity constants, each overridable by an env var with a code default.
 
@@ -29,7 +29,7 @@ These are inlined into the client bundle at **build time**. Changing one require
 | `NEXT_PUBLIC_GITHUB_USERNAME` | No | `WinTuner` | GitHub login used for profile/repo URLs and the API user-agent (`lib/site.ts`). |
 | `NEXT_PUBLIC_GITHUB_BASE_URL` | No | `https://github.com` | Web base for profile and repo links. |
 | `NEXT_PUBLIC_AUTHOR_NAME` | No | `Thanatphong Tarin` | Author name in metadata, blog, and feed (`lib/site.ts`). |
-| `NEXT_PUBLIC_AUTHOR_AVATAR` | No | `img("/developer-portrait-v3.png")` | Author avatar. Passed through `img()`, so a bare filename resolves to Cloudinary when configured. |
+| `NEXT_PUBLIC_AUTHOR_AVATAR` | No | a portrait on Cloudinary | Author avatar URL (`lib/site.ts`). Used as given. |
 | `NEXT_PUBLIC_CONTACT_EMAIL` | No | `Thanatphong2719@gmail.com` | Email shown in the UI and used to build `CONTACT_MAILTO`. |
 | `NEXT_PUBLIC_GITHUB_URL` | No | derived `https://github.com/WinTuner` | Full profile URL in `SOCIAL_LINKS.github`. |
 | `NEXT_PUBLIC_LINKEDIN_URL` | No | `https://www.linkedin.com/in/thanatphong-tarin` | LinkedIn link in `SOCIAL_LINKS`. |
@@ -106,22 +106,23 @@ The only application config module. Settings in use:
 - **`distDir`** — `.next` on Vercel and in dev, `.next-build` for non-Vercel production builds (see `NODE_ENV`/`VERCEL` above).
 - **`compress: true`**, **`poweredByHeader: false`**, **`reactStrictMode: true`**.
 - **`typescript.ignoreBuildErrors: false`** — type errors fail the build.
+- **`experimental.inlineCss`** — inlines the global stylesheet, saving a render-blocking request.
 - **`experimental.optimizePackageImports`** — barrel-file trimming for `lucide-react`, `lenis`, `@radix-ui/*`, `clsx`, `tailwind-merge`, `class-variance-authority`.
 - **`compiler.removeConsole`** — in production only, drops `console.*` except `error` and `warn`.
-- **`images`** — AVIF/WebP output, reduced `deviceSizes` / `imageSizes`, one-year `minimumCacheTTL`, and an explicit `remotePatterns` allowlist: `avatars.githubusercontent.com`, `raw.githubusercontent.com`, `github.com`, `images.unsplash.com`, `**.notion.so`, `**.notion.com`, `**.amazonaws.com`, `**.medium.com`, `miro.medium.com`, `cdn-images-*.medium.com`, `res.cloudinary.com`. Add an entry here before embedding images from a new external host.
+- **`images`** — AVIF/WebP output, reduced `deviceSizes` / `imageSizes`, one-year `minimumCacheTTL`, and an explicit `remotePatterns` allowlist: `avatars.githubusercontent.com`, `raw.githubusercontent.com`, `github.com`, `images.unsplash.com`, `**.notion.so`, `**.notion.com`, `**.amazonaws.com`, `**.medium.com`, `miro.medium.com`, `cdn-images-*.medium.com`, `res.cloudinary.com`, `i.scdn.co`. Add an entry here before embedding images from a new external host.
 - **`redirects()`** — requests whose host is `thanatphong.vercel.app` permanently redirect (308) to `https://thanatphong.is-a.dev`, gated on the incoming host to avoid a redirect loop.
-- **`headers()`** — in production, immutable one-year caching for static asset extensions; always, baseline hardening (`X-Content-Type-Options`, `X-Frame-Options: DENY`, `Referrer-Policy`, `Permissions-Policy`) plus a `Content-Security-Policy-Report-Only` header (report-only, not enforced). The CSP adds `'unsafe-eval'` only outside production for the Turbopack dev client.
+- **`headers()`** — in production, immutable one-year caching for static asset extensions; always, baseline hardening (`X-Content-Type-Options`, `X-Frame-Options: DENY`, `Referrer-Policy`, `Permissions-Policy`) plus a `Content-Security-Policy-Report-Only` header (report-only, not enforced). The CSP adds `'unsafe-eval'` only outside production, for the dev client.
 - **Bundle analyzer** — enabled when `ANALYZE === 'true'`.
 
 The canonical/legacy host names are literals in `next.config.mjs` (`canonicalHost`, `legacyHost`), not env vars; changing domains requires editing both that file and `NEXT_PUBLIC_SITE_URL`.
 
 ### `lib/site.ts`
 
-Not a config file to edit for values — it is the typed accessor layer over the env vars above. Import from it (`import { SITE_URL } from "@/lib/site"`) instead of reading `process.env` directly so defaults and the Cloudinary-aware avatar resolution stay consistent. `GITHUB_GRAPHQL_URL` and `GITHUB_PROFILE_URL` are derived, not independent settings.
+Not a config file to edit for values — it is the typed accessor layer over the env vars above. Import from it (`import { SITE_URL } from "@/lib/site"`) instead of reading `process.env` directly so defaults stay consistent. `GITHUB_GRAPHQL_URL` and `GITHUB_PROFILE_URL` are derived, not independent settings.
 
 ### `config/`
 
-- `config/lighthouserc.json` — Lighthouse CI: four URLs (`/`, `/introduction`, `/projects`, `/blog`), 3 runs each, starts the server with `npm run start`, asserts performance ≥ 0.85 and accessibility / best-practices / SEO ≥ 0.9, uploads to temporary public storage.
+- `config/lighthouserc.json` — Lighthouse CI: four URLs (`/en`, `/en/introduction`, `/en/projects`, `/en/blog`), 3 runs each, starts the server with `npm run start`, asserts performance ≥ 0.80 and accessibility / best-practices / SEO ≥ 0.9, uploads to temporary public storage.
 - `config/budgets.json` — Lighthouse resource budgets for `/*`: 800 KB scripts, 2500 KB total.
 
 ### Other config files
@@ -141,7 +142,7 @@ Not a config file to edit for values — it is the typed accessor layer over the
 | Environment | How values are supplied |
 | --- | --- |
 | Local development | `.env.local` (git-ignored), created from `.env.example`. Next.js loads it automatically for `next dev` / `next build` / `next start`; the Cloudinary upload script reads it directly. |
-| Local production build | Same `.env.local`. `NODE_ENV=production` switches `distDir` to `.next-build` and enables console stripping, immutable asset caching, and the strict CSP. |
+| Local production build | Same `.env.local`. `NODE_ENV=production` switches `distDir` to `.next-build` and enables console stripping, immutable asset caching, and the CSP without `'unsafe-eval'` (still report-only). |
 | CI (`.github/workflows/ci.yml`) | Job-level `env`: `NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME: asfwanaw`, `NEXT_PUBLIC_CLOUDINARY_FOLDER: cv`, and `GITHUB_TOKEN: ${{ secrets.GH_TOKEN }}`. The Cloudinary cloud name and folder are literals in the workflow because photos are not in git and CI builds need them. `GH_TOKEN` is a repository secret. |
 | Vercel production | Read from the Vercel project's environment settings; `VERCEL=1` is injected by the platform and switches `distDir` to `.next` and enables Analytics/Speed Insights. <!-- VERIFY: production environment variables are configured in the Vercel project dashboard (Settings → Environment Variables) for the thanatphong project --> |
 

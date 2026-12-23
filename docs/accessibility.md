@@ -16,27 +16,28 @@ Target: **WCAG 2.1 Level AA** (in progress — baseline is implemented).
   `components/header.tsx`).
 - **Focus visibility** — global `:focus-visible` outline styles in
   `app/globals.css`.
-- **Reduced motion** — ambient/infinite animations are disabled under
-  `prefers-reduced-motion` by five separate media-query blocks in
-  `app/globals.css` (loader/route-progress/page-in, arrow spin, marquee,
-  aurora, Christmas layer). The typing caret
-  (`.typing-caret::after`, `blink ... infinite`) has no override yet.
+- **Reduced motion** — `app/globals.css` turns off the loader, route progress,
+  page fade and hero heart, shortens the reveal animation, hides the snow and
+  the Christmas sleigh, and stops the tree lights. `useInView` shows content
+  immediately, and party mode skips its falling characters.
+- **Decoration** — the snow, tree and sleigh are `aria-hidden`, ignore the
+  pointer, and sit behind the content.
 - **Semantic landmarks** — pages use `header`, `nav`, `main`, `section`,
   `article`, `footer`; headings follow a logical hierarchy.
-- **Keyboard-operable widgets** — the lightbox closes on `Escape`; the
-  language toggle and menu toggle are plain buttons.
+- **Keyboard-operable widgets** — the lightbox and language list close on
+  `Escape`; the language toggle and menu toggle are plain buttons.
 - **Contrast-aware print** — the `@media print` block forces high-contrast
   black-on-white for the resume flow.
 - **Live regions** — the contact form reports outcomes through
   `role="status"` / `aria-live="polite"` on success and `role="alert"` /
   `aria-live="assertive"` on error (`components/contact-section.tsx`). The
-  newsletter form in `components/public/blog/blog-sidebar.tsx` mirrors the
-  same pattern.
+  newsletter form in `components/public/blog/blog-sidebar.tsx` uses the same
+  roles.
 
 ## Known Gaps / Next Steps
 
 Axe audit coverage lives in `e2e/a11y.spec.ts` — `@axe-core/playwright` over
-six routes (`/`, `/projects`, `/introduction`, `/blog`,
+five routes (`/`, `/projects`, `/introduction`, `/blog`,
 `/case-study/muanjai`) with `wcag2a`/`wcag2aa` tags, blocking on
 critical/serious violations. Run it with:
 
@@ -62,9 +63,9 @@ npx playwright test e2e/a11y.spec.ts
 - [ ] Run `npx playwright test e2e/a11y.spec.ts`; fix all critical/serious issues
 - [ ] Test the dark theme at 200% zoom (the light palette is unreachable while
       `forcedTheme="dark"`)
-- [ ] Verify reduced-motion disables reveal animations (the typing caret still
-      blinks)
+- [ ] Verify reduced motion hides the snow and sleigh and stops the reveal
+      animations
 
 ---
 
-**Last updated**: August 2026
+**Last updated**: December 2026
