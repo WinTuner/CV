@@ -18,7 +18,9 @@ export const C = {
 	accent: "#9ed9ff",
 };
 
-// 5x7 bitmap font, one byte per column, lowest bit on top.
+// 5x7 bitmap font, one byte per column, lowest bit on top. Many letters are
+// identical to glcdfont.c in the Adafruit GFX Library (BSD, Copyright (c) 2012
+// Adafruit Industries); the license is in docs/images/readme/NOTICE.md.
 const FONT = Object.fromEntries(
 	`A7E1111117E B7F49494936 C3E41414122 D7F4141221C E7F49494941 F7F09090901
 	G3E4149497A H7F0808087F I00417F4100 J2040413F01 K7F08142241 L7F40404040

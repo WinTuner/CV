@@ -84,9 +84,16 @@ the animation is in `app/globals.css`.
 
 ### README images
 
-The animated SVGs in `docs/images/readme/` are generated. Edit
-`scripts/generate-readme-art.mjs`, then run
-`node scripts/generate-readme-art.mjs`.
+The animated SVGs in `docs/images/readme/` are generated in dark and light
+versions. After changing the hero or resume text, or a label shown in a scene:
+
+```bash
+npm run build                          # the script reads the built fonts
+node scripts/generate-readme-art.mjs
+```
+
+Hero, resume and language text is read from the source. Labels copied from
+components are in the script, next to the name of the file they come from.
 
 ## Adding a Page
 

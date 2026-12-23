@@ -62,7 +62,8 @@ This Next.js version differs from older ones. Read the relevant guide in
   `/api/contributions` every 60s. Do not call GitHub's API from the browser.
 - Seasonal: `components/christmas-layer.tsx` shows from Nov 1 to Jan 6.
 - README images in `docs/images/readme/` are generated. Edit
-  `scripts/generate-readme-art.mjs` and run it instead of editing the SVGs.
+  `scripts/generate-readme-art.mjs` and run it after `npm run build` instead of
+  editing the SVGs.
 
 ## Developer workflows & common commands
 
