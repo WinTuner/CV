@@ -1,8 +1,7 @@
 import { BlogHero } from "@/components/public/blog/blog-hero";
 import { BlogList } from "@/components/public/blog/blog-list";
 import { BlogSidebar } from "@/components/public/blog/blog-sidebar";
-import { getLocalizedBlogPostsFromBackend } from "@/lib/notion-blog";
-import mediumBlogApi from "@/lib/medium-blog";
+import { getAllPosts } from "@/lib/blog";
 import type { Metadata } from "next";
 import { BLOG_META } from "@/constants/page-meta";
 import { getRequestLocale, withLocaleAlternates } from "@/lib/seo";
@@ -43,16 +42,7 @@ export default async function BlogPage({ searchParams }: BlogPageProps) {
   const { category, tag, q } = await searchParams
   const { language } = await getRequestLocale()
 
-  // Fetch both Notion/Local and Medium posts in parallel
-  const [localPosts, mediumPosts] = await Promise.all([
-    getLocalizedBlogPostsFromBackend(language),
-    mediumBlogApi.getMediumPosts().catch(() => [])
-  ])
-
-  // Merge and sort all posts by date descending
-  const allPosts = [...localPosts, ...mediumPosts].sort((a, b) => {
-    return new Date(b.date).getTime() - new Date(a.date).getTime()
-  })
+  const allPosts = await getAllPosts()
 
   // Filter posts based on query params
   let filteredPosts = allPosts

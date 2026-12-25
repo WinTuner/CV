@@ -65,8 +65,11 @@ function buildExcerptFromPlain(plain: string) {
   return text.length > 180 ? `${text.slice(0, 177)}...` : text
 }
 
-function estimateReadTimeFromPlain(plain: string) {
-  const words = plain.split(/\s+/).filter(Boolean).length
+// Thai has no spaces between words, so splitting on spaces would count far too few.
+const wordSegmenter = new Intl.Segmenter("th", { granularity: "word" })
+
+export function estimateReadTimeFromPlain(plain: string) {
+  const words = [...wordSegmenter.segment(plain)].filter((part) => part.isWordLike).length
   const minutes = Math.max(1, Math.round(words / 200))
   return `${minutes} min read`
 }
@@ -99,7 +102,7 @@ async function getMediumPosts(limit = 12): Promise<MediumPost[]> {
 
   return items.slice(0, limit).map((item, index) => {
     const title = extractFirst(item, /<title><!\[CDATA\[([\s\S]*?)\]\]><\/title>/)
-    const link = extractFirst(item, /<link>([\s\S]*?)<\/link>/)
+    const link = decodeHtml(extractFirst(item, /<link>([\s\S]*?)<\/link>/))
     const pubDate = extractFirst(item, /<pubDate>([\s\S]*?)<\/pubDate>/)
     const content = stripTrackingPixels(
       extractFirst(item, /<content:encoded><!\[CDATA\[([\s\S]*?)\]\]><\/content:encoded>/),

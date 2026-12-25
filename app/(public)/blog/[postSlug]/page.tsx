@@ -8,34 +8,20 @@ import { getRequestLocale } from "@/lib/seo";
 import { BlogPostContent } from "@/components/public/blog/blog-post-content";
 import { generateBlogPostStructuredData } from "@/lib/structured-data";
 import type { Metadata } from "next";
-import {
-  getLocalizedBlogPostsFromBackend,
-  getLocalizedPostBySlugFromBackend,
-  getLocalizedRelatedPostsFromBackend,
-} from "@/lib/notion-blog";
+import { getNotionPost, getRelatedNotionPosts } from "@/lib/notion-blog";
 import { Suspense } from "react";
 import { SITE_URL } from "@/lib/site"
 import { absoluteImg } from "@/lib/images"
 import { toSafeJsonLd } from "@/lib/security"
 
-export const revalidate = 3600
-
 interface BlogPostPageProps {
   params: Promise<{ postSlug: string }>;
-}
-
-export async function generateStaticParams() {
-  const posts = await getLocalizedBlogPostsFromBackend("en")
-
-  return posts.map((post) => ({
-    postSlug: post.slug,
-  }));
 }
 
 export async function generateMetadata({ params }: BlogPostPageProps): Promise<Metadata> {
   const { postSlug } = await params;
   const { language } = await getRequestLocale();
-  const post = await getLocalizedPostBySlugFromBackend(postSlug, language);
+  const post = await getNotionPost(postSlug);
 
   if (!post) {
     return {
@@ -46,7 +32,7 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
   const baseUrl = SITE_URL;
   const postPath = localePath(`/blog/${post.slug}`, language);
   const postUrl = `${baseUrl}${postPath}`;
-  const ogImageUrl = absoluteImg(`/og-images/${post.slug}.png`, baseUrl);
+  const ogImageUrl = absoluteImg("/og-image-blog.png", baseUrl);
 
   return {
     title: post.title,
@@ -85,7 +71,7 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
 export default async function BlogPostPage({ params }: BlogPostPageProps) {
   const { postSlug } = await params;
   const { language } = await getRequestLocale();
-  const post = await getLocalizedPostBySlugFromBackend(postSlug, language);
+  const post = await getNotionPost(postSlug);
 
   if (!post) {
     notFound();
@@ -94,7 +80,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
   const baseUrl = SITE_URL;
   const postUrl = `${baseUrl}${localePath(`/blog/${post.slug}`, language)}`;
   const structuredData = generateBlogPostStructuredData(post, baseUrl, postUrl);
-  const relatedPosts = await getLocalizedRelatedPostsFromBackend(post.slug, language)
+  const relatedPosts = await getRelatedNotionPosts(post)
 
 return (
     <>

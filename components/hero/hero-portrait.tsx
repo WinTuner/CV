@@ -3,6 +3,10 @@
 import Image from "next/image";
 import { useState } from "react";
 import { AUTHOR_AVATAR } from "@/lib/site";
+import { cn } from "@/lib/utils";
+
+/** Shown when the photo cannot load. Never a picture of someone else. */
+const LOGO = "/icon-512x512.png";
 
 export function HeroPortrait() {
 	const [portraitSrc, setPortraitSrc] = useState(AUTHOR_AVATAR);
@@ -13,18 +17,19 @@ export function HeroPortrait() {
 				<div className="relative aspect-[3/4] overflow-hidden">
 					<Image
 						src={portraitSrc}
-						alt="Portrait of Thanatphong Tarin"
+						alt={portraitSrc === LOGO ? "" : "Portrait of Thanatphong Tarin"}
 						// Remote portraits are already optimized by Cloudinary
 						// (f_auto,q_auto); skipping /_next/image avoids a slow
 						// server-side origin fetch on cold cache (LCP).
 						unoptimized={portraitSrc.startsWith("http")}
 						fill
 						sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 40vw"
-						className="h-full w-full object-cover contrast-[1.02]"
+						className={cn(
+							"h-full w-full contrast-[1.02]",
+							portraitSrc === LOGO ? "object-contain p-[20%]" : "object-cover",
+						)}
 						onError={() => {
-							setPortraitSrc(
-								"https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=800",
-							);
+							setPortraitSrc(LOGO);
 						}}
 						priority
 						fetchPriority="high"

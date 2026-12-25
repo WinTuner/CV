@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useLanguage } from "./language-provider";
 import { cn } from "@/lib/utils";
 import { Mail, CheckCircle2, ArrowRight, Gamepad2 } from "lucide-react";
@@ -81,6 +81,16 @@ const FIELD =
 	"w-full border border-border bg-card px-3 py-2.5 text-base outline-none transition-colors hover:border-faint focus:border-primary";
 
 export function ContactSection() {
+	const sectionRef = useRef<HTMLElement>(null);
+
+	// The home page streams in, so the browser's own jump to #contact can run
+	// before this section exists, or stop short when content appears above it.
+	useEffect(() => {
+		if (window.location.hash === "#contact") {
+			sectionRef.current?.scrollIntoView({ behavior: "instant" });
+		}
+	}, []);
+
 	const { language } = useLanguage();
 	const [isSubmitting, setIsSubmitting] = useState(false);
 	const [isSent, setIsSent] = useState(false);
@@ -117,6 +127,7 @@ export function ContactSection() {
 
 	return (
 		<section
+			ref={sectionRef}
 			id="contact"
 			className="px-4 sm:px-6 py-20 sm:py-24 border-t border-border content-visibility-auto"
 		>

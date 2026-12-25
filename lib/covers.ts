@@ -3,15 +3,7 @@ import { img } from "./images";
 /** Pixel pictures in public/art/, drawn by scripts/generate-site-art.mjs. */
 const art = (name: string) => `/art/${name}.svg`;
 
-const POST_ART: Record<string, string> = {
-	"mcp-protocol-llm-applications": "graph",
-	"nextjs-16-tailwind-v4-migration": "window",
-	"self-hosting-llms-fastapi": "server",
-	"rust-wasm-performance": "gear",
-	"design-tokens-system": "swatches",
-	"lti-learning-platforms-integration": "cap",
-};
-const OTHER_POSTS = ["book", "mug", "bulb", "laptop", "lamp", "chart"];
+const POSTS = ["book", "mug", "bulb", "laptop", "lamp", "chart", "swatches", "cap"];
 
 const PROJECT_IMAGES: Record<string, string> = {
 	AutoOS: img("/autoos-hero.png"),
@@ -35,6 +27,6 @@ function pick(names: string[], key: string): string {
 	return names[hash % names.length];
 }
 
-export const postCover = (slug: string) => art(POST_ART[slug] ?? pick(OTHER_POSTS, slug));
+export const postCover = (slug: string) => art(pick(POSTS, slug));
 export const projectCover = (title: string) =>
 	PROJECT_IMAGES[title] ?? art(pick(OTHER_PROJECTS, title));

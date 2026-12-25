@@ -101,3 +101,35 @@ describe("own work", () => {
 		expect((await getGithubRepos()).map((project) => project.title)).toEqual(["AutoOS", "DotDoctor"]);
 	});
 });
+
+describe("project website", () => {
+	it("adds a missing protocol and hides websites of archived projects", async () => {
+		const repo = (name: string, homepage: string | null, archived = false) => ({
+			id: 1,
+			name,
+			homepage,
+			archived,
+			fork: false,
+			description: null,
+			language: null,
+			topics: [],
+			created_at: "2026-01-01T00:00:00Z",
+			pushed_at: "2026-12-01T00:00:00Z",
+			stargazers_count: 0,
+			forks_count: 0,
+			html_url: `https://github.com/WinTuner/${name}`,
+		});
+		vi.stubGlobal(
+			"fetch",
+			vi.fn(() =>
+				json([repo("a", "app.vercel.app"), repo("b", "https://b.dev"), repo("c", "c.dev", true), repo("d", " ")]),
+			),
+		);
+		expect((await getGithubRepos()).map((project) => project.homepage)).toEqual([
+			"https://app.vercel.app",
+			"https://b.dev",
+			undefined,
+			undefined,
+		]);
+	});
+});

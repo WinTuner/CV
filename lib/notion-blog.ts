@@ -1,4 +1,4 @@
-import { blogPosts, localizePost, type BlogLanguage, type BlogPost, getPostBySlug } from "@/lib/blog-data"
+import type { BlogPost } from "@/lib/blog"
 import { AUTHOR_AVATAR, AUTHOR_NAME } from "@/lib/site"
 import { slugify } from "@/lib/fuzzy"
 
@@ -182,9 +182,7 @@ async function mapNotionPageToPost(page: NotionPage): Promise<BlogPost> {
   const props = page.properties
   const titleText = getTextValue(props.Title) || getTextValue(props.Name)
   const slugText = getTextValue(props.Slug)
-  const fallbackPost = getPostBySlug(slugText || toSlug(titleText || page.id))
-
-  const slug = slugText || fallbackPost?.slug || toSlug(titleText || page.id)
+  const slug = slugText || toSlug(titleText || page.id)
   const tags = getMultiSelectValues(props.Tags)
 
   const contentFromProperty = getTextValue(props.Content)
@@ -193,24 +191,25 @@ async function mapNotionPageToPost(page: NotionPage): Promise<BlogPost> {
   return {
     id: Number.parseInt(page.id.replace(/\D/g, "").slice(0, 6) || "0", 10) || Date.now(),
     slug,
-    title: titleText || fallbackPost?.title || slug,
-    excerpt: getTextValue(props.Excerpt) || fallbackPost?.excerpt || "",
-    content: contentFromBlocks || contentFromProperty || fallbackPost?.content || "",
-    date: getTextValue(props.Date) || fallbackPost?.date || new Date().toISOString(),
-    readTime: getTextValue(props["Read Time"]) || fallbackPost?.readTime || "5 min read",
-    category: getTextValue(props.Category) || fallbackPost?.category || "general",
-    tags: tags.length > 0 ? tags : fallbackPost?.tags || [],
+    title: titleText || slug,
+    excerpt: getTextValue(props.Excerpt) || "",
+    content: contentFromBlocks || contentFromProperty || "",
+    date: getTextValue(props.Date) || new Date().toISOString(),
+    readTime: getTextValue(props["Read Time"]) || "5 min read",
+    category: getTextValue(props.Category) || "general",
+    tags,
     author: {
-      name: getTextValue(props["Author Name"]) || getTextValue(props.Author) || fallbackPost?.author.name || AUTHOR_NAME,
-      avatar: getTextValue(props.Avatar) || fallbackPost?.author.avatar || AUTHOR_AVATAR,
-      role: getTextValue(props.Role) || fallbackPost?.author.role || "Writer",
+      name: getTextValue(props["Author Name"]) || getTextValue(props.Author) || AUTHOR_NAME,
+      avatar: getTextValue(props.Avatar) || AUTHOR_AVATAR,
+      role: getTextValue(props.Role) || "Writer",
     },
-    featured: getBooleanValue(props.Featured) || fallbackPost?.featured || false,
-    color: getTextValue(props.Color) || fallbackPost?.color || "from-primary/20 to-accent/20",
+    featured: getBooleanValue(props.Featured),
+    color: getTextValue(props.Color) || "from-primary/20 to-accent/20",
   }
 }
 
-async function getPostsFromNotionOrFallback(): Promise<BlogPost[]> {
+/** Posts from Notion; an empty list when Notion is not set up or cannot be reached. */
+export async function getNotionPosts(): Promise<BlogPost[]> {
   const now = Date.now()
   if (globalForNotion.notionPostsCache && (now - globalForNotion.notionPostsCache.timestamp < CACHE_DURATION)) {
     return globalForNotion.notionPostsCache.data
@@ -218,42 +217,22 @@ async function getPostsFromNotionOrFallback(): Promise<BlogPost[]> {
 
   try {
     const pages = await fetchAllDatabasePages()
-
-    if (!pages.length) {
-      return blogPosts
-    }
-
-    const mappedPosts = await Promise.all(pages.map((page) => mapNotionPageToPost(page)))
-    const result = mappedPosts.length > 0 ? mappedPosts : blogPosts
-
-    globalForNotion.notionPostsCache = { data: result, timestamp: now }
-    return result
+    const posts = await Promise.all(pages.map((page) => mapNotionPageToPost(page)))
+    globalForNotion.notionPostsCache = { data: posts, timestamp: now }
+    return posts
   } catch (error) {
-    console.error("Notion fetch failed, falling back to static posts:", error)
-    return blogPosts
+    console.error("Notion fetch failed:", error)
+    return globalForNotion.notionPostsCache?.data ?? []
   }
 }
 
-export async function getLocalizedBlogPostsFromBackend(language: BlogLanguage): Promise<BlogPost[]> {
-  const posts = await getPostsFromNotionOrFallback()
-  return posts.map((post) => localizePost(post, language))
+export async function getNotionPost(slug: string): Promise<BlogPost | undefined> {
+  return (await getNotionPosts()).find((post) => post.slug === slug)
 }
 
-export async function getLocalizedPostBySlugFromBackend(slug: string, language: BlogLanguage): Promise<BlogPost | undefined> {
-  const posts = await getPostsFromNotionOrFallback()
-  const post = posts.find((item) => item.slug === slug)
-  return post ? localizePost(post, language) : undefined
-}
-
-export async function getLocalizedRelatedPostsFromBackend(currentSlug: string, language: BlogLanguage, limit = 3): Promise<BlogPost[]> {
-  const posts = await getPostsFromNotionOrFallback()
-  const currentPost = posts.find((post) => post.slug === currentSlug)
-
-  if (!currentPost) return []
-
-  return posts
-    .filter((post) => post.slug !== currentSlug)
-    .filter((post) => post.category === currentPost.category || post.tags.some((tag) => currentPost.tags.includes(tag)))
+export async function getRelatedNotionPosts(current: BlogPost, limit = 3): Promise<BlogPost[]> {
+  return (await getNotionPosts())
+    .filter((post) => post.slug !== current.slug)
+    .filter((post) => post.category === current.category || post.tags.some((tag) => current.tags.includes(tag)))
     .slice(0, limit)
-    .map((post) => localizePost(post, language))
 }

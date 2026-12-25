@@ -55,14 +55,14 @@ or education there — the `/introduction` page renders it automatically.
 
 Two sources:
 
-1. **Bundled posts**: `lib/blog-data.tsx` — add a `BlogPost` object
-   (title, excerpt, markdown `content`, date, category, tags).
+1. **Medium**: posts merge automatically from the RSS feed URL defined in
+   `lib/site.ts` as `MEDIUM_FEED_URL` (env-overridable) and read by
+   `lib/medium-blog.ts`. They open on Medium.
 2. **Notion** (when `NOTION_API_KEY` and `NOTION_DATABASE_ID` are set): create a page in the connected
    database; schema is defined in `lib/notion-blog.ts`.
+   These get their own page at `/blog/<slug>`.
 
-Medium posts merge automatically from the RSS feed URL defined in
-`lib/site.ts` as `MEDIUM_FEED_URL` (env-overridable) and imported by
-`lib/medium-blog.ts`.
+`getAllPosts()` in `lib/blog.ts` merges both. The repo holds no posts of its own.
 
 ### Projects
 
@@ -71,6 +71,12 @@ heuristics + curated descriptions for known repos). Forks only show when they
 are listed in `FORKS_WITH_OWN_WORK`. The six projects on the home page are
 picked in `components/projects-grid.tsx` and take their text from
 `constants/cv-data.ts`. To pin a specific repo's blurb, add it to `REPO_DESCRIPTIONS`, or edit the `fallbackProjects` array used offline.
+
+### Merged pull requests
+
+The counts next to SynToolkit, SynergyOS and AutoOS are in
+`constants/merged-prs.ts`. Each links to the live list on GitHub, so check
+that list and raise the number now and then.
 
 ### Pictures
 
@@ -191,7 +197,7 @@ imports read `@/lib/github`, `@/components/ui/button`.
 ## Data-Layer Patterns
 
 - **`lib/` owns the network.** Pages, components, and route handlers call
-  `getGithubRepos()`, `getLocalizedBlogPostsFromBackend()`, etc. — nothing
+  `getGithubRepos()`, `getAllPosts()`, etc. — nothing
   else calls an external API.
 - **Cache at the fetch.** Server fetches pass `next: { revalidate: N }`
   (GitHub 1 h, Notion 60 s, Medium 15 min) and may layer a

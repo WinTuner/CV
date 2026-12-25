@@ -1,5 +1,5 @@
 import { SITE_URL } from "@/lib/site";
-import { getLocalizedBlogPostsFromBackend } from "@/lib/notion-blog";
+import { getAllPosts } from "@/lib/blog";
 
 export const revalidate = 3600;
 
@@ -12,11 +12,11 @@ const escapeXml = (value: string) =>
 		.replace(/'/g, "&apos;");
 
 export async function GET() {
-	const posts = await getLocalizedBlogPostsFromBackend("en");
+	const posts = await getAllPosts();
 
 	const items = posts
 		.map((post) => {
-			const url = `${SITE_URL}/blog/${post.slug}`;
+			const url = escapeXml(post.externalUrl ?? `${SITE_URL}/blog/${post.slug}`);
 			const pubDate = new Date(post.date);
 			const validDate = Number.isNaN(pubDate.getTime())
 				? new Date().toUTCString()

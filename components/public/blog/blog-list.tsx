@@ -3,38 +3,34 @@
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
-import type { BlogLanguage, BlogPost } from "@/lib/blog-data";
-import { localePath } from "@/constants/languages";
+import type { PostSummary } from "@/lib/blog";
+import { localePath, type SupportedLanguageCode } from "@/constants/languages";
 import { postCover } from "@/lib/covers";
 import { formatPostDate, formatReadTime } from "@/lib/blog-format";
 
 interface BlogListProps {
-	posts: Array<
-		Omit<BlogPost, "content"> & {
-			content?: string;
-			externalUrl?: string;
-			image?: string;
-		}
-	>;
-	language: BlogLanguage;
+	posts: PostSummary[];
+	language: SupportedLanguageCode;
 }
 
 export function BlogList({ posts, language }: BlogListProps) {
 	const t = {
-		en: { featured: "Latest", readArticle: "Read the article", srRead: "Read" },
-		th: { featured: "ล่าสุด", readArticle: "อ่านบทความ", srRead: "อ่าน" },
-		ja: { featured: "最新", readArticle: "記事を読む", srRead: "読む" },
-		zh: { featured: "最新", readArticle: "阅读文章", srRead: "阅读" },
+		en: { featured: "Latest", readArticle: "Read the article", empty: "No articles found." },
+		th: { featured: "ล่าสุด", readArticle: "อ่านบทความ", empty: "ไม่พบบทความ" },
+		ja: { featured: "最新", readArticle: "記事を読む", empty: "記事が見つかりません。" },
+		zh: { featured: "最新", readArticle: "阅读文章", empty: "没有找到文章。" },
 	}[language];
 
 	const [lead, ...rest] = posts;
 
-	const linkProps = (post: BlogListProps["posts"][number]) =>
+	const linkProps = (post: PostSummary) =>
 		post.externalUrl
 			? { href: post.externalUrl, target: "_blank", rel: "noopener noreferrer" }
 			: { href: localePath(`/blog/${post.slug}`, language) };
 
-	if (!lead) return null;
+	if (!lead) {
+		return <p className="border-t border-border pt-8 text-muted-foreground">{t.empty}</p>;
+	}
 
 	return (
 		<div>

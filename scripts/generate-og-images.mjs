@@ -26,18 +26,6 @@ const pages = [
 	{ file: "og-image-blog.png", kicker: "Thanatphong Tarin", title: "Blog", accent: "code, AI and software" },
 ];
 
-const posts = [
-	{ slug: "mcp-protocol-llm-applications", title: "MCP Protocol in LLM Applications" },
-	{ slug: "nextjs-16-tailwind-v4-migration", title: "Next.js 16 + Tailwind CSS v4 Migration Guide" },
-	{ slug: "self-hosting-llms-fastapi", title: "Self-Hosting LLMs with FastAPI" },
-	{ slug: "rust-wasm-performance", title: "Rust + WebAssembly Performance Deep Dive" },
-	{ slug: "design-tokens-system", title: "Building a Design Token System" },
-	{
-		slug: "lti-learning-platforms-integration",
-		title: "Understanding LTI: Integrating Learning Tools with Educational Platforms",
-	},
-];
-
 /** Break text into lines that fit `width` at pixel size `px`. */
 function wrap(value, px, width) {
 	const lines = [];
@@ -90,10 +78,9 @@ function draw({ kicker, title, accent }) {
 	return `<svg width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg">${svg}</svg>`;
 }
 
-mkdirSync(resolve(out, "og-images"), { recursive: true });
-const jobs = [...pages, ...posts.map(({ slug, title }) => ({ file: `og-images/${slug}.png`, kicker: "Blog", title }))];
+mkdirSync(out, { recursive: true });
 await Promise.all(
-	jobs.map(async (job) => {
+	pages.map(async (job) => {
 		await sharp(Buffer.from(draw(job))).png({ compressionLevel: 9, palette: true }).toFile(resolve(out, job.file));
 		console.log(`generated ${job.file}`);
 	}),

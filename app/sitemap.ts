@@ -1,5 +1,5 @@
 import { MetadataRoute } from 'next'
-import { blogPosts } from '@/lib/blog-data'
+import { getNotionPosts } from '@/lib/notion-blog'
 import { SITE_URL } from "@/lib/site"
 import { SUPPORTED_LANGUAGES, localePath } from '@/constants/languages'
 
@@ -25,7 +25,9 @@ function localized(path: string, options: RouteOptions): MetadataRoute.Sitemap {
   }))
 }
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export const revalidate = 3600
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const now = new Date()
 
   return [
@@ -34,7 +36,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...localized('/projects', { lastModified: now, changeFrequency: 'weekly', priority: 0.8 }),
       ...localized('/introduction', { lastModified: now, changeFrequency: 'monthly', priority: 0.6 }),
     ...localized('/case-study/muanjai', { lastModified: now, changeFrequency: 'monthly', priority: 0.85 }),
-    ...blogPosts.flatMap((post) =>
+    ...(await getNotionPosts()).flatMap((post) =>
       localized(`/blog/${post.slug}`, {
         lastModified: new Date(post.date),
         changeFrequency: 'monthly',

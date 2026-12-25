@@ -8,7 +8,7 @@
  *   NEXT_PUBLIC_CLOUDINARY_FOLDER=cv (optional)
  *
  * Run: node scripts/upload-to-cloudinary.mjs [file ...]
- *   Files are relative to public/, e.g. og-image.png og-images/my-post.png.
+ *   Files are relative to public/, e.g. og-image.png.
  *   With none given, everything below is uploaded.
  *
  * Uploads every *.png/*.jpg in /public (except icons/favicon/manifest/svg)
@@ -66,7 +66,7 @@ const KEEP = new Set([
 
 const IMG_EXTS = [".png", ".jpg", ".jpeg", ".webp", ".avif"];
 
-function collect(dir, prefix = "") {
+function collect(dir) {
 	let out = [];
 	let entries = [];
 	try {
@@ -81,16 +81,15 @@ function collect(dir, prefix = "") {
 		} catch {
 			continue;
 		}
-		if (prefix === "" && KEEP.has(f)) continue;
-		if (f === "README.md") continue;
+		if (KEEP.has(f)) continue;
 		if (!IMG_EXTS.includes(extname(f).toLowerCase())) continue;
-		out.push(prefix + f);
+		out.push(f);
 	}
 	return out;
 }
 
-// public/* photos + public/og-images/<slug>.png (matches lib/images.ts public_ids).
-const available = [...collect(pubDir), ...collect(join(pubDir, "og-images"), "og-images/")];
+// public/* photos (matches lib/images.ts public_ids).
+const available = collect(pubDir);
 const requested = process.argv.slice(2);
 const unknown = requested.filter((file) => !available.includes(file));
 if (unknown.length > 0) {

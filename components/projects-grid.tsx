@@ -7,6 +7,7 @@ import { professionalExperience } from "@/constants/cv-data";
 import { localePath } from "@/constants/languages";
 import { SOCIAL_LINKS } from "@/lib/site";
 import type { ProjectItem } from "@/types/cv";
+import { MergedPrs } from "./merged-prs";
 import { useLanguage } from "./language-provider";
 import { GithubIcon } from "./social-icons";
 
@@ -87,7 +88,10 @@ export function ProjectsGrid() {
 										</a>
 									)}
 								</h3>
-								<p className="mt-1 text-sm text-foreground/85">{project.role}</p>
+								<p className="mt-1 text-sm text-foreground/85">
+									{project.role}
+									<MergedPrs name={project.name} />
+								</p>
 								<p className="mt-3 max-w-prose text-[15px] leading-relaxed text-muted-foreground">
 									{project.description}
 								</p>

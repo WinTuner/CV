@@ -92,5 +92,3 @@ public/*.avif
 !public/icon-*.png
 !public/apple-*.png
 !public/placeholder.svg
-public/og-images/*.png
-!public/og-images/README.md

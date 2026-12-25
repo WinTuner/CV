@@ -13,6 +13,7 @@ import {
 	selfDevelopment,
 } from "@/constants/cv-data";
 import { useLanguage } from "@/components/language-provider";
+import { MergedPrs } from "@/components/merged-prs";
 import { UpstreamContributors } from "@/components/contributors-row";
 import { GithubIcon } from "@/components/social-icons";
 import { renderTextWithLinks } from "@/lib/render-text-with-links";
@@ -164,7 +165,10 @@ export function IntroductionContent() {
 												</a>
 											)}
 										</div>
-										<p className="mt-1 text-sm text-foreground/85">{project.role}</p>
+										<p className="mt-1 text-sm text-foreground/85">
+											{project.role}
+											<MergedPrs name={project.name} />
+										</p>
 										<p className="mt-3 text-[15px] leading-relaxed text-muted-foreground">
 											{project.description} {project.work}
 										</p>

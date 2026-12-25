@@ -20,7 +20,7 @@ import type { SupportedLanguageCode } from "@/constants/languages";
 import { localePath } from "@/constants/languages";
 
 import type { Project } from "@/lib/github";
-import type { BlogPost } from "@/lib/blog-data";
+import type { PostSummary } from "@/lib/blog";
 
 type PaletteItem = {
 	id: string;
@@ -33,7 +33,7 @@ type PaletteItem = {
 
 type SearchResult = {
 	projects: Project[];
-	posts: BlogPost[];
+	posts: PostSummary[];
 };
 
 const pageItems: Array<{
@@ -137,7 +137,7 @@ function buildProjectItems(
 }
 
 function buildPostItems(
-	posts: BlogPost[],
+	posts: PostSummary[],
 	query: string,
 	section: string,
 	language: SupportedLanguageCode,
@@ -146,11 +146,11 @@ function buildPostItems(
 		? fuzzySearch(query, posts, (p) => `${p.title} ${p.excerpt} ${p.tags.join(" ")}`).slice(0, 6)
 		: posts.slice(0, 4).map((item) => ({ item }));
 	return matches.map(({ item }) => ({
-		id: `post:${item.id}`,
+		id: `post:${item.slug}`,
 		section,
 		title: item.title,
 		subtitle: item.excerpt,
-		url: localePath(`/blog/${item.slug}`, language),
+		url: item.externalUrl ?? localePath(`/blog/${item.slug}`, language),
 		icon: FileText,
 	}));
 }

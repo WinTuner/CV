@@ -26,7 +26,7 @@ This Next.js version differs from older ones. Read the relevant guide in
   page-specific feature components. Client components use `"use client"` at
   the top.
 - `lib/` — single-source utilities and data: `github.ts` (GitHub API + fallback
-  data), `blog-data.tsx` (bundled blog posts), `notion-blog.ts`,
+  data), `blog.ts` (Notion and Medium posts merged), `notion-blog.ts`,
   `medium-blog.ts`, `seo.ts` (request language, canonical and `hreflang` links),
   plus small hooks (`use-in-view`, `use-is-mounted`, `use-live-github-repos`,
   `use-live-github-contributions`).
@@ -116,9 +116,9 @@ change behavior, add or update tests in `lib/__tests__/` (or
 - `next.config.mjs` has `typescript.ignoreBuildErrors: false` — type errors
   WILL fail the build. Keep types strict.
 - There is no `styles/` directory; all styling lives in `app/globals.css`.
-- Blog content is NOT solely in `lib/blog-data.tsx` — posts can come from
-  Notion (`NOTION_API_KEY`/`NOTION_DATABASE_ID`) and Medium, merged and
-  sorted by date. `blog-data.tsx` is the offline fallback.
+- No blog posts are stored in the repo. They come from Notion
+  (`NOTION_API_KEY`/`NOTION_DATABASE_ID`) and Medium, merged and sorted by date
+  in `lib/blog.ts`. Never add sample posts under the owner's name.
 - `npm` is the package manager, not `pnpm`.
 
 ## Helpful files to inspect during PRs

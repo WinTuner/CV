@@ -117,12 +117,12 @@ No parameters. Returns an array of `Project` sorted by `pushed_at` descending:
 
 ### GET /api/search
 
-No query parameters. The response language comes from the `site-language` cookie, validated against the supported codes in `constants/languages.ts` (`en`, `th`, `ja`, `zh`); anything unsupported — including a missing cookie — falls back to `en`.
+No parameters.
 
-Returns `{ projects, posts }` using the same `Project` shape as `/api/repos` and the full `BlogPost` shape from `lib/blog-data.tsx` (`id`, `slug`, `title`, `excerpt`, `content`, `date`, `readTime`, `category`, `tags`, `author`, `featured`, `color`). Note that post bodies are included in full — the endpoint is intended for the command palette, which needs titles and excerpts, and no field projection is applied.
+Returns `{ projects, posts }` using the same `Project` shape as `/api/repos` and `PostSummary` from `lib/blog.ts` (`id`, `slug`, `title`, `excerpt`, `date`, `readTime`, `category`, `tags`, `author`, `featured`, `color`, and for Medium posts `externalUrl` and `image`). Post text is left out.
 
 - Route segment: `export const dynamic = "force-dynamic"`
-- No explicit `Cache-Control` header; the underlying `getGithubRepos()` / `getLocalizedBlogPostsFromBackend()` caches absorb repeat calls.
+- No explicit `Cache-Control` header; the underlying `getGithubRepos()` / `getAllPosts()` caches absorb repeat calls.
 
 ### GET /api/medium
 

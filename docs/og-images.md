@@ -9,12 +9,11 @@ URLs. Without Cloudinary configured, the site looks for them in `public/`.
 | --- | --- |
 | `public/og-image.png` | Home, `/introduction`, and any page without its own |
 | `public/og-image-projects.png` | `/projects`, `/case-study/muanjai` |
-| `public/og-image-blog.png` | `/blog` |
-| `public/og-images/<slug>.png` | The blog post with that slug, including its JSON-LD |
+| `public/og-image-blog.png` | `/blog` and every post on this site, including its JSON-LD |
 
-## Adding one for a new post
+## Changing them
 
-1. Add the slug and title to `posts` in `scripts/generate-og-images.mjs`.
+1. Edit the text in `pages` in `scripts/generate-og-images.mjs`.
 2. Generate the images. This redraws all of them into `public/`; add a folder
    name to write a preview there instead:
 
@@ -22,15 +21,12 @@ URLs. Without Cloudinary configured, the site looks for them in `public/`.
    node scripts/generate-og-images.mjs
    ```
 
-3. Upload the new one. This needs the `CLOUDINARY_*` variables in `.env.local`.
+3. Upload the changed ones. This needs the `CLOUDINARY_*` variables in `.env.local`.
    Without a file name it uploads every photo in `public/`:
 
    ```bash
-   npm run upload:images -- og-images/<slug>.png
+   npm run upload:images -- og-image-blog.png
    ```
-
-Posts written in Notion need an image named after their slug too, otherwise
-their preview image is missing.
 
 Check the result with the
 [Facebook Sharing Debugger](https://developers.facebook.com/tools/debug/) or the

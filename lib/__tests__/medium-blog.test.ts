@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { extractFirstImage, stripTrackingPixels } from "@/lib/medium-blog";
+import { estimateReadTimeFromPlain, extractFirstImage, stripTrackingPixels } from "@/lib/medium-blog";
 
 describe("extractFirstImage", () => {
 	it("skips Medium tracking pixels and returns the first real image", () => {
@@ -33,5 +33,12 @@ describe("stripTrackingPixels", () => {
 	it("leaves regular images untouched", () => {
 		const content = `<p><img src="https://example.com/a.jpg" alt="a"/></p>`;
 		expect(stripTrackingPixels(content)).toBe(content);
+	});
+});
+
+describe("estimateReadTimeFromPlain", () => {
+	it("counts Thai words even though they have no spaces between them", () => {
+		expect(estimateReadTimeFromPlain("ฉันชอบอ่านหนังสือ".repeat(200))).toBe("4 min read");
+		expect(estimateReadTimeFromPlain("one two three four ".repeat(200))).toBe("4 min read");
 	});
 });

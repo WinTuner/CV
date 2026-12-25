@@ -50,9 +50,8 @@ Never prefix these with `NEXT_PUBLIC_` — they would be inlined into the client
 | `GITHUB_TOKEN` | No | unset | Adds an `Authorization: token …` header to GitHub REST calls (`lib/github.ts`) and enables the GraphQL contribution calendar. Without it, the contribution calendar is hidden and REST calls are rate-limited to the anonymous quota. |
 | `GITHUB_API_BASE_URL` | No | `https://api.github.com` | API origin; GraphQL URL is derived as `${base}/graphql` (`lib/site.ts`). |
 | `MEDIUM_FEED_URL` | No | falls back to `NEXT_PUBLIC_MEDIUM_FEED_URL`, then the Medium URL above | Server-side override for the Medium RSS feed; takes precedence over the public variable (`lib/site.ts`). |
-| `NOTION_API_KEY` | No | unset | Notion integration token (`lib/notion-blog.ts`). Blog reads from Notion only when **both** this and `NOTION_DATABASE_ID` are set; otherwise bundled posts in `lib/blog-data.tsx` are used. |
+| `NOTION_API_KEY` | No | unset | Notion integration token (`lib/notion-blog.ts`). Blog reads from Notion only when **both** this and `NOTION_DATABASE_ID` are set; otherwise the blog only lists Medium posts. |
 | `NOTION_DATABASE_ID` | No | unset | ID of the Notion database queried at `https://api.notion.com/v1/databases/<id>/query`. |
-| `LTI_CLIENT_ID` | No | unset | Listed in `.env.example`, but no runtime code reads it — the only occurrence is inside a TypeScript code sample in the blog post body in `lib/blog-data.tsx`. Setting it has no effect on the site. |
 | `NEWSLETTER_WEBHOOK_URL` | No | unset | `app/api/subscribe/route.ts` POSTs `{ "email": "..." }` here. Must be an absolute `https://` URL (`isSafeWebhookUrl` in `lib/security.ts`); otherwise the route returns `500`. |
 | `UPSTASH_REDIS_REST_URL` | No | unset | Used only when `NEWSLETTER_WEBHOOK_URL` is unset. Together with the token, the route does `RPUSH newsletter:subscribers <email>` against the Upstash REST API. |
 | `UPSTASH_REDIS_REST_TOKEN` | No | unset | Bearer token for the Upstash REST calls. Required together with the URL. |
@@ -82,7 +81,7 @@ These are not app configuration, but the code branches on them.
 
 There is no startup validation or config schema — the app never fails to boot because a variable is missing. Requiredness only applies to the optional integrations:
 
-- **Notion blog**: both `NOTION_API_KEY` and `NOTION_DATABASE_ID` must be present (`hasNotionConfig()` in `lib/notion-blog.ts`); otherwise bundled posts are served.
+- **Notion blog**: both `NOTION_API_KEY` and `NOTION_DATABASE_ID` must be present (`hasNotionConfig()` in `lib/notion-blog.ts`); otherwise the blog only lists Medium posts.
 - **Newsletter**: `NEWSLETTER_WEBHOOK_URL` **or** the `UPSTASH_REDIS_REST_URL` + `UPSTASH_REDIS_REST_TOKEN` pair. Partial Upstash config (one of the two) is ignored.
 - **Image upload**: all three `CLOUDINARY_*` server credentials, enforced by an explicit check and `process.exit(1)`.
 - **Webhook URLs**: must parse as absolute `https://` URLs with a hostname. Invalid values are rejected at request time with `500` and the message "… service is misconfigured."
@@ -109,7 +108,7 @@ The only application config module. Settings in use:
 - **`experimental.inlineCss`** — inlines the global stylesheet, saving a render-blocking request.
 - **`experimental.optimizePackageImports`** — barrel-file trimming for `lucide-react`, `lenis`, `@radix-ui/*`, `clsx`, `tailwind-merge`, `class-variance-authority`.
 - **`compiler.removeConsole`** — in production only, drops `console.*` except `error` and `warn`.
-- **`images`** — AVIF/WebP output, reduced `deviceSizes` / `imageSizes`, one-year `minimumCacheTTL`, and an explicit `remotePatterns` allowlist: `avatars.githubusercontent.com`, `raw.githubusercontent.com`, `github.com`, `images.unsplash.com`, `**.notion.so`, `**.notion.com`, `**.amazonaws.com`, `**.medium.com`, `miro.medium.com`, `cdn-images-*.medium.com`, `res.cloudinary.com`, `i.scdn.co`. Add an entry here before embedding images from a new external host.
+- **`images`** — AVIF/WebP output, reduced `deviceSizes` / `imageSizes`, one-year `minimumCacheTTL`, and an explicit `remotePatterns` allowlist: `avatars.githubusercontent.com`, `raw.githubusercontent.com`, `github.com`, `**.notion.so`, `**.notion.com`, `**.amazonaws.com`, `**.medium.com`, `miro.medium.com`, `cdn-images-*.medium.com`, `res.cloudinary.com`, `i.scdn.co`. Add an entry here before embedding images from a new external host.
 - **`redirects()`** — requests whose host is `thanatphong.vercel.app` permanently redirect (308) to `https://thanatphong.is-a.dev`, gated on the incoming host to avoid a redirect loop.
 - **`headers()`** — in production, immutable one-year caching for static asset extensions; always, baseline hardening (`X-Content-Type-Options`, `X-Frame-Options: DENY`, `Referrer-Policy`, `Permissions-Policy`) plus a `Content-Security-Policy-Report-Only` header (report-only, not enforced). The CSP adds `'unsafe-eval'` only outside production, for the dev client.
 - **Bundle analyzer** — enabled when `ANALYZE === 'true'`.
@@ -152,4 +151,4 @@ If a public variable changes, redeploy/rebuild — `NEXT_PUBLIC_*` values are co
 
 - Never commit `.env`, `.env.local`, or any `*_KEY` / `*_SECRET` / `*_TOKEN` value. `.gitleaks.toml` and `.gitleaksignore` configure secret scanning.
 - Values shown in `.env.example` (site URL, author name, social URLs, public Cloudinary cloud name/folder) are intentionally public.
-- `GITHUB_TOKEN`, `NOTION_API_KEY`, `UPSTASH_REDIS_REST_TOKEN`, `CLOUDINARY_API_SECRET`, `LTI_CLIENT_ID`, and webhook URLs are server-only; keep them out of `NEXT_PUBLIC_*`.
+- `GITHUB_TOKEN`, `NOTION_API_KEY`, `UPSTASH_REDIS_REST_TOKEN`, `CLOUDINARY_API_SECRET`, and webhook URLs are server-only; keep them out of `NEXT_PUBLIC_*`.

@@ -253,6 +253,13 @@ function buildProjectTags(repo: GitHubRepo): string[] {
 	return tags.length > 0 ? tags : ["GitHub"];
 }
 
+/** GitHub keeps this field as typed, so it can lack the protocol and would then open a page on this site. */
+function websiteUrl(homepage: string | null): string | undefined {
+	const url = homepage?.trim();
+	if (!url) return undefined;
+	return /^https?:\/\//i.test(url) ? url : `https://${url}`;
+}
+
 function mapRepoToProject(repo: GitHubRepo): Project {
 	const year = repo.created_at
 		? new Date(repo.created_at).getFullYear().toString()
@@ -269,7 +276,7 @@ function mapRepoToProject(repo: GitHubRepo): Project {
 		forks: repo.forks_count,
 		url: repoUrl(repo),
 		// An archived project's website is usually offline.
-		homepage: (!repo.archived && repo.homepage) || undefined,
+		homepage: repo.archived ? undefined : websiteUrl(repo.homepage),
 		fork: repo.fork,
 	};
 }

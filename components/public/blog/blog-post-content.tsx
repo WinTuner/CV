@@ -17,8 +17,8 @@ import {
 import { LinkedinIcon } from "../../social-icons";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
-import type { BlogPost, BlogLanguage } from "@/lib/blog-data";
-import { localePath } from "@/constants/languages";
+import type { BlogPost } from "@/lib/blog";
+import { localePath, type SupportedLanguageCode } from "@/constants/languages";
 
 const XIcon = ({ className }: { className?: string }) => (
 	<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className={className}>
@@ -30,7 +30,7 @@ const BOOKMARK_KEY = "wintuner:bookmarks";
 
 interface BlogPostContentProps {
 	post: BlogPost;
-	language: BlogLanguage;
+	language: SupportedLanguageCode;
 	relatedPosts: BlogPost[];
 }
 

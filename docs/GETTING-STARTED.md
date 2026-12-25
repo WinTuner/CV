@@ -98,7 +98,7 @@ reads the same config, so no extra flags are needed.
 - **Forms and feeds return `501`.** Expected. `/api/contact` and
   `/api/subscribe` return `501` until `CONTACT_WEBHOOK_URL` /
   `NEWSLETTER_WEBHOOK_URL` (or Upstash) are set, and the UI shows a fallback
-  message. Same pattern for the Notion blog (falls back to bundled posts) and
+  message. Same pattern for the Notion blog (only Medium posts are listed) and
   Cloudinary images (falls back to local `public/` files).
 - **Photos missing or 404 on a host without the image files.** Large photos
   live on Cloudinary rather than in git. Set `NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME`

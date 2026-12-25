@@ -47,7 +47,7 @@ sleigh from November 1 to January 6.
 
 Also included:
 
-- **Blog:** Notion posts merged with Medium, bundled posts as a fallback, categories, tags, search and an RSS feed at `/feed.xml`
+- **Blog:** Notion posts merged with Medium, categories, tags, search and an RSS feed at `/feed.xml`
 - **Contact and newsletter forms:** forwarded to a webhook you choose, and rate limited
 - **SEO:** sitemap, `robots.txt`, `hreflang` links, Open Graph images and JSON-LD
 - **Accessibility:** skip link, reduced-motion support, and axe scans of the main pages in CI

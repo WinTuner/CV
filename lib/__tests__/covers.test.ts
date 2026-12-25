@@ -2,7 +2,7 @@ import { existsSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { postCover, projectCover } from "@/lib/covers";
 
-const names = ["mcp-protocol-llm-applications", "CV", "HelloA", ...Array.from({ length: 60 }, (_, i) => `name-${i}`)];
+const names = ["CV", "HelloA", ...Array.from({ length: 60 }, (_, i) => `name-${i}`)];
 
 describe("covers", () => {
 	it("always point at a picture that exists", () => {

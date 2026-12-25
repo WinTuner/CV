@@ -8,16 +8,10 @@ import { Mail, Rss, Search, Tag, TrendingUp, X } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { useLanguage } from "@/components/language-provider";
 import { localePath } from "@/constants/languages";
-import type { BlogPost } from "@/lib/blog-data";
+import type { PostSummary } from "@/lib/blog";
 
 interface BlogSidebarProps {
-	posts: Array<
-		Omit<BlogPost, "content"> & {
-			content?: string;
-			externalUrl?: string;
-			image?: string;
-		}
-	>;
+	posts: PostSummary[];
 }
 
 export function BlogSidebar({ posts = [] }: BlogSidebarProps) {
@@ -77,6 +71,8 @@ export function BlogSidebar({ posts = [] }: BlogSidebarProps) {
 			}
 		}
 	});
+
+	const shownCategories = categories.filter((category) => category.count > 0);
 
 	// Compute popular tags dynamically from the actual posts
 	const tagCounts: Record<string, number> = {};
@@ -240,65 +236,69 @@ export function BlogSidebar({ posts = [] }: BlogSidebarProps) {
 				</form>
 			</div>
 
-			{/* Categories */}
-			<div>
-				<div className="mb-3 flex items-center gap-2">
-					<TrendingUp className="h-3.5 w-3.5 text-muted-foreground" />
-					<h3 className="text-sm text-muted-foreground">
-						{t.categories}
-					</h3>
-				</div>
+			{/* Categories, once there is more than one to choose from */}
+			{shownCategories.length > 2 && (
 				<div>
-					{categories.map((category) => (
-						<button
-							key={category.slug}
-							onClick={() => handleCategoryClick(category.slug)}
-							className={cn(
-								"flex min-h-10 w-full items-center justify-between border-b border-border py-2 text-[13px] transition-colors duration-200",
-								activeCategory === category.slug
-									? "text-foreground"
-									: "text-muted-foreground hover:text-foreground",
-							)}
-						>
-							<span>
-								{t.categoryNames[category.slug as keyof typeof t.categoryNames] ?? category.name}
-							</span>
-							<span className="text-xs text-muted-foreground/70">
-								{category.count}
-							</span>
-						</button>
-					))}
-				</div>
-			</div>
-
-			{/* Popular Tags */}
-			<div>
-				<div className="mb-3 flex items-center gap-2">
-					<Tag className="h-3.5 w-3.5 text-muted-foreground" />
-					<h3 className="text-sm text-muted-foreground">
-						{t.tags}
-					</h3>
-				</div>
-				<div className="flex flex-wrap gap-x-3 gap-y-1.5">
-					{popularTags.map((tag) => {
-						const isActive = activeTag.toLowerCase() === tag.toLowerCase();
-						return (
+					<div className="mb-3 flex items-center gap-2">
+						<TrendingUp className="h-3.5 w-3.5 text-muted-foreground" />
+						<h3 className="text-sm text-muted-foreground">
+							{t.categories}
+						</h3>
+					</div>
+					<div>
+						{shownCategories.map((category) => (
 							<button
-								key={tag}
-								onClick={() => handleTagClick(tag)}
+								key={category.slug}
+								onClick={() => handleCategoryClick(category.slug)}
 								className={cn(
-									"font-mono text-[11.5px] transition-colors duration-200",
-									isActive
+									"flex min-h-10 w-full items-center justify-between border-b border-border py-2 text-[13px] transition-colors duration-200",
+									activeCategory === category.slug
 										? "text-foreground"
 										: "text-muted-foreground hover:text-foreground",
 								)}
 							>
-								{tag}
+								<span>
+									{t.categoryNames[category.slug as keyof typeof t.categoryNames] ?? category.name}
+								</span>
+								<span className="text-xs text-muted-foreground/70">
+									{category.count}
+								</span>
 							</button>
-						);
-					})}
+						))}
+					</div>
 				</div>
-			</div>
+			)}
+
+			{/* Popular Tags */}
+			{popularTags.length > 0 && (
+				<div>
+					<div className="mb-3 flex items-center gap-2">
+						<Tag className="h-3.5 w-3.5 text-muted-foreground" />
+						<h3 className="text-sm text-muted-foreground">
+							{t.tags}
+						</h3>
+					</div>
+					<div className="flex flex-wrap gap-x-3 gap-y-1.5">
+						{popularTags.map((tag) => {
+							const isActive = activeTag.toLowerCase() === tag.toLowerCase();
+							return (
+								<button
+									key={tag}
+									onClick={() => handleTagClick(tag)}
+									className={cn(
+										"font-mono text-[11.5px] transition-colors duration-200",
+										isActive
+											? "text-foreground"
+											: "text-muted-foreground hover:text-foreground",
+									)}
+								>
+									{tag}
+								</button>
+							);
+						})}
+					</div>
+				</div>
+			)}
 
 			{/* Newsletter */}
 			<div className="border-t border-border pt-6">

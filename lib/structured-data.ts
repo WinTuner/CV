@@ -1,5 +1,5 @@
 import { SITE_META } from '@/constants/page-meta'
-import type { BlogPost } from './blog-data'
+import type { BlogPost } from './blog'
 import { absoluteImg } from './images'
 import { AUTHOR_AVATAR, AUTHOR_NAME, CONTACT_MAILTO, GITHUB_USERNAME, SITE_URL, SOCIAL_LINKS } from './site'
 
@@ -12,7 +12,7 @@ export function generateBlogPostStructuredData(post: BlogPost, siteUrl: string, 
     '@type': 'BlogPosting',
     headline: post.title,
     description: post.excerpt,
-    image: absoluteImg(`/og-images/${post.slug}.png`, siteUrl),
+    image: absoluteImg('/og-image-blog.png', siteUrl),
     datePublished: publishedIso,
     dateModified: publishedIso,
     author: {

@@ -69,7 +69,7 @@ components/
 │   experience-timeline.tsx, highlights-strip.tsx, contact-section.tsx
 └── social-icons.tsx
 
-lib/      # github.ts, notion-blog.ts, medium-blog.ts, blog-data.tsx,
+lib/      # github.ts, notion-blog.ts, medium-blog.ts, blog.ts,
           # site.ts, seo.ts, structured-data.ts, security.ts, images.ts,
           # fuzzy.ts, hero-utils.ts, use-in-view.ts, use-is-mounted.ts,
           # use-live-github-repos.ts, use-live-github-contributions.ts, utils.ts
@@ -82,7 +82,7 @@ docs/     # This documentation set
 ## Data Flow
 
 ```
-Static content (constants/cv-data.ts, lib/blog-data.tsx)
+Static content (constants/cv-data.ts)
         ↓
 Route component (app/…)            ← async data fetch (GitHub, Notion, Medium)
         ↓
@@ -96,10 +96,9 @@ Base UI primitives (components/ui)
   (1h) plus a 10-minute in-memory cache. When the API is unreachable or
   rate-limited, repos fall back to a bundled list and the calendar is left out;
   the site never shows made-up numbers.
-- **Blog** (`lib/notion-blog.ts` + `lib/medium-blog.ts`): Notion is the CMS
-  with bundled posts in `lib/blog-data.tsx` as the offline fallback; Medium
-  posts are concatenated with the local list and sorted by date, with no
-  de-duplication.
+- **Blog** (`lib/blog.ts`): `getAllPosts()` joins posts from Notion
+  (`lib/notion-blog.ts`) and Medium (`lib/medium-blog.ts`) and sorts them by
+  date, with no de-duplication. A source that is down adds nothing.
 - **Live refresh**: the `/projects` list and the contribution calendar poll
   `/api/repos` and `/api/contributions` every 60s. Those routes wrap the same
   cached helpers, so refreshes are cheap and the browser never calls GitHub.
@@ -142,9 +141,7 @@ Content sections such as prose and timelines stay presentational.
 
 ## Scalability Notes
 
-Fine at the current scale (personal portfolio, <50 posts). If the blog grows
-past ~30–50 posts, migrate bundled posts to MDX files or keep Notion as the
-single source of truth. Comments, auth, or an admin dashboard would warrant a
+Fine at the current scale (personal portfolio, <50 posts). Comments, auth, or an admin dashboard would warrant a
 database; see `docs/improvement-checklist.md`.
 
 ## Component Diagram
@@ -160,10 +157,11 @@ graph TD
     R --> SEC[components/public/** + home sections]
     SEC --> UI[components/ui primitives]
     R --> GH[lib/github.ts]
-    R --> NO[lib/notion-blog.ts]
-    R --> ME[lib/medium-blog.ts]
+    R --> BL[lib/blog.ts]
+    BL --> NO[lib/notion-blog.ts]
+    BL --> ME[lib/medium-blog.ts]
     API --> GH
-    NO --> BD[lib/blog-data.tsx bundled posts]
+    API --> BL
     GH --> GHA[(GitHub REST + GraphQL)]
     NO --> NOT[(Notion API)]
     ME --> MED[(Medium RSS)]
@@ -197,12 +195,12 @@ caching happens at the data layer.
 | `/api/repos` | `app/api/repos/route.ts` | `revalidate = 30` | `getGithubRepos` |
 | `/api/contributions` | `app/api/contributions/route.ts` | `revalidate = 30` | `getGithubContributions` |
 | `/api/contributors` | `app/api/contributors/route.ts` | `dynamic = "force-dynamic"` | `getRepoContributors(owner, repo)` |
-| `/api/search` | `app/api/search/route.ts` | `dynamic = "force-dynamic"` | Projects + localized posts (command palette index) |
+| `/api/search` | `app/api/search/route.ts` | `dynamic = "force-dynamic"` | Projects + posts (command palette index) |
 | `/api/medium` | `app/api/medium/route.ts` | `revalidate = 900` | Medium RSS feed, forwarded as-is |
 | `/api/contact` | `app/api/contact/route.ts` | POST, `no-store` on 501 | `CONTACT_WEBHOOK_URL` |
 | `/api/subscribe` | `app/api/subscribe/route.ts` | POST | `NEWSLETTER_WEBHOOK_URL` or Upstash Redis |
-| `/feed.xml` | `app/feed.xml/route.ts` | `revalidate = 3600` | English blog posts |
-| `/sitemap.xml`, `/robots.txt` | `app/sitemap.ts`, `app/robots.ts` | Generated at build | `SITE_URL`, `lib/blog-data` |
+| `/feed.xml` | `app/feed.xml/route.ts` | `revalidate = 3600` | Notion and Medium posts |
+| `/sitemap.xml`, `/robots.txt` | `app/sitemap.ts`, `app/robots.ts` | Sitemap `revalidate = 3600`, robots at build | `SITE_URL`, Notion posts |
 
 Layering notes:
 
@@ -214,7 +212,7 @@ Layering notes:
   `site-language` cookie directly, while `app/(public)/error.tsx` uses
   `useLanguage`; `app/not-found.tsx`, `app/loading.tsx`, and
   per-route `loading.tsx` files (`projects`, `blog`,
-  `blog/[postSlug]`) supply fallbacks. `getLocalizedPostBySlugFromBackend`
+  `blog/[postSlug]`) supply fallbacks. `getNotionPost`
   returning nothing calls `notFound()`.
 - Blog list filtering is server-side via `searchParams` (`category`, `tag`,
   `q`); project filtering/search/sort is client-side inside
@@ -303,7 +301,7 @@ Blog data has its own schedule: Notion requests use `revalidate: 60` with a
 Vercel, a failed Medium request is retried through the production site's
 `/api/medium`, because some networks block medium.com. When
 `NOTION_API_KEY` / `NOTION_DATABASE_ID` are unset, `lib/notion-blog.ts` returns
-the bundled `lib/blog-data.tsx` posts without making a request.
+no posts, without making a request.
 
 ## Key Abstractions
 
@@ -311,8 +309,8 @@ the bundled `lib/blog-data.tsx` posts without making a request.
 | --- | --- | --- |
 | `Project`, `Contributions`, `Contributor` | `lib/github.ts` | Normalized domain types the UI renders; GitHub payload shapes stay private to the module |
 | `getGithubRepos` / `getGithubContributions` / `getRepoContributors` | `lib/github.ts` | Cached, fallback-backed accessors — the only GitHub entry points |
-| `BlogPost`, `blogPosts`, `localizePost` | `lib/blog-data.tsx` | Bundled post corpus and the per-language overlay applied to every post |
-| `getLocalizedBlogPostsFromBackend` / `getLocalizedPostBySlugFromBackend` / `getLocalizedRelatedPostsFromBackend` | `lib/notion-blog.ts` | Notion-first blog reads with static fallback and localization applied |
+| `BlogPost`, `PostSummary`, `getAllPosts` | `lib/blog.ts` | Post types, and every post from Notion and Medium in one list |
+| `getNotionPosts` / `getNotionPost` / `getRelatedNotionPosts` | `lib/notion-blog.ts` | Posts with their own page on this site |
 | `LanguageProvider` / `useLanguage` | `components/language-provider.tsx` | Client language context, seeded from the URL prefix |
 | `getRequestLocale` / `localeAlternates` / `withLocaleAlternates` | `lib/seo.ts` | Request language and path from the proxy headers; page titles (from `constants/page-meta.ts`), canonical and `hreflang` links |
 | `SUPPORTED_LANGUAGES` / `localePath` / `stripLocalePath` | `constants/languages.ts` | Single source of truth for locales and prefixed links |
