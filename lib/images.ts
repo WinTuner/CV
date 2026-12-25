@@ -37,3 +37,11 @@ export function absoluteImg(file: string, siteUrl: string): string {
 	const base = siteUrl.replace(/\/+$/, "");
 	return `${base}${resolved.startsWith("/") ? resolved : `/${resolved}`}`;
 }
+
+/** The part of a Cloudinary URL that `cloudinaryLoader` can add a width to. */
+export const CLOUDINARY_UPLOAD = "/image/upload/f_auto,q_auto/";
+
+/** `next/image` loader that lets Cloudinary resize its own photos. */
+export function cloudinaryLoader({ src, width }: { src: string; width: number }): string {
+	return src.replace(CLOUDINARY_UPLOAD, `/image/upload/f_auto,q_auto,c_limit,w_${width}/`);
+}

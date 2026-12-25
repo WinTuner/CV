@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useState } from "react";
+import { CLOUDINARY_UPLOAD, cloudinaryLoader } from "@/lib/images";
 import { AUTHOR_AVATAR } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
@@ -18,12 +19,11 @@ export function HeroPortrait() {
 					<Image
 						src={portraitSrc}
 						alt={portraitSrc === LOGO ? "" : "Portrait of Thanatphong Tarin"}
-						// Remote portraits are already optimized by Cloudinary
-						// (f_auto,q_auto); skipping /_next/image avoids a slow
-						// server-side origin fetch on cold cache (LCP).
-						unoptimized={portraitSrc.startsWith("http")}
+						// Cloudinary resizes the photo itself; skipping /_next/image
+						// avoids a slow server-side fetch on a cold cache (LCP).
+						loader={portraitSrc.includes(CLOUDINARY_UPLOAD) ? cloudinaryLoader : undefined}
 						fill
-						sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 40vw"
+						sizes="(min-width: 1024px) 490px, 352px"
 						className={cn(
 							"h-full w-full contrast-[1.02]",
 							portraitSrc === LOGO ? "object-contain p-[20%]" : "object-cover",

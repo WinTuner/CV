@@ -49,6 +49,9 @@ export function Header() {
 	const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 	const [isScrolled, setIsScrolled] = useState(false);
 	const [isSearchOpen, setIsSearchOpen] = useState(false);
+	// The search code is only downloaded the first time someone opens it.
+	const [isSearchLoaded, setIsSearchLoaded] = useState(false);
+	if (isSearchOpen && !isSearchLoaded) setIsSearchLoaded(true);
 	const menuToggleRef = useRef<HTMLButtonElement>(null);
 	const firstMenuLinkRef = useRef<HTMLAnchorElement>(null);
 	const mobileMenuRef = useRef<HTMLDivElement>(null);
@@ -314,7 +317,7 @@ export function Header() {
 				</div>
 			</div>
 			{/* One dialog for both search buttons and the Ctrl/Cmd+K shortcut. */}
-			<CommandPalette open={isSearchOpen} onOpenChange={setIsSearchOpen} />
+			{isSearchLoaded && <CommandPalette open={isSearchOpen} onOpenChange={setIsSearchOpen} />}
 		</header>
 	);
 }

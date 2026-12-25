@@ -130,7 +130,8 @@ Content sections such as prose and timelines stay presentational.
   scrolling), memoized markdown parsing.
 - Next.js font loader with `display: swap` for IBM Plex Sans Thai, IBM Plex
   Mono and Press Start 2P.
-- `experimental.inlineCss` inlines the global stylesheet.
+- Only Latin body and pixel fonts are preloaded. Thai files load when a page has Thai text.
+- The search dialog's code is downloaded the first time someone opens it.
 
 ## Security Notes
 

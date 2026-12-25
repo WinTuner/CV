@@ -105,7 +105,6 @@ The only application config module. Settings in use:
 - **`distDir`** — `.next` on Vercel and in dev, `.next-build` for non-Vercel production builds (see `NODE_ENV`/`VERCEL` above).
 - **`compress: true`**, **`poweredByHeader: false`**, **`reactStrictMode: true`**.
 - **`typescript.ignoreBuildErrors: false`** — type errors fail the build.
-- **`experimental.inlineCss`** — inlines the global stylesheet, saving a render-blocking request.
 - **`experimental.optimizePackageImports`** — barrel-file trimming for `lucide-react`, `lenis`, `@radix-ui/*`, `clsx`, `tailwind-merge`, `class-variance-authority`.
 - **`compiler.removeConsole`** — in production only, drops `console.*` except `error` and `warn`.
 - **`images`** — AVIF/WebP output, reduced `deviceSizes` / `imageSizes`, one-year `minimumCacheTTL`, and an explicit `remotePatterns` allowlist: `avatars.githubusercontent.com`, `raw.githubusercontent.com`, `github.com`, `**.notion.so`, `**.notion.com`, `**.amazonaws.com`, `**.medium.com`, `miro.medium.com`, `cdn-images-*.medium.com`, `res.cloudinary.com`, `i.scdn.co`. Add an entry here before embedding images from a new external host.

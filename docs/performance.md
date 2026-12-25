@@ -8,8 +8,8 @@ The codebase has already adopted the baseline optimizations:
 | --- | --- |
 | Image formats | ✅ AVIF + WebP configured, remote patterns allowed |
 | Type safety | ✅ `ignoreBuildErrors: false`, `npx tsc --noEmit` runs in CI |
-| Fonts | ✅ Five families via `next/font`, `display: swap`, used as CSS vars |
-| CSS | ✅ Global stylesheet inlined (`experimental.inlineCss`) |
+| Fonts | ✅ Three families via `next/font`, only the Latin files preloaded, `display: swap`, used as CSS vars |
+| CSS | ✅ One stylesheet file, cached between pages. Do not turn on `experimental.inlineCss`: it repeats the CSS inside every page and made LCP slower |
 | Data caching | ✅ GitHub & blog data revalidate on a schedule + 10-min in-memory cache (Notion 2-min) |
 | Loading states | ✅ `loading.tsx` skeletons at the root, blog, blog post and projects routes |
 | Error boundaries | ✅ `error.tsx` at root and per-route-group |
@@ -76,6 +76,20 @@ Notes:
   alongside `@vercel/analytics` in `app/layout.tsx`; real-user Core Web
   Vitals now show in the Vercel dashboard.
 
+## Local Lighthouse audit (December 25, 2026)
+
+Median of 3 runs, simulated mobile, production build. "Before" and "after" are
+the same day and machine: portrait resized by Cloudinary, only Latin fonts
+preloaded, the stylesheet no longer inlined, search code loaded on first use.
+
+| Route | LCP before | LCP after | Page weight |
+| --- | --- | --- | --- |
+| `/en` | 3.8s | 3.4s | 521KB → 402KB |
+| `/th` | 3.8s | 3.5s | 523KB → 421KB |
+| `/en/projects` | 3.6s | 3.1s | 442KB → 349KB |
+
+Most of what is left is the React and Next.js runtime.
+
 ## Local Lighthouse audit (October 20, 2026)
 
 A record of one audit, taken before the 8-bit redesign and the removal of
@@ -126,11 +140,10 @@ What did move things:
 
 ## Remaining Opportunities
 
-1. **Repeat the audit** — the numbers above predate the current design.
-2. **Dependency audit** — `depcheck` is not a project dependency, so run it
+1. **Dependency audit** — `depcheck` is not a project dependency, so run it
    ad hoc (`npx depcheck`) to confirm nothing is orphaned; `npm ls --depth=0`
    covers the quick check.
-3. In the October audit, home's simulated LCP (~5.1s) was dominated by the throttled
+2. In the October audit, home's simulated LCP (~5.1s) was dominated by the throttled
    critical-path transfer (HTML 33KB + CSS 23KB + fonts ~140KB + hero).
    If prod Speed Insights ever shows mobile LCP > 2.5s, the remaining
    lever is the DOM itself (home SSR HTML is ~342KB).

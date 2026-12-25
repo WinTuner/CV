@@ -35,8 +35,10 @@ const pressStart = Press_Start_2P({
 	weight: "400",
 	display: "swap",
 });
+// `subsets` only picks what is preloaded. The Thai files still load on their
+// own when a page has Thai text, so other languages do not pay for them.
 const plexThai = IBM_Plex_Sans_Thai({
-	subsets: ["thai", "latin"],
+	subsets: ["latin"],
 	variable: "--font-plex-thai",
 	weight: ["400", "500", "600"],
 	display: "swap",
@@ -46,6 +48,8 @@ const plexMono = IBM_Plex_Mono({
 	variable: "--font-plex-mono",
 	weight: ["400", "500"],
 	display: "swap",
+	// Only small labels use it, so it must not compete with the first paint.
+	preload: false,
 });
 
 export const viewport: Viewport = {
