@@ -61,11 +61,8 @@ files themselves are not in this folder.
 
 - Press Start 2P: Copyright 2012 The Press Start 2P Project Authors
   (cody@zone38.net), with Reserved Font Name "Press Start 2P"
-- VT323: Copyright 2011, The VT323 Project Authors (peter.hull@oikoi.com)
 - IBM Plex Mono and IBM Plex Sans Thai: Copyright 2017 and 2019 IBM Corp.,
   with Reserved Font Name "Plex"
-- ThaiThai: Copyright 2024 GGBotNet (https://ggbot.net), with Reserved Font
-  Name "ThaiThai". Full license: `app/fonts/OFL-ThaiThai.txt`
 
 ## Adafruit GFX Library
 

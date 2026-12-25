@@ -5,7 +5,7 @@
 ## Overview
 
 A server-first Next.js 16 (App Router) application with a dark, 8-bit winter
-design: a pixel-type hero, GitHub-powered projects and contributions, a CV in
+design: an 8-bit logo and hero, GitHub-powered projects and contributions, a CV in
 four languages, and a Notion-backed blog — all with graceful fallbacks when
 external services are unavailable.
 
@@ -93,14 +93,14 @@ Base UI primitives (components/ui)
 
 - **GitHub data** (`lib/github.ts`): repos, contributor lists, and the
   contribution calendar are fetched on the server with `next.revalidate`
-  (1h) plus a 10-minute in-memory cache, and every call falls back to curated
-  static data (including a deterministic PRNG-generated contribution heatmap)
-  when the API is unreachable or rate-limited.
+  (1h) plus a 10-minute in-memory cache. When the API is unreachable or
+  rate-limited, repos fall back to a bundled list and the calendar is left out;
+  the site never shows made-up numbers.
 - **Blog** (`lib/notion-blog.ts` + `lib/medium-blog.ts`): Notion is the CMS
   with bundled posts in `lib/blog-data.tsx` as the offline fallback; Medium
   posts are concatenated with the local list and sorted by date, with no
   de-duplication.
-- **Live refresh**: the project lists and the contribution calendar poll
+- **Live refresh**: the `/projects` list and the contribution calendar poll
   `/api/repos` and `/api/contributions` every 60s. Those routes wrap the same
   cached helpers, so refreshes are cheap and the browser never calls GitHub.
 
@@ -117,8 +117,8 @@ Content sections such as prose and timelines stay presentational.
   utilities like `bg-primary` / `text-muted-foreground` map to them.
 - `next-themes` is pinned to dark (`forcedTheme="dark"`), so the light `:root`
   palette is never shown.
-- Display type is Press Start 2P, with the ThaiThai pixel face for the Thai
-  hero; body text is IBM Plex Sans Thai.
+- Press Start 2P is only for the logo and the English hero statement. Every
+  other heading (`font-serif`) and all body text is IBM Plex Sans Thai.
 - `Snowfield` runs all year. `ChristmasLayer` is rendered on the server only
   when `isChristmasWindow(new Date())` is true.
 - Language is orthogonal to theme: the server takes it from the URL prefix and
@@ -130,7 +130,7 @@ Content sections such as prose and timelines stay presentational.
 - `content-visibility-auto` on below-the-fold sections (smooth long-page
   scrolling), memoized markdown parsing.
 - Next.js font loader with `display: swap` for IBM Plex Sans Thai, IBM Plex
-  Mono, Press Start 2P, VT323, and the local ThaiThai pixel face.
+  Mono and Press Start 2P.
 - `experimental.inlineCss` inlines the global stylesheet.
 
 ## Security Notes
@@ -188,7 +188,7 @@ caching happens at the data layer.
 
 | Route | File | Rendering | Data source |
 | --- | --- | --- | --- |
-| `/` | `app/page.tsx` | Rendered per request, streamed | `getGithubRepos`, `getGithubContributions` |
+| `/` | `app/page.tsx` | Rendered per request, streamed | `constants/cv-data.ts`, `getGithubContributions` |
 | `/introduction` | `app/(public)/introduction/page.tsx` | Per request + client print trigger | `constants/cv-data.ts` |
 | `/projects` | `app/(public)/projects/page.tsx` | Per request, Suspense | `getGithubRepos` |
 | `/case-study/muanjai` | `app/(public)/case-study/muanjai/page.tsx` | Per request | `constants/case-study-muanjai.ts` |
@@ -224,10 +224,9 @@ Layering notes:
 
 - **Server Components by default.** Pages are `async` server components that
   call `lib/` directly; there is no client-side data fetching for first paint.
-- **Streaming.** Data-driven sections are wrapped in `Suspense` with
-  section-shaped skeletons, so the hero and static copy flush before GitHub
-  responds (`GithubContributionsSection`, `ProjectsSection`
-  on `/`; `ProjectsList` on `/projects`).
+- **Streaming.** Sections that need GitHub are wrapped in `Suspense`, so the
+  rest of the page flushes first (`GithubContributionsSection` on `/`, which
+  renders nothing without data; `ProjectsList` on `/projects`, with a skeleton).
 - **Selective client boundaries.** `"use client"` is limited to navigation,
   language state, animated sections, forms, the command palette, and the
   grids that poll live data. Below-the-fold home sections are loaded with
@@ -247,16 +246,15 @@ Layering notes:
 
 | Function | Upstream call | Server cache | Fallback |
 | --- | --- | --- | --- |
-| `getGithubRepos()` | `GET /users/:user/repos?sort=pushed&per_page=100` | `fetch` `revalidate: 3600` + 10-min memory | `fallbackProjects` (11 curated repos) |
-| `getGithubContributions()` | GraphQL `contributionsCollection.contributionCalendar` | `revalidate: 3600` + 10-min memory | deterministic 52-week heatmap (`mulberry32` seeded by date) |
+| `getGithubRepos()` | `GET /users/:user/repos?sort=pushed&per_page=100` | `fetch` `revalidate: 3600` + 10-min memory | `fallbackProjects` (8 bundled repos) |
+| `getGithubContributions()` | GraphQL `contributionsCollection.contributionCalendar` | `revalidate: 3600` + 10-min memory | last good value, else an empty calendar, which hides the section |
 | `getRepoContributors(owner, repo)` | `GET /repos/:owner/:repo/contributors?per_page=24` | `revalidate: 3600` + 60-min memory | previous cached value, else `[]` |
 
 Implementation details worth knowing before changing it:
 
 - **Auth.** `GITHUB_TOKEN` is attached as `Authorization: token …` when set;
   without it the REST calls work but are rate-limited and the contribution
-  calendar cannot be read (GraphQL needs a token), so the generated heatmap
-  is used.
+  calendar cannot be read (GraphQL needs a token), so that section is hidden.
 - **Memory cache scope.** Caches are attached to `globalThis` so they survive
   module reloads and are shared inside one server instance; they are not a
   cross-instance cache.
@@ -265,7 +263,9 @@ Implementation details worth knowing before changing it:
   from name heuristics (`academic`, `competition`, `openSource` for forks,
   `production` when `homepage` is set or stars > 2), and tags from language +
   topics. Descriptions prefer the curated `REPO_DESCRIPTIONS` map.
-- **Fork handling.** `AutoOS` is a fork, so its URL and
+- **Fork handling.** `isOwnWork` drops forks without the owner's own work.
+  Add a fork to `FORKS_WITH_OWN_WORK` after contributing to it. `AutoOS` is a
+  fork, so its URL and
   contributor list are pinned to the upstream `tinodin/AutoOS` via
   `AUTOOS_URL` / `CONTRIBUTOR_UPSTREAMS`.
 - **Input validation.** `parseGithubRepoUrl` and the contributor route both
@@ -277,7 +277,7 @@ GitHub directly:
 
 | Hook | Route | Interval | Gating |
 | --- | --- | --- | --- |
-| `useLiveGithubRepos` | `/api/repos` | 60 s | `useInView` on the home grid; always polls on `/projects` |
+| `useLiveGithubRepos` | `/api/repos` | 60 s | none — polls while `/projects` is open |
 | `useLiveGithubContributions` | `/api/contributions` | 60 s | none — polls regardless of visibility (`enabled` not passed) |
 | `ContributorsRow` | `/api/contributors` | once, when visible | `useInView` |
 
@@ -314,8 +314,8 @@ the bundled `lib/blog-data.tsx` posts without making a request.
 | `BlogPost`, `blogPosts`, `localizePost` | `lib/blog-data.tsx` | Bundled post corpus and the per-language overlay applied to every post |
 | `getLocalizedBlogPostsFromBackend` / `getLocalizedPostBySlugFromBackend` / `getLocalizedRelatedPostsFromBackend` | `lib/notion-blog.ts` | Notion-first blog reads with static fallback and localization applied |
 | `LanguageProvider` / `useLanguage` | `components/language-provider.tsx` | Client language context, seeded from the URL prefix |
-| `getRequestLocale` / `localeAlternates` / `withLocaleAlternates` | `lib/seo.ts` | Request language and path from the proxy headers; canonical and `hreflang` links |
-| `SUPPORTED_LANGUAGES` / `pickTranslation` / `localePath` / `stripLocalePath` | `constants/languages.ts` | Single source of truth for locales, translation lookup, and prefixed links |
+| `getRequestLocale` / `localeAlternates` / `withLocaleAlternates` | `lib/seo.ts` | Request language and path from the proxy headers; page titles (from `constants/page-meta.ts`), canonical and `hreflang` links |
+| `SUPPORTED_LANGUAGES` / `localePath` / `stripLocalePath` | `constants/languages.ts` | Single source of truth for locales and prefixed links |
 | `useInView` | `lib/use-in-view.ts` | IntersectionObserver wrapper that gates animations and polling |
 | `useLiveGithub*` | `lib/use-live-github-*.ts` | Shared polling hooks returning the data plus `updatedAt` and `isLive` |
 | `toSafeJsonLd`, `checkRateLimit`, `isSafeWebhookUrl`, `EMAIL_RE` | `lib/security.ts` | JSON-LD escaping, per-instance rate limiting, webhook validation |

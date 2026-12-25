@@ -66,9 +66,18 @@ Medium posts merge automatically from the RSS feed URL defined in
 
 ### Projects
 
-GitHub repos drive `/projects` and the homepage grid through
-`lib/github.ts` (category/status heuristics + curated descriptions for known
-repos). To pin a specific repo's blurb, add it to `REPO_DESCRIPTIONS`, or edit the `fallbackProjects` array used offline.
+GitHub repos drive `/projects` through `lib/github.ts` (category/status
+heuristics + curated descriptions for known repos). Forks only show when they
+are listed in `FORKS_WITH_OWN_WORK`. The six projects on the home page are
+picked in `components/projects-grid.tsx` and take their text from
+`constants/cv-data.ts`. To pin a specific repo's blurb, add it to `REPO_DESCRIPTIONS`, or edit the `fallbackProjects` array used offline.
+
+### Pictures
+
+Projects and posts without a picture of their own get a pixel cover from
+`public/art/`, chosen in `lib/covers.ts` and drawn by
+`node scripts/generate-site-art.mjs`. Project screenshots are small WebP files
+in `public/projects/`. Both are in git; larger photos stay on Cloudinary.
 
 ### Hero section
 
@@ -98,7 +107,9 @@ components are in the script, next to the name of the file they come from.
 ## Adding a Page
 
 1. Create `app/(public)/<route>/page.tsx` whose `generateMetadata` returns
-   `withLocaleAlternates(pageMetadata, "/<route>")` from `lib/seo.ts`.
+   `withLocaleAlternates(pageMetadata, "/<route>", ROUTE_META)` from
+   `lib/seo.ts`, with the title and description in every language in
+   `constants/page-meta.ts`.
 2. Add a page-specific component under `components/public/<route>/`.
 3. Register the link in `components/header.tsx` (`navItems`).
 4. Add the route to `app/sitemap.ts` and to `ROUTES` in `e2e/a11y.spec.ts`.

@@ -16,8 +16,8 @@ import { createRequire } from "node:module";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
-	ArrowRight, Briefcase, Check, ChevronDown, CornerDownLeft, FileText, FolderGit2,
-	GitFork, Globe, House, Mail, Newspaper, Search, X,
+	ArrowRight, Check, ChevronDown, CornerDownLeft, FileText, FolderGit2,
+	GitFork, Globe, House, Mail, Newspaper, Printer, Search, X,
 } from "lucide-react";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -59,7 +59,7 @@ const vite = await createServer({
 	resolve: { alias: { "@": root } },
 });
 const { heroCopy } = await vite.ssrLoadModule("/lib/hero-utils.ts");
-const { copy: cvCopy } = await vite.ssrLoadModule("/constants/cv-data.ts");
+const { copy: cvCopy, experiences } = await vite.ssrLoadModule("/constants/cv-data.ts");
 const { SUPPORTED_LANGUAGES } = await vite.ssrLoadModule("/constants/languages.ts");
 await vite.close();
 
@@ -91,8 +91,7 @@ const FACES = {
 	bold: named("IBM Plex Sans Thai SemiBold"),
 	mono: [...named("IBM Plex Mono Regular"), ...named("IBM Plex Sans Thai Regular")],
 	monoBold: [...named("IBM Plex Mono Medium"), ...named("IBM Plex Sans Thai Medium")],
-	display: [...named("Press Start 2P"), ...named("ThaiThai")],
-	tall: named("VT323"),
+	display: named("Press Start 2P"),
 };
 
 /** Split into runs one font file can draw; `null` means no site font has it. */
@@ -254,9 +253,9 @@ function siteHeader(s, active) {
 	let out = rect(1, 21, W - 2, 28, C.bg) + rect(1, 49, W - 2, 1, C.line);
 	out += s.text(14, 38, "WIN", { face: "display", size: 7, fill: C.ink }) + s.text(35, 38, "TUNER", { face: "display", size: 7, fill: C.muted });
 	let x = 122;
-	for (const item of ["HOME", "RESUME", "PROJECTS", "BLOG"]) {
+	for (const item of ["Home", "Resume", "Projects", "Blog"]) {
 		const on = item === active;
-		const style = { face: "mono", size: 8, track: 0.4, fill: on ? C.ink : C.muted };
+		const style = { size: 9.5, fill: on ? C.ink : C.muted };
 		out += s.text(x, 38, item, style);
 		const width = measure(item, style);
 		if (on) out += rect(x, 43, num(width), 1, C.primary);
@@ -280,16 +279,16 @@ const finish = (s) => {
 	s.add(`<rect x=".5" y=".5" width="${s.width - 1}" height="${s.height - 1}" fill="none" stroke="${C.line}"/>`);
 	return s;
 };
-const kicker = (s, x, y, value) => s.text(x, y, "*", { face: "mono", size: 8.5, fill: C.accent }) + s.text(x + 10, y, value, { face: "mono", size: 8.5 });
+const heading = (s, x, y, value, size = 18) => s.text(x, y, value, { face: "bold", size, fill: C.ink });
 
 /** Hero box, as in components/hero-section.tsx. */
 function heroBox(s, lang) {
 	const t = heroCopy[lang];
 	const latin = lang === "en";
 	const cjk = lang === "ja" || lang === "zh";
-	const title = latin ? { face: "display", size: 15 } : cjk ? { face: "display", size: 20 } : { face: "display", size: 27 };
+	const title = latin ? { face: "display", size: 14 } : { face: "bold", size: 21 };
 	let out = box(16, 64, 408, 192, C.frame, C.card, 2) + sprite(36, 60, HEART, 1.7, { r: C.primary });
-	out += kicker(s, 36, 88, t.kicker);
+	out += s.text(36, 88, t.kicker, { face: "medium", size: 10, fill: C.text });
 	out += s.text(36, 118, t.headlineLead, { ...title, fill: C.ink }) + s.text(36, 146, t.headlineAccent, { ...title, fill: C.accent });
 	const body = { size: 10.5 };
 	const lines = cjk || lang === "th" ? [] : wrap(t.intro, 350, body).slice(0, 3);
@@ -307,7 +306,7 @@ function heroBox(s, lang) {
 		lines.push(line);
 	}
 	lines.slice(0, 3).forEach((line, i) => (out += s.text(36, 170 + i * 15, line, body)));
-	const label = { face: "monoBold", size: 9, track: 0.4 };
+	const label = { face: "bold", size: 10 };
 	const button = (x, value, solid) => {
 		const width = measure(value, label) + 38;
 		return [
@@ -316,8 +315,8 @@ function heroBox(s, lang) {
 			width,
 		];
 	};
-	const [first, width] = button(36, t.explore.toUpperCase(), true);
-	return out + first + button(36 + width + 10, t.resume.toUpperCase(), false)[0];
+	const [first, width] = button(36, t.explore, true);
+	return out + first + button(36 + width + 10, t.resume, false)[0];
 }
 
 function languages() {
@@ -329,7 +328,7 @@ function languages() {
 	SUPPORTED_LANGUAGES.forEach(({ code }, i) => {
 		const from = at(i);
 		const next = (i + 1) % SUPPORTED_LANGUAGES.length;
-		s.add(s.show(s.url(`/${code}`) + siteHeader(s, "HOME") + languageButton(s, code) + heroBox(s, code), [[from, from + 25]], i === 0));
+		s.add(s.show(s.url(`/${code}`) + siteHeader(s, "Home") + languageButton(s, code) + heroBox(s, code), [[from, from + 25]], i === 0));
 		// The open menu from components/language-toggle.tsx.
 		let menu = box(300, 54, 126, 92, C.line, C.card);
 		SUPPORTED_LANGUAGES.forEach((lang, row) => {
@@ -351,13 +350,13 @@ function palette() {
 	const s = browser("search", "Opening search from the header, moving down with the arrow keys and opening the projects page", 11);
 	// Rows and labels from components/command-palette.tsx.
 	const rows = [
-		[House, "Home", "Landing page"],
-		[FileText, "Resume", "CV, education & experience"],
-		[FolderGit2, "Projects", "Open source work"],
-		[FileText, "Muanjai case study", "Thai RAG, PromptPay & webhooks"],
-		[Newspaper, "Blog", "Writing & notes"],
+		[House, "Home", "Overview"],
+		[FileText, "Resume", "Experience and education"],
+		[FolderGit2, "Projects", "All my work on GitHub"],
+		[FileText, "Muanjai case study", "How the AI assistant was built"],
+		[Newspaper, "Blog", "Articles and notes"],
 	];
-	const home = siteHeader(s, "HOME") + languageButton(s, "en") + heroBox(s, "en");
+	const home = siteHeader(s, "Home") + languageButton(s, "en") + heroBox(s, "en");
 	s.add(s.show(s.url("/en") + home, [[0, 74]], true));
 	s.add(s.show(s.url("/en/projects") + projectsPage(s, false), [[74, 100]]));
 
@@ -383,57 +382,52 @@ function palette() {
 	return finish(s);
 }
 
-/** Sample rows, taken from the live list on December 23, 2026. */
+/** Sample rows, taken from the site's list on December 25, 2026. */
 const SAMPLE = {
-	all: [["SynToolkit", "C#", "in-progress"], ["SynergyOS", "Batchfile", "in-progress"], ["register", "JavaScript", "in-progress"], ["winutil", "PowerShell", "in-progress"]],
-	boot: [["sample-boot-basic", "Java", "in-progress"], ["sample-boot-3tier", "Java", "in-progress"], ["sample-boot-pubsub", "GitHub", "shipped"], ["sample-boot-microservice", "GitHub", "shipped"]],
+	total: 26,
+	all: [["SynergyOS", "PowerShell", true], ["SynToolkit", "C#", true], ["CV", "TypeScript", false], ["AutoOS", "C#", true]],
+	lab: [["lab-day-08-b-start", "JavaScript", false], ["lab-web-boot", "Java", true], ["labFinal", "Java", false], ["OOP-Lab-2026", "Java", false]],
 };
 /** Labels from components/public/projects/projects-page-content.tsx. */
 function projectsPage(s, animated) {
-	let out = siteHeader(s, "PROJECTS") + languageButton(s, "en");
-	out += kicker(s, 16, 70, "Selected Work") + s.text(16, 92, "Open Source Projects", { face: "display", size: 13, fill: C.ink });
-	out += icon(Search, 16, 107, 11, C.faint) + rect(16, 123, 196, 1, C.line);
-	const placeholder = s.text(34, 116, "Search projects...", { size: 10.5, fill: C.faint });
-	let x = 16;
-	for (const [i, filter] of ["all", "shipped", "in-progress", "archived"].entries()) {
-		out += s.text(x, 140, filter, { size: 9.5, fill: i ? C.muted : C.ink });
-		const width = measure(filter, { size: 9.5 });
-		if (!i) out += rect(x, 143, num(width), 1, C.primary);
-		x += width + 14;
-	}
-	const meta = { face: "mono", size: 8, fill: C.faint };
-	const count = (value) => s.text(16, 160, `${value} projects`, meta);
-	out += s.text(80, 160, "live · just now", meta);
-	x = 268;
-	out += s.text(x, 160, "sort by", { ...meta });
-	x += 44;
-	for (const [i, sort] of ["recent", "stars", "forks", "name"].entries()) {
-		out += s.text(x, 160, sort, { size: 9, fill: i ? C.muted : C.ink });
-		const width = measure(sort, { size: 9 });
-		if (!i) out += rect(x, 163, num(width), 1, C.primary);
-		x += width + 8;
-	}
-	out += rect(16, 169, 408, 1, C.line);
+	let out = siteHeader(s, "Projects") + languageButton(s, "en") + heading(s, 16, 84, "Projects", 21);
+	out += icon(Search, 16, 100, 11, C.faint) + rect(16, 117, 196, 1, C.line);
+	const placeholder = s.text(34, 109.5, "Search projects", { size: 10.5, fill: C.faint });
+	const options = (labels, x, y, gap) => {
+		for (const [i, label] of labels.entries()) {
+			const width = measure(label, { size: 9.5 });
+			out += s.text(x, y, label, { size: 9.5, fill: i ? C.muted : C.ink });
+			if (!i) out += rect(num(x), y + 3, num(width), 1, C.primary);
+			x += width + gap;
+		}
+	};
+	options(["All", "Recently updated", "Earlier", "Archived"], 16, 135, 14);
+	const meta = { size: 9, fill: C.faint };
+	const count = (value) => s.text(16, 158, `${value} projects`, meta);
+	out += s.text(70, 158, "From GitHub · just now", meta) + s.text(258, 158, "Sort by", meta);
+	options(["Recent", "Stars", "Forks", "Name"], 296, 158, 8);
+	out += rect(16, 167, 408, 1, C.line);
 	const list = (rows) =>
-		rows.map(([title, tag, status], i) => {
-			const left = 16 + (i % 2) * 212;
+		rows.map(([title, tag, fork], i) => {
+			const start = 16 + (i % 2) * 212;
+			const left = start + 58;
 			const top = 178 + (i >> 1) * 48;
-			const line = { face: "mono", size: 7.5 };
-			const after = left + 28 + measure(status, line) + 8;
-			return (i > 1 ? rect(left, top - 4, 196, 1, C.line) : "") + s.text(left, top + 8, "2026", line) + s.text(left + 24, top + 8, status, line) +
-				icon(GitFork, num(after), top + 1.5, 7.5, C.muted) + s.text(after + 10, top + 8, "Fork", line) +
-				s.text(left, top + 23, title, { face: "bold", size: 12.5, fill: C.text }) + s.text(left, top + 35, tag, { ...line, fill: C.faint });
+			// Small snowy picture, like the covers in public/art.
+			const cover = `<svg x="${start}" y="${top + 1}" width="50" height="32" viewBox="0 0 50 32">${rect(0, 0, 50, 32, "#101c38")}${rect(6, 5, 5, 5, "#dfe7f2")}${pine(16 + i * 4, 7, 2)}${hill(27, 2, 2, "#dfe7f2", 40 + i * 30, 50, 32)}</svg>`;
+			return (i > 1 ? rect(start, top - 5, 196, 1, C.line) : "") + cover + s.text(left, top + 8, "2026", { size: 8.5 }) +
+				(fork ? icon(GitFork, left + 28, top + 1, 8, C.muted) + s.text(left + 39, top + 8, "Fork", { size: 8.5 }) : "") +
+				s.text(left, top + 22, title, { face: "bold", size: 11.5, fill: C.text }) + s.text(left, top + 34, tag, { face: "mono", size: 7.5, fill: C.faint });
 		}).join("");
-	if (!animated) return out + placeholder + count(39) + list(SAMPLE.all);
-	const clear = icon(X, 158, 153, 8, C.muted) + s.text(169, 160, "clear filters", { size: 9 }) + rect(169, 163, num(measure("clear filters", { size: 9 })), 1, C.line);
-	return out + s.hide(placeholder, 24, 92) + s.hide(count(39) + list(SAMPLE.all), 38, 92) +
-		s.show(s.typed(34, 116, "boot", { size: 10.5, fill: C.ink }, 26, 38, C.bg), [[24, 92]], true) +
-		s.show(count(6) + clear + list(SAMPLE.boot), [[38, 92]], true);
+	if (!animated) return out + placeholder + count(SAMPLE.total) + list(SAMPLE.all);
+	const clear = icon(X, 178, 151, 8, C.muted) + s.text(189, 158, "Clear filters", { size: 9 }) + rect(189, 161, num(measure("Clear filters", { size: 9 })), 1, C.line);
+	return out + s.hide(placeholder, 24, 92) + s.hide(count(SAMPLE.total) + list(SAMPLE.all), 38, 92) +
+		s.show(s.typed(34, 109.5, "lab", { size: 10.5, fill: C.ink }, 26, 36, C.bg), [[24, 92]], true) +
+		s.show(count(SAMPLE.lab.length) + clear + list(SAMPLE.lab), [[38, 92]], true);
 }
 function projects() {
-	const s = browser("projects", "Typing boot in the project search narrows 39 projects to 6", 10, "/en/projects");
+	const s = browser("projects", `Typing lab in the project search narrows ${SAMPLE.total} projects to ${SAMPLE.lab.length}`, 10, "/en/projects");
 	s.add(projectsPage(s, true));
-	s.add(s.pointer([[0, 300, 220], [8, 300, 220], [18, 120, 112], [38, 120, 112], [50, 236, 128], [76, 236, 128], [84, 196, 156], [92, 196, 156], [100, 300, 220]], [19, 90], [0, 236, 128]));
+	s.add(s.pointer([[0, 300, 226], [8, 300, 226], [18, 120, 106], [38, 120, 106], [50, 250, 122], [76, 250, 122], [84, 214, 155], [92, 214, 155], [100, 300, 226]], [19, 90], [0, 250, 122]));
 	return finish(s);
 }
 
@@ -451,20 +445,20 @@ function contributions() {
 	// Tints from LEVEL_CLASSES in components/github-contribution-graph.tsx.
 	const cell = (x, y, l, w = 5.8, h = 9) => `<rect x="${num(x)}" y="${num(y)}" width="${w}" height="${h}" rx="1" fill="${l ? C.accent : C.line}" opacity="${[0.5, 0.25, 0.45, 0.7, 1][l]}"/>`;
 
-	s.add(siteHeader(s, "HOME"), languageButton(s, "en"));
-	s.add(kicker(s, 16, 72, "GitHub"), s.text(16, 95, "Contribution Activity", { face: "display", size: 13, fill: C.ink }));
-	wrap("My last 365 days of building, experimenting and shipping — straight from the contribution calendar.", 330, { size: 10 }).forEach((line, i) => s.add(s.text(16, 112 + i * 14, line, { size: 10 })));
+	s.add(siteHeader(s, "Home"), languageButton(s, "en"));
+	s.add(heading(s, 16, 90, "GitHub activity"), s.text(16, 110, "My contributions over the last 12 months.", { size: 10.5 }));
 
 	const left = 48;
 	const top = 184;
 	let panel = box(16, 138, 408, 124, C.line, C.card);
-	panel += s.text(28, 164, String(total), { face: "tall", size: 24, fill: C.text });
-	panel += s.text(30 + measure(String(total), { face: "tall", size: 24 }) + 4, 163, "contributions in the last year", { face: "mono", size: 7.5 });
-	const pill = { face: "mono", size: 7, fill: C.faint };
-	panel += s.show(s.text(262, 163, "live · just now", pill), [[0, 40], [74, 100]], true) + s.show(s.text(262, 163, "live · 1 minute ago", pill), [[40, 74]]);
-	panel += s.text(345, 163, "Less", { face: "mono", size: 6.5 });
+	const number = { face: "bold", size: 19, fill: C.text };
+	panel += s.text(28, 164, String(total), number);
+	panel += s.text(28 + measure(String(total), number) + 6, 163, "contributions in the last year", { size: 8.5 });
+	const pill = { size: 8, fill: C.faint };
+	panel += s.show(s.text(236, 163, "From GitHub · just now", pill), [[0, 40], [74, 100]], true) + s.show(s.text(236, 163, "From GitHub · 1 minute ago", pill), [[40, 74]]);
+	panel += s.text(345, 163, "Less", { size: 7 });
 	for (let l = 0; l < 5; l++) panel += cell(364 + l * 7.6, 157.5, l, 6, 6);
-	panel += s.text(403, 163, "More", { face: "mono", size: 6.5 });
+	panel += s.text(403, 163, "More", { size: 7 });
 	const month = new Intl.DateTimeFormat("en-US", { month: "short", timeZone: "UTC" });
 	let seen = "";
 	days.forEach((day, i) => {
@@ -503,17 +497,24 @@ function resume() {
 		const ink = paper ? "#000000" : C.ink;
 		const soft = paper ? "#000000" : C.muted;
 		const x = 40;
-		let out = paper ? "" : siteHeader(s, "RESUME") + languageButton(s, "en");
+		let out = paper ? "" : siteHeader(s, "Resume") + languageButton(s, "en");
 		const y = paper ? -6 : 0;
-		out += s.text(x, 84 + y, `* ${t.pageLabel}`, { face: "mono", size: 8.5, fill: soft });
-		out += s.text(x, 112 + y, t.name, { face: "display", size: 17, fill: ink });
+		out += s.text(x, 82 + y, t.pageLabel, { size: 9.5, fill: soft });
+		out += s.text(x, 108 + y, t.name, { face: "bold", size: 24, fill: ink });
 		const lines = wrap(t.intro, 350, { size: 10 });
 		lines.forEach((line, i) => (out += s.text(x, 132 + y + i * 14, line, { size: 10, fill: soft })));
 		const row = 132 + y + lines.length * 14 + 8;
 		out += icon(Mail, x, row - 8, 9, soft) + s.text(x + 14, row, heroCopy.en.email, { size: 9.5, fill: soft });
-		if (!paper) out += icon(Briefcase, x + 162, row - 8, 9, soft) + s.text(x + 176, row, "Print / Save PDF", { size: 9.5, fill: soft });
-		out += s.text(x, row + 28, `* ${t.sectionProf}`, { face: "mono", size: 8.5, fill: soft }) + s.text(x, row + 48, t.headingExp, { face: "tall", size: 20, fill: ink });
-		if (paper) out += rect(x, row + 54, 330, 1, "#000000");
+		if (!paper) out += icon(Printer, x + 162, row - 8, 9, soft) + s.text(x + 176, row, "Print / Save PDF", { size: 9.5, fill: soft });
+		// First job, laid out as on the page: section name left, entry right.
+		const job = experiences.en[0];
+		const top = row + 32;
+		out += rect(x, row + 14, 360, 1, paper ? "#000000" : C.line) + s.text(x, top, t.sectionWork, { face: "bold", size: 11, fill: ink });
+		out += s.text(x + 108, top, job.role, { face: "bold", size: 11, fill: ink }) + s.text(x + 360, top, job.period, { size: 8.5, fill: soft, anchor: "end" });
+		out += s.text(x + 108, top + 14, job.company, { size: 9.5, fill: paper ? ink : C.text });
+		job.points.flatMap((point) => wrap(point, 240, { size: 9 }).map((line, i) => [line, !i])).slice(0, 4).forEach(([line, first], i) => {
+			out += (first ? rect(x + 109, top + 25 + i * 13, 2.5, 2.5, soft) : "") + s.text(x + 118, top + 30 + i * 13, line, { size: 9, fill: soft });
+		});
 		return [out, row];
 	};
 	const [screen, row] = page(false);
@@ -527,7 +528,7 @@ function resume() {
 
 function party() {
 	const s = browser("secret", "Entering the Konami code on the keyboard starts party mode: falling characters and a secret unlocked message", 11, "/en");
-	s.add(siteHeader(s, "HOME"), languageButton(s, "en"), heroBox(s, "en"));
+	s.add(siteHeader(s, "Home"), languageButton(s, "en"), heroBox(s, "en"));
 	const turn = { u: 0, r: 90, d: 180, l: 270 };
 	const arrow = ["...k...", "..kkk..", ".kkkkk.", "...k...", "...k...", "...k..."];
 	const keys = ["u", "u", "d", "d", "l", "r", "l", "r", "B", "A"];
@@ -552,14 +553,14 @@ function party() {
 	const centre = { anchor: "middle" };
 	s.add(s.show(
 		`<g clip-path="url(#page)">${rect(1, 21, W - 2, H - 22, "#000000", 'opacity=".88"')}${rain}</g>` + box(128, 112, 184, 84, C.line, C.card) +
-			s.text(220, 134, "* secret unlocked", { ...centre, face: "mono", size: 9 }) + s.text(220, 162, "PARTY MODE!", { ...centre, face: "tall", size: 28, fill: C.text }) +
+			s.text(220, 134, "* secret unlocked", { ...centre, face: "mono", size: 9 }) + s.text(220, 160, "PARTY MODE!", { ...centre, face: "display", size: 13, fill: C.text }) +
 			s.text(213, 182, "30 lives added. Have fun", { ...centre, face: "mono", size: 8 }) + '<text x="274" y="182" font-size="9">🕹️</text>',
 		[[46, 96]], true));
 	return finish(s);
 }
 
 async function banner() {
-	const s = new Scene("banner", 880, 300, "WinTuner, the personal site and CV of Thanatphong Tarin: forging digital interfaces and systems", 12);
+	const s = new Scene("banner", 880, 300, "WinTuner, the personal site and CV of Thanatphong Tarin: I build AI systems and web apps", 12);
 	const avatar = await sharp(resolve(root, "public/icon-512x512.png")).resize(368, 368).webp({ quality: 88 }).toBuffer();
 	s.add(rect(0, 0, 880, 300, C.sky));
 	if (C === THEMES.dark) for (let i = 0; i < 44; i++) s.add(rect((i * 223) % 880, (i * 71) % 200, 2, 2, C.faint, `opacity="${0.2 + (i % 4) * 0.12}"`));
@@ -572,7 +573,7 @@ async function banner() {
 	s.add(`<g class="bob">${sprite(226, 48, HEART, 4, { r: C.primary })}</g>`);
 	const word = { face: "display", size: 56 };
 	s.add(s.text(292, 122, "WIN", { ...word, fill: C.ink }), s.text(292 + 168, 122, "TUNER", { ...word, fill: C.primary }));
-	s.add(s.text(294, 152, heroCopy.en.kicker, { face: "mono", size: 17, fill: C.text }));
+	s.add(s.text(294, 152, heroCopy.en.kicker, { face: "medium", size: 19, fill: C.text }));
 	const line = `${heroCopy.en.headlineLead} ${heroCopy.en.headlineAccent}`;
 	s.add(box(292, 168, 560, 42, C.frame, C.card, 2), s.typed(306, 195, line, { face: "display", size: 14, fill: C.text }, 6, 34, C.card));
 	return finish(s);

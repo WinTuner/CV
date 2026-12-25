@@ -47,7 +47,7 @@ Never prefix these with `NEXT_PUBLIC_` — they would be inlined into the client
 
 | Variable | Required | Default | Description |
 | --- | --- | --- | --- |
-| `GITHUB_TOKEN` | No | unset | Adds an `Authorization: token …` header to GitHub REST calls (`lib/github.ts`) and enables the GraphQL contribution calendar. Without it, the contribution calendar falls back to generated data and REST calls are rate-limited to the anonymous quota. |
+| `GITHUB_TOKEN` | No | unset | Adds an `Authorization: token …` header to GitHub REST calls (`lib/github.ts`) and enables the GraphQL contribution calendar. Without it, the contribution calendar is hidden and REST calls are rate-limited to the anonymous quota. |
 | `GITHUB_API_BASE_URL` | No | `https://api.github.com` | API origin; GraphQL URL is derived as `${base}/graphql` (`lib/site.ts`). |
 | `MEDIUM_FEED_URL` | No | falls back to `NEXT_PUBLIC_MEDIUM_FEED_URL`, then the Medium URL above | Server-side override for the Medium RSS feed; takes precedence over the public variable (`lib/site.ts`). |
 | `NOTION_API_KEY` | No | unset | Notion integration token (`lib/notion-blog.ts`). Blog reads from Notion only when **both** this and `NOTION_DATABASE_ID` are set; otherwise bundled posts in `lib/blog-data.tsx` are used. |
@@ -86,7 +86,7 @@ There is no startup validation or config schema — the app never fails to boot 
 - **Newsletter**: `NEWSLETTER_WEBHOOK_URL` **or** the `UPSTASH_REDIS_REST_URL` + `UPSTASH_REDIS_REST_TOKEN` pair. Partial Upstash config (one of the two) is ignored.
 - **Image upload**: all three `CLOUDINARY_*` server credentials, enforced by an explicit check and `process.exit(1)`.
 - **Webhook URLs**: must parse as absolute `https://` URLs with a hostname. Invalid values are rejected at request time with `500` and the message "… service is misconfigured."
-- **GitHub**: `GITHUB_TOKEN` is optional; `lib/github.ts` degrades to anonymous requests and generated contribution data.
+- **GitHub**: `GITHUB_TOKEN` is optional; `lib/github.ts` degrades to anonymous requests and hides the contribution calendar.
 
 ## Defaults
 

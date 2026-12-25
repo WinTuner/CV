@@ -50,15 +50,17 @@ This Next.js version differs from older ones. Read the relevant guide in
   links in `localePath(href, language)`.
 - Copy: every user-facing string needs `en`, `th`, `ja` and `zh` (see
   `constants/cv-data.ts` and `lib/hero-utils.ts` for the pattern).
-- Look: square corners, hairlines, pixel type for headings. Thai headings use
-  the body face, except in the hero, because pixel Thai is hard to read small.
+- Look: square corners and hairlines. Pixel type (`font-display`) is only for
+  the logo and the English hero; other headings use `font-serif`, which is the
+  body face set heavier.
+- Never show made-up data. Hide a section when its source has nothing.
 - `cn` (`lib/utils.ts`, clsx + twMerge) is the canonical way to compose class
   names.
 - Tailwind utilities are defined in `app/globals.css` — prefer editing design
   tokens there instead of scattering inline values.
 - Animation/visibility: `use-in-view` powers `animate-fade-in-up` reveals;
   respect the `prefers-reduced-motion` handling that hook already provides.
-- Live data: the project lists and contribution calendar poll `/api/repos` and
+- Live data: the `/projects` list and contribution calendar poll `/api/repos` and
   `/api/contributions` every 60s. Do not call GitHub's API from the browser.
 - Seasonal: `components/christmas-layer.tsx` shows from Nov 1 to Jan 6.
 - README images in `docs/images/readme/` are generated. Edit

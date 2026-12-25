@@ -78,7 +78,7 @@ No parameters. Returns `Contributions`:
 }
 ```
 
-`level` is `0 | 1 | 2 | 3 | 4`. Falls back to a deterministic offline heatmap when GitHub is unreachable or `GITHUB_TOKEN` is unset (the GraphQL contribution query needs a token).
+`level` is `0 | 1 | 2 | 3 | 4`. Returns `{ "weeks": [], "total": 0 }` when GitHub is unreachable or `GITHUB_TOKEN` is unset (the GraphQL contribution query needs a token); the site then hides the section.
 
 - Route segment: `export const revalidate = 30`
 - `Cache-Control: public, max-age=30, s-maxage=120, stale-while-revalidate=600`
@@ -109,7 +109,7 @@ No parameters. Returns an array of `Project` sorted by `pushed_at` descending:
 ]
 ```
 
-`status` is `shipped | in-progress | archived`. `homepage`, `featured`, `highlight`, and `fork` are optional. Falls back to curated static projects when GitHub is unreachable.
+`status` is `shipped | in-progress | archived`. `homepage` and `fork` are optional. Forks without the owner's own work are left out. Falls back to curated static projects when GitHub is unreachable.
 
 - Route segment: `export const revalidate = 30`
 - `Cache-Control: public, max-age=30, s-maxage=120, stale-while-revalidate=600`
@@ -182,7 +182,7 @@ Errors are JSON: `{ "error": "human-readable message" }`, except the empty `502`
 | `501` | Feature not configured — the relevant environment variable(s) are unset | `contact`, `subscribe` |
 | `502` | Upstream webhook, Redis or Medium feed failed or was unreachable | `contact`, `subscribe`, `medium` |
 
-The JSON `GET` routes do not produce error responses for upstream GitHub/Notion failures; they return static fallbacks (repos) or empty/offline data (contributors, contributions) with `200`.
+The JSON `GET` routes do not produce error responses for upstream GitHub/Notion failures; they return static fallbacks (repos) or empty data (contributors, contributions) with `200`.
 
 ## Rate limits
 

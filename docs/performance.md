@@ -24,9 +24,8 @@ The codebase has already adopted the baseline optimizations:
 ## What's Already In Place
 
 - **Font loading**: `app/layout.tsx` loads IBM Plex Sans Thai (400, 500, 600)
-  for body text, IBM Plex Mono (400, 500), Press Start 2P for display type,
-  VT323 for numerals, and the local ThaiThai pixel face for the Thai hero. All
-  use `display: swap` and are exposed through `@theme inline`.
+  for body text and headings, IBM Plex Mono (400, 500), and Press Start 2P for
+  the logo and the English hero. All use `display: swap` and are exposed through `@theme inline`.
 - **Image pipeline**: `next.config.mjs` enables AVIF/WebP and an explicit
   `remotePatterns` allowlist (images are also pre-optimized by
   `scripts/optimize-images.mjs`).
