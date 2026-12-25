@@ -5,13 +5,14 @@ import {
 import { getGithubRepos } from "@/lib/github";
 import { Suspense } from "react";
 import type { Metadata } from "next";
+import { PROJECTS_META } from "@/constants/page-meta";
 import { withLocaleAlternates } from "@/lib/seo";
 
 import { SITE_URL } from "@/lib/site"
 import { absoluteImg } from "@/lib/images"
 
 export async function generateMetadata(): Promise<Metadata> {
-	return withLocaleAlternates(pageMetadata, "/projects");
+	return withLocaleAlternates(pageMetadata, "/projects", PROJECTS_META);
 }
 
 export const revalidate = 3600
@@ -19,12 +20,8 @@ export const revalidate = 3600
 const baseUrl = SITE_URL;
 
 const pageMetadata: Metadata = {
-  title: "Projects",
-  description: "Explore open source projects, experiments, and tools. From web applications to systems programming, dive into the code.",
-  keywords: ["open source", "projects", "web development", "systems programming", "experiments"],
+  keywords: ["open source", "projects", "web development", "AI"],
   openGraph: {
-    title: "Projects — WinTuner",
-    description: "Explore open source projects, experiments, and tools.",
     url: `${baseUrl}/projects`,
     type: "website",
     images: [

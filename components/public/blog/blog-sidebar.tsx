@@ -29,7 +29,6 @@ export function BlogSidebar({ posts = [] }: BlogSidebarProps) {
 	const [subscribeState, setSubscribeState] = useState<
 		"idle" | "sending" | "success" | "error"
 	>("idle");
-	const [subscribeError, setSubscribeError] = useState("");
 
 	const activeCategory = searchParams.get("category") || "all";
 	const activeTag = searchParams.get("tag") || "";
@@ -44,7 +43,7 @@ export function BlogSidebar({ posts = [] }: BlogSidebarProps) {
 
 	// Get dynamic counts for categories
 	const categories = [
-		{ name: "All Posts", count: posts.length, slug: "all" },
+		{ name: "All posts", count: posts.length, slug: "all" },
 		{
 			name: "AI & Machine Learning",
 			count: posts.filter((p) => p.category === "ai").length,
@@ -94,56 +93,64 @@ export function BlogSidebar({ posts = [] }: BlogSidebarProps) {
 
 	const t = {
 		en: {
-			search: "Search articles...",
+			search: "Search articles",
 			categories: "Categories",
-			tags: "Popular Tags",
+			categoryNames: { all: "All posts", ai: "AI & machine learning", frontend: "Frontend", systems: "Systems & DevOps" },
+			tags: "Popular tags",
+			clear: "Clear search",
 			newsletter: "Newsletter",
-			newsletterDesc:
-				"Get notified about new articles and experiments. No spam, unsubscribe anytime.",
-			email: "your@email.com",
+			newsletterDesc: "Get an email when a new article is published. You can unsubscribe at any time.",
+			email: "Email address",
 			subscribe: "Subscribe",
-			sending: "Subscribing...",
-			subscribed: "Subscribed! You're on the list.",
+			sending: "Subscribing…",
+			subscribed: "You are subscribed.",
+			error: "Could not subscribe. Please try again later.",
 			rss: "Subscribe via RSS",
 		},
 		th: {
-			search: "ค้นหาบทความ...",
+			search: "ค้นหาบทความ",
 			categories: "หมวดหมู่",
+			categoryNames: { all: "ทั้งหมด", ai: "AI และแมชชีนเลิร์นนิง", frontend: "Frontend", systems: "ระบบและ DevOps" },
 			tags: "แท็กยอดนิยม",
+			clear: "ล้างคำค้นหา",
 			newsletter: "จดหมายข่าว",
-			newsletterDesc:
-				"รับการแจ้งเตือนเมื่อมีบทความและงานทดลองใหม่ ไม่มีสแปม ยกเลิกเมื่อไรก็ได้",
-			email: "you@email.com",
+			newsletterDesc: "รับอีเมลเมื่อมีบทความใหม่ ยกเลิกได้ทุกเมื่อ",
+			email: "อีเมล",
 			subscribe: "ติดตาม",
-			sending: "กำลังติดตาม...",
-			subscribed: "ติดตามสำเร็จ! คุณอยู่ในรายการแล้ว",
+			sending: "กำลังบันทึก…",
+			subscribed: "ติดตามเรียบร้อยแล้ว",
+			error: "ติดตามไม่สำเร็จ กรุณาลองใหม่ภายหลัง",
 			rss: "ติดตามผ่าน RSS",
 		},
-	ja: {
-			search: "Search articles...",
-			categories: "Categories",
-			tags: "Popular Tags",
-			newsletter: "Newsletter",
-			newsletterDesc:
-				"Get notified about new articles and experiments. No spam, unsubscribe anytime.",
-			email: "your@email.com",
-			subscribe: "Subscribe",
-			sending: "Subscribing...",
-			subscribed: "Subscribed! You're on the list.",
-			rss: "Subscribe via RSS",
+		ja: {
+			search: "記事を検索",
+			categories: "カテゴリー",
+			categoryNames: { all: "すべて", ai: "AI・機械学習", frontend: "フロントエンド", systems: "システム・DevOps" },
+			tags: "人気のタグ",
+			clear: "検索をクリア",
+			newsletter: "ニュースレター",
+			newsletterDesc: "新しい記事をメールでお知らせします。いつでも解除できます。",
+			email: "メールアドレス",
+			subscribe: "登録する",
+			sending: "登録中…",
+			subscribed: "登録しました。",
+			error: "登録できませんでした。時間をおいてお試しください。",
+			rss: "RSS で購読",
 		},
-	zh: {
-			search: "Search articles...",
-			categories: "Categories",
-			tags: "Popular Tags",
-			newsletter: "Newsletter",
-			newsletterDesc:
-				"Get notified about new articles and experiments. No spam, unsubscribe anytime.",
-			email: "your@email.com",
-			subscribe: "Subscribe",
-			sending: "Subscribing...",
-			subscribed: "Subscribed! You're on the list.",
-			rss: "Subscribe via RSS",
+		zh: {
+			search: "搜索文章",
+			categories: "分类",
+			categoryNames: { all: "全部", ai: "AI 与机器学习", frontend: "前端", systems: "系统与 DevOps" },
+			tags: "热门标签",
+			clear: "清除搜索",
+			newsletter: "邮件订阅",
+			newsletterDesc: "有新文章时通过邮件通知你，可随时退订。",
+			email: "邮箱",
+			subscribe: "订阅",
+			sending: "正在订阅…",
+			subscribed: "订阅成功。",
+			error: "订阅失败，请稍后再试。",
+			rss: "通过 RSS 订阅",
 		},
 	}[language];
 
@@ -193,27 +200,16 @@ export function BlogSidebar({ posts = [] }: BlogSidebarProps) {
 		if (!trimmed || subscribeState === "sending") return;
 
 		setSubscribeState("sending");
-		setSubscribeError("");
 		try {
 			const response = await fetch("/api/subscribe", {
 				method: "POST",
 				headers: { "Content-Type": "application/json" },
 				body: JSON.stringify({ email: trimmed }),
 			});
-			const data = (await response.json().catch(() => ({}))) as {
-				error?: string;
-			};
-			if (!response.ok) {
-				setSubscribeError(
-					data.error ?? "Something went wrong. Please try again.",
-				);
-				setSubscribeState("error");
-				return;
-			}
+			if (!response.ok) throw new Error(`Subscribe failed: ${response.status}`);
 			setEmail("");
 			setSubscribeState("success");
 		} catch {
-			setSubscribeError("Network error. Please try again.");
 			setSubscribeState("error");
 		}
 	};
@@ -236,7 +232,7 @@ export function BlogSidebar({ posts = [] }: BlogSidebarProps) {
 							type="button"
 							onClick={clearSearch}
 							className="absolute right-3 top-1/2 -translate-y-1/2 p-2 text-muted-foreground hover:text-foreground"
-							aria-label="Clear search"
+							aria-label={t.clear}
 						>
 							<X className="h-4 w-4" />
 						</button>
@@ -248,7 +244,7 @@ export function BlogSidebar({ posts = [] }: BlogSidebarProps) {
 			<div>
 				<div className="mb-3 flex items-center gap-2">
 					<TrendingUp className="h-3.5 w-3.5 text-muted-foreground" />
-					<h3 className="font-mono text-[11px] text-muted-foreground">
+					<h3 className="text-sm text-muted-foreground">
 						{t.categories}
 					</h3>
 				</div>
@@ -265,17 +261,7 @@ export function BlogSidebar({ posts = [] }: BlogSidebarProps) {
 							)}
 						>
 							<span>
-								{language === "th"
-									? category.slug === "all"
-										? "ทั้งหมด"
-										: category.slug === "ai"
-											? "AI และแมชชีนเลิร์นนิง"
-											: category.slug === "frontend"
-												? "ฟรอนต์เอนด์"
-												: category.slug === "systems"
-													? "ระบบและ DevOps"
-													: category.name
-									: category.name}
+								{t.categoryNames[category.slug as keyof typeof t.categoryNames] ?? category.name}
 							</span>
 							<span className="text-xs text-muted-foreground/70">
 								{category.count}
@@ -289,7 +275,7 @@ export function BlogSidebar({ posts = [] }: BlogSidebarProps) {
 			<div>
 				<div className="mb-3 flex items-center gap-2">
 					<Tag className="h-3.5 w-3.5 text-muted-foreground" />
-					<h3 className="font-mono text-[11px] text-muted-foreground">
+					<h3 className="text-sm text-muted-foreground">
 						{t.tags}
 					</h3>
 				</div>
@@ -318,7 +304,7 @@ export function BlogSidebar({ posts = [] }: BlogSidebarProps) {
 			<div className="border-t border-border pt-6">
 				<div className="mb-3 flex items-center gap-2">
 					<Mail className="h-3.5 w-3.5 text-muted-foreground" />
-					<h3 className="font-mono text-[11px] text-muted-foreground">
+					<h3 className="text-sm text-muted-foreground">
 						{t.newsletter}
 					</h3>
 				</div>
@@ -355,7 +341,7 @@ export function BlogSidebar({ posts = [] }: BlogSidebarProps) {
 						</button>
 						{subscribeState === "error" && (
 							<p role="alert" className="text-[10px] leading-snug text-rose-400">
-								{subscribeError}
+								{t.error}
 							</p>
 						)}
 					</form>
@@ -366,7 +352,7 @@ export function BlogSidebar({ posts = [] }: BlogSidebarProps) {
 			<div>
 				<a
 					href="/feed.xml"
-					className="inline-flex items-center gap-1.5 font-mono text-[11px] text-muted-foreground transition-colors duration-200 hover:text-foreground"
+					className="inline-flex items-center gap-1.5 text-sm text-muted-foreground transition-colors duration-200 hover:text-foreground"
 				>
 					<Rss className="h-3.5 w-3.5" />
 					<span>{t.rss}</span>

@@ -18,8 +18,6 @@ export interface Project {
 	forks: number;
 	url: string;
 	homepage?: string;
-	featured?: boolean;
-	highlight?: boolean;
 	fork?: boolean;
 }
 
@@ -75,6 +73,26 @@ export const CONTRIBUTOR_UPSTREAMS: Record<string, { owner: string; repo: string
 	SynToolkit: { owner: "Synergy-Tweaks", repo: "SynToolkit" },
 	SynergyOS: { owner: "Synergy-Tweaks", repo: "SynergyOS" },
 };
+
+/**
+ * Forks that hold the owner's own work: merged pull requests upstream, or
+ * coursework committed to the fork. Every other fork is only a copy, so the
+ * site leaves it out. Add a name here after contributing to a new project.
+ */
+const FORKS_WITH_OWN_WORK = new Set([
+	...Object.keys(CONTRIBUTOR_UPSTREAMS),
+	"ProjectPruta",
+	"roomy",
+	"asg-backend-682110174",
+	"lab-web-boot",
+	"Kotlin-for-Server-Side-Development-workshop-1",
+]);
+
+export function isOwnWork(repo: { name: string; fork: boolean }): boolean {
+	// A repository named after the account only holds the GitHub profile text.
+	if (repo.name === GITHUB_USERNAME) return false;
+	return !repo.fork || FORKS_WITH_OWN_WORK.has(repo.name);
+}
 
 /**
  * Parse a `https://github.com/<owner>/<repo>` URL into its parts.
@@ -157,21 +175,20 @@ const CONTRIBUTOR_CACHE_DURATION = 60 * 60 * 1000;
 const AUTOOS_URL = "https://github.com/tinodin/AutoOS";
 
 const REPO_DESCRIPTIONS: Record<string, string> = {
-	AutoOS: "AutoOS is a Native AOT WinUI 3 application that automates migrating to a new Windows installation on a separate partition. With minimal user effort, it seamlessly configures a cleaner and faster system optimized for gaming performance and productivity while preserving all system compatibility.",
-	"ClassMate-AI": "AI study assistant with a Supabase-backed workspace: Thai LLM answers grounded in your own course material via Gemini embeddings, deployed on Vercel.",
-	"group-deploy-project": "Online shop split into five microservices behind a single nginx gateway, with a Next.js frontend and GitHub Actions CI/CD pushing images to Docker Hub.",
-	"github-realtime-dashboard": "Real-time GitHub metrics dashboard: live profile stats, contribution calendar, language analytics, repository showcase and an event-stream terminal. React 19 + Vite.",
-	"e-com-": "Full-stack e-commerce storefront: Bootstrap pages for shop, cart and checkout, backed by an Express + SQLite API.",
-	labFinal: "City Central Library management system in Java, built with OOP design for members, books and borrow/return flows.",
-	DotDoctor: "🩺 The ultimate config doctor & dependency checker for Hyprland and modular dotfiles.",
-	"aim4-mod": "A modified version of the Autonomous Intersection Management (AIM4) micro-simulator for autonomous vehicle traffic control.",
-	"AEGIS-1-Terminal-Twine-game": "An atmospheric, text-based psychological cosmic horror game built with Twine and SugarCube. Manage your O2 supply and Sanity while unravelling the terrifying mystery of Case File 24 aboard the shifting AEGIS-1 station. 🚀🧠🌌",
-	"linux-vs-windows-latency": "A hands-on C benchmark comparing input latency and scheduling behavior between Linux and Windows on identical hardware.",
-	"sample-boot-3tier": "Day 4 starting skeleton for Backend Programming (MFU): the library app split into three tiers, ready for the DTO + MapStruct session.",
-	"sample-boot-microservice": "Backend Programming (MFU) microservice session: the library app split into two programs that talk over HTTP.",
-	"sample-boot-pubsub": "Backend Programming (MFU) event-driven session: the borrow service announces changes and other services react via pub/sub.",
-	"sample-boot-basic": "Backend Programming (MFU) starter: a simple Spring Boot application used to learn basic web service development.",
-	"asg-backend-682110174": "Assignment: Spring Data JPA domain model with relationships, H2 database, RESTful API controller, and unit tests.",
+	AutoOS: "Moves you to a clean Windows installation on a separate partition, automatically. Built with WinUI 3 and Native AOT.",
+	SynToolkit: "Control panel for SynergyOS: apply tweaks, save profiles and run maintenance from one app.",
+	SynergyOS: "Playbook that tunes Windows for gaming and heavy use while keeping it stable for everyday work.",
+	ProjectPruta: "Smart city map for Phlu Ta Luang municipality that tracks public equipment and takes repair requests.",
+	"ClassMate-AI": "AI study assistant that answers questions in Thai from your own course material. Next.js, Supabase and Gemini embeddings.",
+	"group-deploy-project": "Online shop split into five microservices behind one nginx gateway, with a Next.js front end and CI/CD to Docker Hub.",
+	"github-realtime-dashboard": "GitHub dashboard with profile stats, contribution calendar and language breakdown. React 19 and Vite.",
+	"e-com-": "E-commerce store with shop, cart and checkout pages, on an Express and SQLite API.",
+	labFinal: "Library management system in Java for members, books, borrowing and returns.",
+	DotDoctor: "Checks Linux dotfiles and Hyprland setups for missing dependencies and config problems.",
+	"aim4-mod": "Modified version of AIM4, a simulator for managing self-driving cars at intersections.",
+	"AEGIS-1-Terminal-Twine-game": "Text-based horror game made with Twine and SugarCube. Manage oxygen and sanity aboard a space station.",
+	"linux-vs-windows-latency": "C benchmark that compares input latency and scheduling on Linux and Windows using the same hardware.",
+	"asg-backend-682110174": "Coursework: a Spring Data JPA domain model with a REST API, H2 database and unit tests.",
 };
 
 function describeRepo(repo: GitHubRepo): string {
@@ -179,8 +196,10 @@ function describeRepo(repo: GitHubRepo): string {
 		REPO_DESCRIPTIONS[repo.name] ||
 		repo.description ||
 		(repo.fork
-			? `Forked repository ${repo.name} under active practice and custom adaptation.`
-			: `Public repository for ${repo.name}. Focused on ${repo.language || "software engineering"} experiments.`)
+			? "A fork with my own changes."
+			: repo.language
+				? `A ${repo.language} project.`
+				: "A project on GitHub.")
 	);
 }
 
@@ -234,7 +253,7 @@ function buildProjectTags(repo: GitHubRepo): string[] {
 	return tags.length > 0 ? tags : ["GitHub"];
 }
 
-function mapRepoToProject(repo: GitHubRepo, index: number): Project {
+function mapRepoToProject(repo: GitHubRepo): Project {
 	const year = repo.created_at
 		? new Date(repo.created_at).getFullYear().toString()
 		: new Date().getFullYear().toString();
@@ -249,25 +268,18 @@ function mapRepoToProject(repo: GitHubRepo, index: number): Project {
 		stars: repo.stargazers_count,
 		forks: repo.forks_count,
 		url: repoUrl(repo),
-		homepage: repo.homepage || undefined,
-		featured: index === 0 || repo.stargazers_count > 0,
-		highlight: index === 0,
+		// An archived project's website is usually offline.
+		homepage: (!repo.archived && repo.homepage) || undefined,
 		fork: repo.fork,
 	};
 }
 
-/**
- * Real commit count on the repo's default branch. GitHub reports the total in
- * the `Link: rel="last"` header of a one-item page; when the REST API is rate
- * limited (no token is configured in production) fall back to the count in the
- * public repo page HTML. Returns null when neither source answers.
- */
+/** Shown when GitHub cannot be reached. */
 const fallbackProjects: Project[] = [
 	{
 		id: 1305752375,
 		title: "AutoOS",
-		description:
-			"AutoOS is a Native AOT WinUI 3 application that automates migrating to a new Windows installation on a separate partition. With minimal user effort, it seamlessly configures a cleaner and faster system optimized for gaming performance and productivity while preserving all system compatibility.",
+		description: REPO_DESCRIPTIONS.AutoOS,
 		tags: ["C#", ".NET 10", "WinUI 3", "Windows"],
 		status: "in-progress",
 		category: "openSource",
@@ -275,136 +287,12 @@ const fallbackProjects: Project[] = [
 		stars: 0,
 		forks: 0,
 		url: AUTOOS_URL,
-		featured: true,
-		highlight: true,
 		fork: true,
-	},
-	{
-		id: 100,
-		title: "DotDoctor",
-		description:
-			"🩺 The ultimate config doctor & dependency checker for Hyprland and modular dotfiles.",
-		tags: ["Go", "CLI", "Linux"],
-		status: "in-progress",
-		category: "personal",
-		year: "2026",
-		stars: 0,
-		forks: 0,
-		url: githubRepoUrl("DotDoctor"),
-		fork: false,
-		featured: true,
-		highlight: false,
-	},
-	{
-		id: 101,
-		title: "aim4-mod",
-		description:
-			"A modified version of the Autonomous Intersection Management (AIM4) micro-simulator for autonomous vehicle traffic control.",
-		tags: ["Java", "HTML", "Simulation"],
-		status: "in-progress",
-		category: "personal",
-		year: "2026",
-		stars: 0,
-		forks: 0,
-		url: githubRepoUrl("aim4-mod"),
-		fork: false,
-		featured: true,
-	},
-	{
-		id: 102,
-		title: "AEGIS-1-Terminal-Twine-game",
-		description:
-			"An atmospheric, text-based psychological cosmic horror game built with Twine and SugarCube. Manage your O2 supply and Sanity while unravelling the terrifying mystery of Case File 24 aboard the shifting AEGIS-1 station. 🚀🧠🌌",
-		tags: ["Twine", "HTML", "CSS", "Game"],
-		status: "shipped",
-		category: "personal",
-		year: "2026",
-		stars: 0,
-		forks: 0,
-		url: githubRepoUrl("AEGIS-1-Terminal-Twine-game"),
-		fork: false,
-		featured: false,
-	},
-	{
-		id: 103,
-		title: "linux-vs-windows-latency",
-		description:
-			"A hands-on C benchmark comparing input latency and scheduling behavior between Linux and Windows on identical hardware.",
-		tags: ["C", "Linux", "Benchmark"],
-		status: "in-progress",
-		category: "personal",
-		year: "2026",
-		stars: 0,
-		forks: 0,
-		url: githubRepoUrl("linux-vs-windows-latency"),
-		fork: false,
-		featured: false,
-	},
-	{
-		id: 104,
-		title: "sample-boot-3tier",
-		description:
-			"Day 4 starting skeleton for Backend Programming (MFU): the library app split into three tiers, ready for the DTO + MapStruct session.",
-		tags: ["Java", "Spring Boot", "MapStruct", "Academic"],
-		status: "in-progress",
-		category: "academic",
-		year: "2026",
-		stars: 0,
-		forks: 0,
-		url: githubRepoUrl("sample-boot-3tier"),
-		fork: false,
-		featured: false,
-	},
-	{
-		id: 105,
-		title: "sample-boot-microservice",
-		description:
-			"Backend Programming (MFU) microservice session: the library app split into two programs that talk over HTTP.",
-		tags: ["Java", "Spring Boot", "Spring Cloud", "Microservices"],
-		status: "in-progress",
-		category: "academic",
-		year: "2026",
-		stars: 0,
-		forks: 0,
-		url: githubRepoUrl("sample-boot-microservice"),
-		fork: false,
-		featured: false,
-	},
-	{
-		id: 106,
-		title: "sample-boot-pubsub",
-		description:
-			"Backend Programming (MFU) event-driven session: the borrow service announces changes and other services react via pub/sub.",
-		tags: ["Java", "Spring Boot", "Event-Driven"],
-		status: "in-progress",
-		category: "academic",
-		year: "2026",
-		stars: 0,
-		forks: 0,
-		url: githubRepoUrl("sample-boot-pubsub"),
-		fork: false,
-		featured: false,
-	},
-	{
-		id: 107,
-		title: "asg-backend-682110174",
-		description:
-			"Assignment: Spring Data JPA domain model with relationships, H2 database, RESTful API controller, and unit tests.",
-		tags: ["Java", "Spring Boot", "JPA"],
-		status: "in-progress",
-		category: "academic",
-		year: "2026",
-		stars: 0,
-		forks: 0,
-		url: githubRepoUrl("asg-backend-682110174"),
-		fork: false,
-		featured: false,
 	},
 	{
 		id: 108,
 		title: "ClassMate-AI",
-		description:
-			"AI study assistant with a Supabase-backed workspace: Thai LLM answers grounded in your own course material via Gemini embeddings, deployed on Vercel.",
+		description: REPO_DESCRIPTIONS["ClassMate-AI"],
 		tags: ["TypeScript", "Next.js", "Supabase", "RAG"],
 		status: "in-progress",
 		category: "personal",
@@ -413,13 +301,11 @@ const fallbackProjects: Project[] = [
 		forks: 0,
 		url: githubRepoUrl("ClassMate-AI"),
 		fork: false,
-		featured: false,
 	},
 	{
 		id: 109,
 		title: "group-deploy-project",
-		description:
-			"Online shop split into five microservices behind a single nginx gateway, with a Next.js frontend and GitHub Actions CI/CD pushing images to Docker Hub.",
+		description: REPO_DESCRIPTIONS["group-deploy-project"],
 		tags: ["TypeScript", "Docker", "Nginx", "CI/CD"],
 		status: "in-progress",
 		category: "personal",
@@ -428,13 +314,73 @@ const fallbackProjects: Project[] = [
 		forks: 1,
 		url: githubRepoUrl("group-deploy-project"),
 		fork: false,
-		featured: false,
+	},
+	{
+		id: 100,
+		title: "DotDoctor",
+		description: REPO_DESCRIPTIONS.DotDoctor,
+		tags: ["Go", "CLI", "Linux"],
+		status: "in-progress",
+		category: "personal",
+		year: "2026",
+		stars: 0,
+		forks: 0,
+		url: githubRepoUrl("DotDoctor"),
+		fork: false,
+	},
+	{
+		id: 101,
+		title: "aim4-mod",
+		description: REPO_DESCRIPTIONS["aim4-mod"],
+		tags: ["Java", "HTML", "Simulation"],
+		status: "in-progress",
+		category: "personal",
+		year: "2026",
+		stars: 0,
+		forks: 0,
+		url: githubRepoUrl("aim4-mod"),
+		fork: false,
+	},
+	{
+		id: 103,
+		title: "linux-vs-windows-latency",
+		description: REPO_DESCRIPTIONS["linux-vs-windows-latency"],
+		tags: ["C", "Linux", "Benchmark"],
+		status: "in-progress",
+		category: "personal",
+		year: "2026",
+		stars: 0,
+		forks: 0,
+		url: githubRepoUrl("linux-vs-windows-latency"),
+		fork: false,
+	},
+	{
+		id: 107,
+		title: "asg-backend-682110174",
+		description: REPO_DESCRIPTIONS["asg-backend-682110174"],
+		tags: ["Java", "Spring Boot", "JPA"],
+		status: "in-progress",
+		category: "academic",
+		year: "2026",
+		stars: 0,
+		forks: 0,
+		url: githubRepoUrl("asg-backend-682110174"),
+		fork: true,
+	},
+	{
+		id: 102,
+		title: "AEGIS-1-Terminal-Twine-game",
+		description: REPO_DESCRIPTIONS["AEGIS-1-Terminal-Twine-game"],
+		tags: ["Twine", "HTML", "CSS", "Game"],
+		status: "shipped",
+		category: "personal",
+		year: "2026",
+		stars: 0,
+		forks: 0,
+		url: githubRepoUrl("AEGIS-1-Terminal-Twine-game"),
+		fork: false,
 	},
 ];
-
-;
-
-;
 
 interface GitHubContributor {
 	login?: string;
@@ -533,16 +479,14 @@ export async function getGithubRepos(): Promise<Project[]> {
 			return fallbackProjects;
 		}
 
-		// Sort by pushed date descending (copy first — sort() mutates in place)
-		const sortedRepos = [...repos].sort((a, b) => {
+		// Sort by pushed date descending (filter() already copied the array)
+		const sortedRepos = repos.filter(isOwnWork).sort((a, b) => {
 			const dateA = new Date(a.pushed_at).getTime();
 			const dateB = new Date(b.pushed_at).getTime();
 			return dateB - dateA;
 		});
 
-		const result = sortedRepos.map((repo: GitHubRepo, index: number) =>
-			mapRepoToProject(repo, index),
-		);
+		const result = sortedRepos.map(mapRepoToProject);
 
 		globalForGithub.githubReposCache = { data: result, timestamp: now };
 		return result;
@@ -562,7 +506,7 @@ interface GraphQLCalendarResponse {
 						contributionDays?: Array<{
 							date?: string;
 							contributionCount?: number;
-							level?: string;
+							contributionLevel?: string;
 						}>;
 					}>;
 				};
@@ -571,94 +515,17 @@ interface GraphQLCalendarResponse {
 	};
 }
 
-function mapGitHubLevel(level: string): 0 | 1 | 2 | 3 | 4 {
-	switch (level) {
-		case "FIRST_QUARTER":
-			return 1;
-		case "HALF":
-			return 2;
-		case "THREE_QUARTERS":
-			return 3;
-		case "FOURTH_QUARTER":
-			return 4;
-		default:
-			return 0;
-	}
-}
+const CONTRIBUTION_LEVELS: Record<string, ContributionDay["level"]> = {
+	FIRST_QUARTILE: 1,
+	SECOND_QUARTILE: 2,
+	THIRD_QUARTILE: 3,
+	FOURTH_QUARTILE: 4,
+};
 
-function countToLevel(count: number): 0 | 1 | 2 | 3 | 4 {
-	if (count <= 0) return 0;
-	if (count <= 2) return 1;
-	if (count <= 4) return 2;
-	if (count <= 7) return 3;
-	return 4;
-}
+/** Sent when there is no real calendar to show; the site then hides the section. */
+const NO_CONTRIBUTIONS: Contributions = { weeks: [], total: 0 };
 
-/** Deterministic PRNG so the offline fallback heatmap is stable per day. */
-function mulberry32(seed: number): () => number {
-	return () => {
-		let next = seed |= 0;
-		next = (next + 0x6d2b79f5) | 0;
-		let t = Math.imul(next ^ (next >>> 15), 1 | next);
-		t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-		return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-	};
-}
-
-function hashString(input: string): number {
-	let hash = 0;
-	for (let i = 0; i < input.length; i++) {
-		hash = (hash * 31 + input.charCodeAt(i)) | 0;
-	}
-	return hash;
-}
-
-/**
- * Deterministic offline contribution calendar for the last 52 weeks.
- * Weekdays get denser activity than weekends; the value is seeded by the
- * ISO date so the same calendar renders on every visit.
- */
-function generateFallbackContributions(): Contributions {
-	const weeks: ContributionWeek[] = [];
-	const today = new Date();
-	today.setHours(12, 0, 0, 0);
-
-	const toIso = (date: Date) =>
-		`${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
-
-	// Align to the last 52 weeks starting on a Sunday.
-	const end = today.getDay(); // 0 = Sunday
-	const startOffset = 52 * 7 - 1 - end;
-	const start = new Date(today);
-	start.setDate(today.getDate() - startOffset);
-
-	let total = 0;
-	for (let weekIndex = 0; weekIndex < 52; weekIndex++) {
-		const days: ContributionDay[] = [];
-		for (let dayIndex = 0; dayIndex < 7; dayIndex++) {
-			const date = new Date(start);
-			date.setDate(start.getDate() + weekIndex * 7 + dayIndex);
-			const iso = toIso(date);
-			const random = mulberry32(hashString(`${GITHUB_USERNAME}:${iso}`))();
-
-			const weekday = date.getDay();
-			const isWeekend = weekday === 0 || weekday === 6;
-			// Weekend dips, weekday peaks; scale by closeness to today.
-			const recency = (52 * 7 - (weekIndex * 7 + dayIndex)) / (52 * 7);
-			const base = isWeekend ? 0.25 : 0.75;
-			const count =
-				date > today
-					? 0
-					: Math.floor(random * random * 6 * base * (0.6 + recency * 0.8));
-			total += count;
-			days.push({ date: iso, count, level: countToLevel(count) });
-		}
-		weeks.push({ days });
-	}
-
-	return { weeks, total };
-}
-
+/** The last year of contributions. GitHub only gives this to requests with a token. */
 export async function getGithubContributions(): Promise<Contributions> {
 	const now = Date.now();
 	const cache = (
@@ -672,11 +539,7 @@ export async function getGithubContributions(): Promise<Contributions> {
 
 	const token = process.env.GITHUB_TOKEN;
 
-	// Without a token the REST API cannot expose contribution calendars, so
-	// fall back to the deterministic generator.
-	if (!token) {
-		return generateFallbackContributions();
-	}
+	if (!token) return NO_CONTRIBUTIONS;
 
 	try {
 		const query = `query($login: String!) {
@@ -688,7 +551,7 @@ export async function getGithubContributions(): Promise<Contributions> {
           contributionDays {
             date
             contributionCount
-            level
+            contributionLevel
           }
         }
       }
@@ -708,7 +571,8 @@ export async function getGithubContributions(): Promise<Contributions> {
 		});
 
 		if (!response.ok) {
-			return generateFallbackContributions();
+			console.warn(`Failed to fetch GitHub contributions: ${response.status}`);
+			return cache?.data ?? NO_CONTRIBUTIONS;
 		}
 
 		const json = (await response.json()) as GraphQLCalendarResponse;
@@ -716,14 +580,15 @@ export async function getGithubContributions(): Promise<Contributions> {
 			json?.data?.user?.contributionsCollection?.contributionCalendar;
 
 		if (!calendar?.weeks?.length) {
-			return generateFallbackContributions();
+			console.warn("GitHub sent no contribution calendar");
+			return cache?.data ?? NO_CONTRIBUTIONS;
 		}
 
 		const weeks: ContributionWeek[] = calendar.weeks.map((week) => ({
 			days: (week.contributionDays ?? []).map((day) => ({
 				date: day.date ?? "",
 				count: day.contributionCount ?? 0,
-				level: mapGitHubLevel(day.level ?? "NONE"),
+				level: CONTRIBUTION_LEVELS[day.contributionLevel ?? ""] ?? 0,
 			})),
 		}));
 
@@ -739,6 +604,6 @@ export async function getGithubContributions(): Promise<Contributions> {
 		return result;
 	} catch (error) {
 		console.error("Error fetching GitHub contributions:", error);
-		return generateFallbackContributions();
+		return cache?.data ?? NO_CONTRIBUTIONS;
 	}
 }

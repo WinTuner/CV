@@ -32,8 +32,8 @@ test.describe("site search", () => {
 			await expect(dialog).toHaveCount(1);
 
 			await expect(page.getByRole("combobox")).toBeFocused();
-			await page.keyboard.type("boot");
-			await expect(dialog.getByRole("button", { name: /sample-boot/ }).first()).toBeVisible();
+			await page.keyboard.type("classmate");
+			await expect(dialog.getByRole("button", { name: /ClassMate/ }).first()).toBeVisible();
 
 			await page.keyboard.press("Escape");
 			await expect(dialog).toHaveCount(0);
@@ -78,9 +78,9 @@ test.describe("site search", () => {
 		await page.getByRole("button", { name: "Toggle menu" }).click();
 		await searchButton(page).last().click();
 		await expect(searchDialog(page)).toHaveCount(1);
-		await page.keyboard.type("boot");
+		await page.keyboard.type("classmate");
 		await expect(
-			searchDialog(page).getByRole("button", { name: /sample-boot/ }).first(),
+			searchDialog(page).getByRole("button", { name: /ClassMate/ }).first(),
 		).toBeVisible();
 	});
 });

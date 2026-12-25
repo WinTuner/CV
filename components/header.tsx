@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import dynamic from "next/dynamic";
 import { cn } from "@/lib/utils";
 import { GithubIcon, LinkedinIcon } from "./social-icons";
-import { Gamepad2, ArrowUpRight, Search } from "lucide-react";
+import { ArrowRight, Search } from "lucide-react";
 import { LanguageToggle } from "./language-toggle";
 import { useLanguage } from "./language-provider";
 import { localePath, stripLocalePath } from "@/constants/languages";
@@ -26,12 +26,7 @@ const navItems = [
 
 const socialLinks = [
 	{ label: "GitHub", href: SOCIAL_LINKS.github, icon: GithubIcon },
-	{
-		label: "LinkedIn",
-		href: SOCIAL_LINKS.linkedin,
-		icon: LinkedinIcon,
-	},
-	{ label: "Gearz", href: SOCIAL_LINKS.gearz, icon: Gamepad2 },
+	{ label: "LinkedIn", href: SOCIAL_LINKS.linkedin, icon: LinkedinIcon },
 ];
 
 const SEARCH_LABEL = { en: "Search", th: "ค้นหา", ja: "検索", zh: "搜索" } as const;
@@ -141,8 +136,10 @@ export function Header() {
 		return () => window.removeEventListener("keydown", handleKeyDown);
 	}, [isMobileMenuOpen]);
 
-	const ctaLabel =
-		{ en: "Hire me", th: "จ้างงาน", ja: "採用", zh: "聘用" }[language] ?? "Hire me";
+	// A plain link, not <Link>: the home page loads this section late, so a
+	// client-side navigation finds no #contact yet and stays at the top.
+	const contactHref = withLocale("/#contact");
+	const ctaLabel = { en: "Contact", th: "ติดต่อ", ja: "お問い合わせ", zh: "联系" }[language];
 
 	return (
 		<header
@@ -182,7 +179,7 @@ export function Header() {
 								href={withLocale(item.href)}
 								aria-current={isActive(item.href) ? "page" : undefined}
 								className={cn(
-									"relative py-1 font-mono text-[12.5px] uppercase tracking-[0.06em] transition-colors duration-200",
+									"relative py-1 text-[15px] transition-colors duration-200",
 									isActive(item.href)
 										? "text-foreground after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:bg-primary"
 										: "text-muted-foreground hover:text-foreground",
@@ -214,13 +211,13 @@ export function Header() {
 							<div className="flex items-center">
 								<LanguageToggle />
 							</div>
-							<Link
-								href={withLocale("/#connect")}
-								className="ml-2 hidden items-center gap-1.5 border-b-2 border-line-strong pb-0.5 font-mono text-[12px] uppercase tracking-[0.06em] text-foreground transition-colors hover:border-primary sm:inline-flex"
+							<a
+								href={contactHref}
+								className="ml-2 hidden items-center gap-1.5 border-b-2 border-line-strong pb-0.5 text-[15px] font-medium text-foreground transition-colors hover:border-primary sm:inline-flex"
 							>
 								{ctaLabel}
-								<ArrowUpRight className="h-3.5 w-3.5" />
-							</Link>
+								<ArrowRight className="h-3.5 w-3.5" />
+							</a>
 						</div>
 						<div className="flex items-center md:hidden">
 							<LanguageToggle />
@@ -279,7 +276,7 @@ export function Header() {
 									ref={index === 0 ? firstMenuLinkRef : undefined}
 									data-menu-inside="true"
 									className={cn(
-										"flex items-center gap-3 py-3 font-mono text-[13px] uppercase tracking-[0.06em] transition-colors duration-200",
+										"flex items-center gap-3 py-3 text-base transition-colors duration-200",
 										isActive(item.href)
 											? "text-foreground"
 											: "text-muted-foreground hover:text-foreground",
@@ -303,14 +300,14 @@ export function Header() {
 										<link.icon className="h-4 w-4" />
 									</a>
 								))}
-								<Link
-									href={withLocale("/#connect")}
+								<a
+									href={contactHref}
 									onClick={() => setIsMobileMenuOpen(false)}
-									className="ml-auto inline-flex h-9 items-center gap-1.5 border-b border-line-strong pb-0.5 text-[13px] font-medium text-foreground"
+									className="ml-auto inline-flex h-9 items-center gap-1.5 border-b border-line-strong pb-0.5 text-[15px] font-medium text-foreground"
 								>
 									{ctaLabel}
-									<ArrowUpRight className="h-3.5 w-3.5" />
-								</Link>
+									<ArrowRight className="h-3.5 w-3.5" />
+								</a>
 							</div>
 						</div>
 					</div>

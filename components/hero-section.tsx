@@ -28,7 +28,7 @@ export function HeroSection() {
 						>
 							<path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
 						</svg>
-						<p className="section-kicker">{t.kicker}</p>
+						<p className="text-base font-medium text-foreground">{t.kicker}</p>
 						<h1 className="font-display text-[1.45rem] leading-[1.75] text-ink-strong sm:text-[1.85rem] lg:text-[2.2rem] text-balance">
 							{t.headlineLead}
 							<br />
@@ -54,13 +54,13 @@ export function HeroSection() {
 						</div>
 
 						<div className="flex flex-wrap items-center justify-center lg:justify-start gap-x-6 gap-y-2 pt-1">
-							<span className="hud-label inline-flex items-center gap-1.5 text-faint">
+							<span className="hud-label inline-flex items-center gap-1.5 text-muted-foreground">
 								<MapPin className="h-3.5 w-3.5" />
 								{t.location}
 							</span>
 							<a
 								href={`mailto:${t.email}`}
-								className="hud-label inline-flex items-center gap-1.5 text-faint hover:text-foreground"
+								className="hud-label inline-flex items-center gap-1.5 text-muted-foreground hover:text-foreground"
 							>
 								<Mail className="h-3.5 w-3.5" />
 								{t.email}

@@ -2,170 +2,53 @@
 
 import Link from "next/link";
 import { useLanguage } from "./language-provider";
-import { localePath } from "@/constants/languages";
+import { localePath, type SupportedLanguageCode } from "@/constants/languages";
 
-const STATS = {
+type Highlight = { name: string; role: string; detail: string; href: string };
+
+const HIGHLIGHTS: Record<SupportedLanguageCode, Highlight[]> = {
 	en: [
-		{
-			value: "Co-Founder & CTO",
-			label: "Muanjai — AI compliance helper bot (LINE OA)",
-			href: "/case-study/muanjai",
-		},
-		{
-			value: "AutoOS",
-			label: "Open-source Windows migration tool (WinUI 3, Native AOT)",
-			href: "https://github.com/tinodin/AutoOS",
-		},
-		{
-			value: "SynToolkit",
-			label: "Post-install control panel for SynergyOS",
-			href: "https://github.com/Synergy-Tweaks/SynToolkit",
-		},
-		{
-			value: "GPA 3.40",
-			label: "B.Sc. Digital Industry Integration, CMU (current)",
-			href: "/introduction",
-		},
+		{ name: "Muanjai", role: "Co-Founder & CTO", detail: "AI assistant for licenses and document expiry dates", href: "/case-study/muanjai" },
+		{ name: "American Motors", role: "Programmer Intern", detail: "Service booking system on LINE", href: "/introduction#experience" },
+		{ name: "Chiang Mai University", role: "Second-year student, GPA 3.40", detail: "B.Sc. in Digital Industry Integration", href: "/introduction#education" },
+		{ name: "HYLIFE Hackathon 2025", role: "3rd place", detail: "Smart agriculture", href: "/introduction#awards" },
 	],
 	th: [
-		{
-			value: "Co-Founder & CTO",
-			label: "Muanjai — บอทช่วยดูแล compliance ด้วย AI (LINE OA)",
-			href: "/case-study/muanjai",
-		},
-		{
-			value: "AutoOS",
-			label: "เครื่องมือย้าย Windows แบบโอเพนซอร์ส (WinUI 3, Native AOT)",
-			href: "https://github.com/tinodin/AutoOS",
-		},
-		{
-			value: "SynToolkit",
-			label: "แผงควบคุมหลังติดตั้งสำหรับ SynergyOS",
-			href: "https://github.com/Synergy-Tweaks/SynToolkit",
-		},
-		{
-			value: "GPA 3.40",
-			label: "วท.บ. การบูรณาการอุตสาหกรรมดิจิทัล มช. (ปัจจุบัน)",
-			href: "/introduction",
-		},
+		{ name: "Muanjai", role: "ผู้ร่วมก่อตั้งและ CTO", detail: "ผู้ช่วย AI สำหรับติดตามใบอนุญาตและวันหมดอายุเอกสาร", href: "/case-study/muanjai" },
+		{ name: "American Motors", role: "โปรแกรมเมอร์ฝึกงาน", detail: "ระบบจองคิวศูนย์บริการผ่าน LINE", href: "/introduction#experience" },
+		{ name: "มหาวิทยาลัยเชียงใหม่", role: "นักศึกษาชั้นปีที่ 2 เกรดเฉลี่ย 3.40", detail: "วท.บ. การบูรณาการอุตสาหกรรมดิจิทัล", href: "/introduction#education" },
+		{ name: "HYLIFE Hackathon 2025", role: "รางวัลอันดับ 3", detail: "เกษตรอัจฉริยะ", href: "/introduction#awards" },
 	],
 	ja: [
-		{
-			value: "Co-Founder & CTO",
-			label: "Muanjai — AIコンプライアンス支援ボット (LINE OA)",
-			href: "/case-study/muanjai",
-		},
-		{
-			value: "AutoOS",
-			label: "オープンソースWindows移行ツール (WinUI 3、Native AOT)",
-			href: "https://github.com/tinodin/AutoOS",
-		},
-		{
-			value: "SynToolkit",
-			label: "SynergyOS向けポストインストール・コントロールパネル",
-			href: "https://github.com/Synergy-Tweaks/SynToolkit",
-		},
-		{
-			value: "GPA 3.40",
-			label: "デジタル産業統合学士課程、チェンマイ大学 (現在)",
-			href: "/introduction",
-		},
+		{ name: "Muanjai", role: "共同創業者 / CTO", detail: "許認可と書類の期限を管理する AI アシスタント", href: "/case-study/muanjai" },
+		{ name: "American Motors", role: "プログラマー（インターン）", detail: "LINE を使った整備予約システム", href: "/introduction#experience" },
+		{ name: "チェンマイ大学", role: "2 年生、GPA 3.40", detail: "デジタル産業統合 学士課程", href: "/introduction#education" },
+		{ name: "HYLIFE Hackathon 2025", role: "第 3 位", detail: "スマート農業", href: "/introduction#awards" },
 	],
 	zh: [
-		{
-			value: "Co-Founder & CTO",
-			label: "Muanjai — AI合规助手 (LINE OA)",
-			href: "/case-study/muanjai",
-		},
-		{
-			value: "AutoOS",
-			label: "开源Windows迁移工具 (WinUI 3, Native AOT)",
-			href: "https://github.com/tinodin/AutoOS",
-		},
-		{
-			value: "SynToolkit",
-			label: "面向SynergyOS的安装后控制面板",
-			href: "https://github.com/Synergy-Tweaks/SynToolkit",
-		},
-		{
-			value: "GPA 3.40",
-			label: "数字产业整合学士，清迈大学 (至今)",
-			href: "/introduction",
-		},
+		{ name: "Muanjai", role: "联合创始人兼 CTO", detail: "管理许可证与文件到期日的 AI 助手", href: "/case-study/muanjai" },
+		{ name: "American Motors", role: "程序员（实习）", detail: "基于 LINE 的维修保养预约系统", href: "/introduction#experience" },
+		{ name: "清迈大学", role: "二年级学生，GPA 3.40", detail: "数字产业整合 理学学士", href: "/introduction#education" },
+		{ name: "HYLIFE Hackathon 2025", role: "第三名", detail: "智慧农业", href: "/introduction#awards" },
 	],
-} as const;
-
-/* Stack line: one static row, the way a print colophon lists its type. */
-const STACK = [
-	"Next.js",
-	"TypeScript",
-	"Agentic AI",
-	"RAG · Pathumma",
-	"LINE Messaging API",
-	"Docker",
-	"PostgreSQL · pgvector",
-	"Open source",
-] as const;
+};
 
 export function HighlightsStrip() {
 	const { language } = useLanguage();
 
-	const items = STATS[language];
-
 	return (
-		<>
-		<div className="border-y border-border">
-			<ul className="mx-auto flex max-w-[1280px] flex-wrap items-center gap-x-5 gap-y-1.5 px-4 py-3 font-mono text-[11.5px] leading-none text-muted-foreground sm:px-6">
-				{STACK.map((label) => (
-					<li key={label} className="whitespace-nowrap">
-						{label}
-					</li>
+		<section className="border-t border-border px-4 sm:px-6 py-10 sm:py-14">
+			<div className="mx-auto grid max-w-7xl gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
+				{HIGHLIGHTS[language].map((item) => (
+					<Link key={item.name} href={localePath(item.href, language)} className="group flex flex-col gap-1">
+						<span className="text-lg font-semibold leading-snug text-foreground decoration-1 underline-offset-4 group-hover:underline">
+							{item.name}
+						</span>
+						<span className="text-[15px] text-foreground/85">{item.role}</span>
+						<span className="text-sm leading-relaxed text-muted-foreground">{item.detail}</span>
+					</Link>
 				))}
-			</ul>
-		</div>
-		<section className="px-4 sm:px-6 py-10 sm:py-14">
-			<div className="mx-auto max-w-7xl">
-				<div className="grid gap-x-10 gap-y-9 sm:grid-cols-2 lg:grid-cols-4">
-					{items.map((stat, index) => {
-						const isExternal = stat.href.startsWith("http");
-						const className =
-							"group flex flex-col gap-1.5 border-t border-border pt-5 transition-colors duration-200 hover:border-line-strong";
-						const inner = (
-							<>
-								<span className="font-mono text-[11px] leading-none text-muted-foreground/70">
-									{String(index + 1).padStart(2, "0")}
-								</span>
-								<span className="font-serif text-2xl font-medium leading-tight tracking-tight text-foreground">
-									{stat.value}
-								</span>
-								<span className="mt-1 text-[13px] leading-relaxed text-muted-foreground">
-									{stat.label}
-								</span>
-							</>
-						);
-						return isExternal ? (
-							<a
-								key={stat.label}
-								href={stat.href}
-								target="_blank"
-								rel="noopener noreferrer"
-								className={className}
-							>
-								{inner}
-							</a>
-						) : (
-							<Link
-								key={stat.label}
-								href={localePath(stat.href, language)}
-								className={className}
-							>
-								{inner}
-							</Link>
-						);
-					})}
-				</div>
 			</div>
 		</section>
-		</>
 	);
 }

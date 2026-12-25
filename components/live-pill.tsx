@@ -25,7 +25,7 @@ export function LivePill({ updatedAt, label, language }: LivePillProps) {
 
 	return (
 		<span
-			className="inline-flex items-center gap-1.5 font-mono text-[11px] text-faint"
+			className="inline-flex items-center gap-1.5 text-sm text-faint"
 			role="status"
 			aria-live="off"
 			{...(showTime

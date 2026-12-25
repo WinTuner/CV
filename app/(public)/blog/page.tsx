@@ -4,23 +4,20 @@ import { BlogSidebar } from "@/components/public/blog/blog-sidebar";
 import { getLocalizedBlogPostsFromBackend } from "@/lib/notion-blog";
 import mediumBlogApi from "@/lib/medium-blog";
 import type { Metadata } from "next";
+import { BLOG_META } from "@/constants/page-meta";
 import { getRequestLocale, withLocaleAlternates } from "@/lib/seo";
 
 import { SITE_URL } from "@/lib/site"
 import { absoluteImg } from "@/lib/images"
 
 export async function generateMetadata(): Promise<Metadata> {
-	return withLocaleAlternates(pageMetadata, "/blog");
+	return withLocaleAlternates(pageMetadata, "/blog", BLOG_META);
 }
 
 const baseUrl = SITE_URL;
 
 const pageMetadata: Metadata = {
-  title: "Blog",
-  description: "Technical articles, experiments, and insights from the digital laboratory. Exploring systems programming, web development, AI, and more.",
   openGraph: {
-    title: "Blog — WinTuner",
-    description: "Technical articles, experiments, and insights from the digital laboratory.",
     url: `${baseUrl}/blog`,
     type: "website",
     images: [

@@ -1,7 +1,7 @@
 {
-  "name": "WinTuner — Thanatphong Tarin's Digital Laboratory",
+  "name": "WinTuner – Thanatphong Tarin",
   "short_name": "WinTuner",
-  "description": "A digital workshop where code meets curiosity. Experiments, prototypes, and open-source artifacts by Thanatphong Tarin.",
+  "description": "Portfolio of Thanatphong Tarin: AI systems, web apps and open-source work.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#ffffff",

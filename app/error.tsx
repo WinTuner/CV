@@ -26,26 +26,26 @@ export default function Error({
 
 	const _t = {
 		en: {
-			title: "Application Error",
-			desc: "A critical error occurred. We apologize for the inconvenience.",
+			title: "Something went wrong",
+			desc: "The site could not load. Please try again.",
 			retry: "Try again",
 			home: "Go home",
 		},
 		th: {
-			title: "เกิดข้อผิดพลาดของแอปพลิเคชัน",
-			desc: "เกิดข้อผิดพลาดร้ายแรง ขออภัยในความไม่สะดวก",
+			title: "เกิดข้อผิดพลาด",
+			desc: "เว็บไซต์โหลดไม่สำเร็จ กรุณาลองใหม่",
 			retry: "ลองอีกครั้ง",
 			home: "กลับหน้าหลัก",
 		},
 		ja: {
-			title: "アプリケーションエラー",
-			desc: "重大なエラーが発生しました。ご不便をおかけします。",
+			title: "エラーが発生しました",
+			desc: "サイトを読み込めませんでした。もう一度お試しください。",
 			retry: "再試行",
 			home: "ホームへ",
 		},
 		zh: {
-			title: "应用错误",
-			desc: "发生严重错误，抱歉带来不便。",
+			title: "出错了",
+			desc: "网站加载失败，请重试。",
 			retry: "重试",
 			home: "返回首页",
 		},

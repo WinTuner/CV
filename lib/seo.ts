@@ -33,17 +33,26 @@ export function localeAlternates(path: string, language: SupportedLanguageCode) 
 }
 
 /**
- * Static page metadata plus the language-aware canonical, hreflang and
- * Open Graph URL for the page's own path.
+ * Static page metadata plus the language-aware title, description, canonical,
+ * hreflang and Open Graph fields for the page's own path.
  */
-export async function withLocaleAlternates(meta: Metadata, path: string): Promise<Metadata> {
+export async function withLocaleAlternates(
+	meta: Metadata,
+	path: string,
+	text: Record<SupportedLanguageCode, { title: string; description: string }>,
+): Promise<Metadata> {
 	const { language } = await getRequestLocale();
+	const { title, description } = text[language];
 	const alternates = localeAlternates(path, language);
 	const suffix = path === "/" ? "" : path;
 
 	return {
 		...meta,
+		title,
+		description,
 		alternates,
-		openGraph: meta.openGraph ? { ...meta.openGraph, url: `/${language}${suffix}` } : undefined,
+		openGraph: meta.openGraph
+			? { ...meta.openGraph, title, description, url: `/${language}${suffix}` }
+			: undefined,
 	};
 }

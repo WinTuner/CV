@@ -14,26 +14,26 @@ export default function Error({
 	const { language } = useLanguage();
 	const _t = {
 		en: {
-			title: "Something went wrong!",
-			desc: "An unexpected error occurred while loading this page.",
+			title: "Something went wrong",
+			desc: "This page could not load. Please try again.",
 			retry: "Try again",
 			home: "Go home",
 		},
 		th: {
-			title: "เกิดข้อผิดพลาด!",
-			desc: "เกิดข้อผิดพลาดที่ไม่คาดคิดขณะโหลดหน้านี้",
+			title: "เกิดข้อผิดพลาด",
+			desc: "โหลดหน้านี้ไม่สำเร็จ กรุณาลองใหม่",
 			retry: "ลองอีกครั้ง",
 			home: "กลับหน้าหลัก",
 		},
 		ja: {
-			title: "エラーが発生しました！",
-			desc: "ページの読み込み中に予期せぬエラーが発生しました。",
+			title: "エラーが発生しました",
+			desc: "ページを読み込めませんでした。もう一度お試しください。",
 			retry: "再試行",
 			home: "ホームへ",
 		},
 		zh: {
-			title: "出错了！",
-			desc: "加载此页面时发生意外错误。",
+			title: "出错了",
+			desc: "页面加载失败，请重试。",
 			retry: "重试",
 			home: "返回首页",
 		},

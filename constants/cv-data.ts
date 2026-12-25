@@ -9,169 +9,95 @@ import type {
 	SelfDevelopmentMap,
 } from "@/types/cv";
 
+const LINE_OA = "https://line.me/R/ti/p/%40636owbhl";
+const PRUTA_REPO = "https://github.com/farpinta/ProjectPruta";
+
 export const education = {
 	en: [
 		{
-			school: "Chiang Rai Provincial Administrative Organization School",
-			period: "2019 - 2025",
-			detail: "Software Engineer Program",
-			gpa: "3.97",
-			image: img("/crapao-school.png"),
-		},
-		{
 			school: "Chiang Mai University",
-			period: "2025 - Present",
-			detail: "CAMT, Bachelor of Science in Digital Industry Integration",
+			period: "2025 – Present",
+			detail: "B.Sc. in Digital Industry Integration, College of Arts, Media and Technology",
 			gpa: "3.40",
 			image: img("/cmu-education.png"),
+		},
+		{
+			school: "Chiang Rai Provincial Administrative Organization School",
+			period: "2019 – 2025",
+			detail: "Software Engineering Program",
+			gpa: "3.97",
+			image: img("/crapao-school.png"),
 		},
 	],
 	th: [
 		{
+			school: "มหาวิทยาลัยเชียงใหม่",
+			period: "2025 – ปัจจุบัน",
+			detail: "วท.บ. การบูรณาการอุตสาหกรรมดิจิทัล วิทยาลัยศิลปะ สื่อ และเทคโนโลยี",
+			gpa: "3.40",
+			image: img("/cmu-education.png"),
+		},
+		{
 			school: "โรงเรียนองค์การบริหารส่วนจังหวัดเชียงราย",
-			period: "2019 - 2025",
+			period: "2019 – 2025",
 			detail: "แผนการเรียนวิศวกรรมซอฟต์แวร์",
 			gpa: "3.97",
 			image: img("/crapao-school.png"),
 		},
-		{
-			school: "มหาวิทยาลัยเชียงใหม่",
-			period: "2025 - ปัจจุบัน",
-			detail: "CAMT, วท.บ. สาขาการบูรณาการอุตสาหกรรมดิจิทัล",
-			gpa: "3.40",
-			image: img("/cmu-education.png"),
-		},
 	],
 	ja: [
 		{
+			school: "チェンマイ大学",
+			period: "2025年 – 現在",
+			detail: "芸術・メディア・技術学部 デジタル産業統合 学士課程",
+			gpa: "3.40",
+			image: img("/cmu-education.png"),
+		},
+		{
 			school: "チェンライ県行政学校",
-			period: "2019 - 2025",
+			period: "2019年 – 2025年",
 			detail: "ソフトウェア工学プログラム",
 			gpa: "3.97",
 			image: img("/crapao-school.png"),
 		},
-		{
-			school: "チェンマイ大学",
-			period: "2025 - 現在",
-			detail: "CAMT デジタル産業統合学士課程",
-			gpa: "3.40",
-			image: img("/cmu-education.png"),
-		},
 	],
 	zh: [
 		{
-			school: "清莱府行政学校",
-			period: "2019 - 2025",
-			detail: "软件工程项目",
-			gpa: "3.97",
-			image: img("/crapao-school.png"),
-		},
-		{
 			school: "清迈大学",
-			period: "2025 - 至今",
-			detail: "CAMT 数字产业整合学士",
+			period: "2025年 – 至今",
+			detail: "艺术、媒体与技术学院 数字产业整合 理学学士",
 			gpa: "3.40",
 			image: img("/cmu-education.png"),
+		},
+		{
+			school: "清莱府行政学校",
+			period: "2019年 – 2025年",
+			detail: "软件工程课程",
+			gpa: "3.97",
+			image: img("/crapao-school.png"),
 		},
 	],
 } satisfies EducationMap;
 
+/** `description` says what the project is, `work` what was done and achieved. */
 export const professionalExperience = {
 	en: {
 		production: [
 			{
 				name: "Muanjai (ม่วนใจ๋)",
-				role: "Co-Founder & Chief Technology Officer (CTO)",
+				role: "Co-Founder & CTO",
 				description:
-					"An AI-powered compliance helper bot that helps hotels, homestays, and individuals manage their licenses, certificates, and document expiry via LINE Official Account and a web client.",
-				target:
-					"Hotels, homestays, and individuals who need to track licenses, certificates, and compliance deadlines.",
-				problem:
-					"License and certificate expiry dates are scattered across paper documents and spreadsheets — easy to miss, with fines and compliance risks when forgotten.",
-				learned:
-					"Building RAG-based document Q&A on local LLMs (Pathumma LLM on ThaiSC supercomputing infra), designing expiry reminder flows, building secure real-time PromptPay verification, hardening webhook reliability (retry dedup, reply-window deadlines, operator alerting), and enforcing security best practices (session secret fail-fast, CORS anchoring) — all guarded by a CI pipeline running 240+ tests.",
-				url: "https://line.me/R/ti/p/%40636owbhl",
+					"An AI assistant that helps hotels, homestays and individuals keep track of licenses and document expiry dates, on LINE and the web.",
+				work: "Designed document Q&A in Thai (RAG) on Pathumma LLM and ThaiSC, built expiry reminders and PromptPay verification, and set up CI with 240+ automated tests.",
+				url: LINE_OA,
 			},
 			{
-				name: "Municipality Web Application - Phlu Ta Luang",
-				role: "Back-end Developer (Member)",
+				name: "Phlu Ta Luang Smart City Map",
+				role: "Back-end Developer",
 				description:
-					"A web application built to streamline municipal operations and service management.",
-				target: "Government staff and local citizens.",
-				problem: "Manual paperwork and decentralized data management.",
-				learned:
-					"Real-world web application workflow and collaboration with municipal staff.",
-				url: "https://github.com/farpinta/ProjectPruta",
-			},
-		],
-		competition: [
-			{
-				name: "HYLIFE Hackathon 2025",
-				role: "Developer & Presenter",
-				description: "Solution for Smart Agriculture and Food Supply Chain.",
-				target: "Farmers and food supply chain managers.",
-				problem:
-					"Inefficiency in tracking produce quality and supply chain transparency.",
-				learned:
-					"Rapid prototyping, pitch deck preparation, and working under pressure.",
-			},
-		],
-		academic: [
-			{
-				name: "OOP Lab Project 2026",
-				role: "Lead Developer",
-				description:
-					"A Java-based application implementing Object-Oriented Programming principles.",
-				target: "CS Students / Faculty.",
-				problem: "Need for a practical implementation of OOP patterns.",
-				learned:
-					"Advanced Java concepts, design patterns, and clean code principles.",
-			},
-			{
-				name: "DII Design - CAMT Open House 2025",
-				role: "Presentation & UX Designer",
-				description:
-					"Interactive presentation for exploring development roles.",
-				target: "Prospective students.",
-				problem:
-					"Complexity in understanding different tech roles for beginners.",
-				learned: "User-centric design and effective technical communication.",
-			},
-		],
-		personal: [
-			{
-				name: "ClassMate-AI",
-				role: "Creator",
-				description:
-					"AI study assistant with a Supabase-backed workspace: Thai LLM answers grounded in your own course material via Gemini embeddings.",
-				target: "Students who want fast, verifiable answers from their own notes.",
-				problem:
-					"Course material is scattered across files, so revision is slow and answers are hard to verify.",
-				learned:
-					"Server-side API key handling, retrieval-augmented answers with embeddings, and shipping a full-stack app on Vercel.",
-				url: "https://github.com/WinTuner/ClassMate-AI",
-			},
-			{
-				name: "group-deploy-project",
-				role: "Back-end & DevOps (Team of 5)",
-				description:
-					"Online shop split into five microservices behind one nginx gateway, with a Next.js frontend.",
-				target: "Cloud deployment coursework and team delivery.",
-				problem:
-					"Coordinating five services and keeping releases repeatable across a team.",
-				learned:
-					"Service boundaries, gateway routing, and CI/CD that builds and pushes images to Docker Hub.",
-				url: "https://github.com/WinTuner/group-deploy-project",
-			},
-			{
-				name: "AIM4 Mod",
-				role: "Creator",
-				description:
-					"A modification project for AIM4 focused on static content delivery.",
-				target: "Modding community.",
-				problem: "Lack of lightweight and updated content for the platform.",
-				learned: "Web layout fundamentals and community feedback integration.",
-				url: "https://github.com/WinTuner/aim4-mod",
+					"A web map for Phlu Ta Luang municipality that tracks public equipment and takes repair requests from residents.",
+				work: "Built back-end features as part of a team working with municipal staff, and fixed bugs in the shared code.",
+				url: PRUTA_REPO,
 			},
 		],
 		openSource: [
@@ -179,11 +105,8 @@ export const professionalExperience = {
 				name: "AutoOS",
 				role: "Contributor",
 				description:
-					"Native AOT WinUI 3 application that automates migrating to a new Windows installation on a separate partition — a cleaner, faster system tuned for gaming and productivity.",
-				target: "Windows power users and gamers.",
-				problem: "Manual Windows reinstalls are slow and leave behind bloat.",
-				learned:
-					"WinUI 3, Native AOT publishing, partition management, and upstream open-source collaboration.",
+					"A Windows app that moves you to a clean Windows installation on a separate partition, automatically.",
+				work: "Worked with WinUI 3, Native AOT publishing and partition management in the upstream project.",
 				url: "https://github.com/tinodin/AutoOS",
 				image: img("/autoos-hero.png"),
 			},
@@ -191,11 +114,8 @@ export const professionalExperience = {
 				name: "SynToolkit",
 				role: "Contributor",
 				description:
-					"Post-install control panel for SynergyOS — apply tweaks, save profiles, adjust personal settings, and manage maintenance tasks from a single modern interface.",
-				target: "SynergyOS users and power users.",
-				problem: "Post-install tuning scattered across scripts and tools.",
-				learned:
-					"C#, WinUI 3 / Windows App SDK, WinGet integration, and upstream open-source collaboration.",
+					"The control panel for SynergyOS: apply tweaks, save profiles and run maintenance from one app.",
+				work: "Worked with C#, WinUI 3 and WinGet integration in the upstream project.",
 				url: "https://github.com/Synergy-Tweaks/SynToolkit",
 				image: img("/syntoolkit-hero.png"),
 			},
@@ -203,24 +123,62 @@ export const professionalExperience = {
 				name: "SynergyOS",
 				role: "Contributor",
 				description:
-					"Windows optimization playbook that turns stock Windows into a high-performance system for gamers and power users — deep-level kernel and system tuning shipped as an .apbx playbook via AME Wizard, without giving up daily-driver stability.",
-				target: "Gamers, power users, and latency enthusiasts.",
-				problem: "Stock Windows ships with bloat and latency; generic debloat scripts fix it by gutting stability.",
-				learned:
-					"Windows internals, performance benchmarking, AME Wizard playbooks, and upstream open-source collaboration.",
+					"A playbook that tunes Windows for gaming and heavy use while keeping it stable for everyday work.",
+				work: "Worked on Windows internals, performance benchmarks and AME Wizard playbooks in the upstream project.",
 				url: "https://github.com/Synergy-Tweaks/SynergyOS",
 				image: img("/synergyos-hero.jpg"),
 			},
+		],
+		personal: [
 			{
-				name: "ProjectPruta Contributions",
-				role: "Contributor",
+				name: "ClassMate-AI",
+				role: "Creator",
 				description:
-					"Maintenance and bug fixes for the open-source municipal template.",
-				target: "Open-source developers.",
-				problem: "Unresolved issues in the core template.",
-				learned:
-					"Git workflow, code review processes, and contributing to community projects.",
-				url: "https://github.com/farpinta/ProjectPruta",
+					"An AI study assistant that answers questions in Thai from your own course material.",
+				work: "Built retrieval with Gemini embeddings on Supabase, kept API keys on the server, and deployed it on Vercel.",
+				url: "https://github.com/WinTuner/ClassMate-AI",
+				image: "/projects/classmate-ai.webp",
+			},
+			{
+				name: "group-deploy-project",
+				role: "Back-end & DevOps, team of 5",
+				description:
+					"An online shop split into five microservices behind one nginx gateway, with a Next.js front end.",
+				work: "Defined service boundaries, set up gateway routing, and built the CI/CD pipeline that publishes images to Docker Hub.",
+				url: "https://github.com/WinTuner/group-deploy-project",
+				image: "/projects/group-deploy-project.webp",
+			},
+			{
+				name: "aim4-mod",
+				role: "Creator",
+				description:
+					"A modified version of AIM4, a simulator for managing self-driving cars at intersections.",
+				work: "Adapted the original Java simulator to study and test intersection control.",
+				url: "https://github.com/WinTuner/aim4-mod",
+			},
+		],
+		competition: [
+			{
+				name: "HYLIFE Hackathon 2025",
+				role: "Developer & Presenter",
+				description:
+					"A smart agriculture concept for tracking produce quality across the food supply chain.",
+				work: "Built the prototype and presented the pitch. Placed 3rd.",
+			},
+		],
+		academic: [
+			{
+				name: "OOP Lab Project 2026",
+				role: "Lead Developer",
+				description: "A Java application built around object-oriented principles.",
+				work: "Led development and applied design patterns and clean code practices.",
+			},
+			{
+				name: "DII Design, CAMT Open House 2025",
+				role: "Presentation & UX Designer",
+				description:
+					"An interactive presentation that introduces software careers to prospective students.",
+				work: "Designed the content and flow for people new to the field.",
 			},
 		],
 	},
@@ -228,89 +186,19 @@ export const professionalExperience = {
 		production: [
 			{
 				name: "Muanjai (ม่วนใจ๋)",
-				role: "ผู้ร่วมก่อตั้งและประธานเจ้าหน้าที่ฝ่ายเทคโนโลยี (Co-Founder & CTO)",
+				role: "ผู้ร่วมก่อตั้งและ CTO",
 				description:
-					"บอทช่วยดูแลด้านการปฏิบัติตามข้อกำหนด (Compliance Helper Bot) ด้วย AI ช่วยให้โรงแรม โฮมสเตย์ และบุคคลทั่วไป จัดการใบอนุญาต ใบรับรอง และติดตามวันหมดอายุเอกสารผ่าน LINE OA และเว็บแอปพลิเคชัน",
-				target:
-					"โรงแรม โฮมสเตย์ และบุคคลทั่วไป ที่ต้องติดตามใบอนุญาต ใบรับรอง และวันครบกำหนดด้าน compliance",
-				problem:
-					"วันหมดอายุของใบอนุญาตและใบรับรองกระจายอยู่ในเอกสารกระดาษและสเปรดชีต — หลงลืมง่าย เสี่ยงค่าปรับและปัญหาทางกฎหมายเมื่อปล่อยเลยกำหนด",
-				learned:
-					"สร้างระบบถาม-ตอบเอกสารด้วย RAG บน LLM ภาษาไทย (Pathumma LLM บนโครงสร้างพื้นฐาน ThaiSC Supercomputer), ออกแบบระบบแจ้งเตือนวันหมดอายุ, สร้างระบบตรวจสอบสลิปและสแกนชำระเงิน PromptPay อัตโนมัติ, เสริมความน่าเชื่อถือของ webhook (กันข้อความซ้ำ, ควบคุมเวลาตอบกลับ, แจ้งเตือนผู้ดูแล), และยึดหลักปฏิบัติด้านความปลอดภัย (บังคับ SESSION_SECRET_KEY, ตรึงขอบเขต CORS) — โดยมี CI ที่รันเทสต์ 240+ รายการคอยดูแล",
-				url: "https://line.me/R/ti/p/%40636owbhl",
+					"ผู้ช่วย AI ที่ช่วยโรงแรม โฮมสเตย์ และบุคคลทั่วไปติดตามใบอนุญาตและวันหมดอายุเอกสาร ใช้งานผ่าน LINE และเว็บ",
+				work: "ออกแบบระบบถาม-ตอบเอกสารภาษาไทย (RAG) ด้วย Pathumma LLM บน ThaiSC พัฒนาระบบแจ้งเตือนวันหมดอายุและตรวจสอบการชำระเงิน PromptPay พร้อมวาง CI ที่มีเทสต์อัตโนมัติกว่า 240 รายการ",
+				url: LINE_OA,
 			},
 			{
-				name: "เว็บแอปพลิเคชันเทศบาล - เทศบาลตำบลพลูตาหลวง",
-				role: "นักพัฒนาส่วนหลัง (สมาชิกทีม)",
-				description: "แอปพลิเคชันเพื่อช่วยจัดการฐานข้อมูลและบริการประชาชนของเทศบาล",
-				target: "พนักงานเทศบาลและประชาชนในพื้นที่",
-				problem: "การจัดการระบบเอกสารที่ซ้ำซ้อนและข้อมูลไม่รวมศูนย์",
-				learned: "ได้เรียนรู้การทำงานร่วมกับพนักงานในสายงานปกครอง และ Workflow แอปจริง",
-				url: "https://github.com/farpinta/ProjectPruta",
-			},
-		],
-		competition: [
-			{
-				name: "HYLIFE Hackathon 2025",
-				role: "นักพัฒนาและผู้นำเสนอ",
-				description: "โซลูชันสำหรับเกษตรกรรมอัจฉริยะและห่วงโซ่อุปทานอาหาร",
-				target: "เกษตรกรและผู้จัดการห่วงโซ่อุปทาน",
-				problem: "ความไม่มีประสิทธิภาพในการติดตามคุณภาพผลผลิตและความโปร่งใส",
-				learned:
-					"การสร้างต้นแบบอย่างรวดเร็ว (Prototyping) และการทำงานภายใต้ความกดดัน",
-			},
-		],
-		academic: [
-			{
-				name: "โปรเจกต์ OOP Lab 2026",
-				role: "นักพัฒนาหลัก",
+				name: "แผนที่เมืองอัจฉริยะ เทศบาลตำบลพลูตาหลวง",
+				role: "นักพัฒนา Backend",
 				description:
-					"แอปพลิเคชัน Java ที่เน้นการนำหลักการ Object-Oriented มาใช้งานจริง",
-				target: "นักศึกษาและผู้สนใจวิทยาการคอมพิวเตอร์",
-				problem: "ต้องการตัวอย่างการประยุกต์ใช้ Design Patterns ที่ชัดเจน",
-				learned: "เข้าใจหลักการ OOP เชิงลึกและการเขียนโค้ดที่บำรุงรักษาง่าย",
-			},
-			{
-				name: "DII Design - CAMT Open House 2025",
-				role: "ผู้ออกแบบการนำเสนอและ UX",
-				description: "สื่อนำเสนอที่อธิบายเส้นทางสายอาชีพในยุคดิจิทัล",
-				target: "นักเรียนมัธยมและผู้เข้าชมงาน",
-				problem: "ความเข้าใจยากของบทบาทในสายงานไอทีสำหรับคนนอก",
-				learned: "การออกแบบที่ยึดผู้ใช้เป็นหลักและการสื่อสารข้อมูลสายวิชาการให้เข้าใจง่าย",
-			},
-		],
-		personal: [
-			{
-				name: "ClassMate-AI",
-				role: "ผู้สร้าง",
-				description:
-					"ผู้ช่วยเรียน AI ที่มี workspace หลังบ้านเป็น Supabase ตอบคำถามด้วย Thai LLM และค้นเนื้อหาด้วย Gemini embeddings",
-				target: "นักศึกษาที่ต้องการคำตอบเร็วและตรวจสอบได้จากโน้ตของตัวเอง",
-				problem:
-					"เนื้อหาวิชากระจายอยู่หลายไฟล์ ทำให้ทบทวนช้าและตรวจสอบคำตอบได้ยาก",
-				learned:
-					"การเก็บ API key ฝั่งเซิร์ฟเวอร์, RAG ด้วย embeddings และการ deploy แอป full-stack บน Vercel",
-				url: "https://github.com/WinTuner/ClassMate-AI",
-			},
-			{
-				name: "group-deploy-project",
-				role: "Back-end & DevOps (ทีม 5 คน)",
-				description:
-					"ร้านค้าออนไลน์แยกเป็น 5 microservices หลัง nginx gateway ตัวเดียว พร้อม frontend Next.js",
-				target: "งานวิชา cloud deployment และการส่งงานเป็นทีม",
-				problem: "การประสาน 5 service และทำให้ release ทำซ้ำได้ทั้งทีม",
-				learned:
-					"การแบ่งขอบเขต service, การ route ผ่าน gateway และ CI/CD ที่ build/push image ขึ้น Docker Hub",
-				url: "https://github.com/WinTuner/group-deploy-project",
-			},
-			{
-				name: "AIM4 Mod",
-				role: "ผู้สร้าง",
-				description: "โปรเจกต์ปรับแต่ง AIM4 เน้นการจัดการเนื้อหาแบบ Static",
-				target: "กลุ่มผู้ใช้งาน Mod",
-				problem: "ขาดแพลตฟอร์มที่เบาและทันสมัยสำหรับข้อมูล Mod",
-				learned: "พื้นฐานการจัดเลย์เอาต์เว็บและการรับฟีดแบ็กจากผู้ใช้",
-				url: "https://github.com/WinTuner/aim4-mod",
+					"เว็บแผนที่สำหรับติดตามอุปกรณ์สาธารณะของเทศบาล และรับแจ้งซ่อมจากประชาชน",
+				work: "พัฒนาระบบหลังบ้านร่วมกับทีมและเจ้าหน้าที่เทศบาล และแก้บั๊กในโค้ดส่วนกลาง",
+				url: PRUTA_REPO,
 			},
 		],
 		openSource: [
@@ -318,11 +206,8 @@ export const professionalExperience = {
 				name: "AutoOS",
 				role: "ผู้ร่วมพัฒนา",
 				description:
-					"แอปพลิเคชัน WinUI 3 แบบ Native AOT ที่ช่วยย้ายการติดตั้ง Windows ใหม่ไปยังพาร์ติชันแยกอัตโนมัติ — ได้ระบบที่สะอาดและเร็วขึ้น เหมาะสำหรับเกมและงานทั่วไป",
-				target: "ผู้ใช้ Windows ขั้นสูงและเกมเมอร์",
-				problem: "การลง Windows ใหม่ด้วยตนเองช้าและทิ้งโปรแกรมไม่จำเป็นไว้",
-				learned:
-					"WinUI 3, การเผยแพร่แบบ Native AOT, การจัดการพาร์ติชัน และการร่วมงานกับโอเพนซอร์สต้นน้ำ",
+					"แอปสำหรับย้ายไปใช้ Windows ที่ติดตั้งใหม่บนพาร์ติชันแยกโดยอัตโนมัติ",
+				work: "ร่วมพัฒนากับโปรเจกต์ต้นทางในส่วน WinUI 3, Native AOT และการจัดการพาร์ติชัน",
 				url: "https://github.com/tinodin/AutoOS",
 				image: img("/autoos-hero.png"),
 			},
@@ -330,11 +215,8 @@ export const professionalExperience = {
 				name: "SynToolkit",
 				role: "ผู้ร่วมพัฒนา",
 				description:
-					"แผงควบคุมหลังติดตั้งสำหรับ SynergyOS — ปรับแต่งระบบ บันทึกโปรไฟล์ ตั้งค่าส่วนตัว และดูแลงานบำรุงรักษาจากอินเทอร์เฟซเดียวที่ทันสมัย",
-				target: "ผู้ใช้ SynergyOS และผู้ใช้ขั้นสูง",
-				problem: "การปรับแต่งหลังติดตั้งกระจายอยู่ตามสคริปต์และเครื่องมือต่างๆ",
-				learned:
-					"C#, WinUI 3 / Windows App SDK, การผสาน WinGet และการร่วมงานกับโอเพนซอร์สต้นน้ำ",
+					"แผงควบคุมของ SynergyOS สำหรับปรับแต่งระบบ บันทึกโปรไฟล์ และดูแลเครื่องในแอปเดียว",
+				work: "ร่วมพัฒนากับโปรเจกต์ต้นทางด้วย C#, WinUI 3 และการเชื่อมต่อ WinGet",
 				url: "https://github.com/Synergy-Tweaks/SynToolkit",
 				image: img("/syntoolkit-hero.png"),
 			},
@@ -342,22 +224,60 @@ export const professionalExperience = {
 				name: "SynergyOS",
 				role: "ผู้ร่วมพัฒนา",
 				description:
-					"เพลย์บุ๊กปรับแต่ง Windows ที่เปลี่ยน Windows มาตรฐานให้เป็นระบบประสิทธิภาพสูงสำหรับเกมเมอร์และผู้ใช้ขั้นสูง — ปรับแต่งเคอร์เนลและระบบเชิงลึก แจกจ่ายเป็นเพลย์บุ๊ก .apbx ผ่าน AME Wizard โดยไม่เสียเสถียรภาพการใช้งานประจำวัน",
-				target: "เกมเมอร์ ผู้ใช้ขั้นสูง และผู้ที่ใส่ใจเรื่อง latency",
-				problem: "Windows มาตรฐานมาพร้อมโปรแกรมไม่จำเป็นและความหน่วง; สคริปต์ debloat ทั่วไปแก้ด้วยการตัดฟีเจอร์จนเสียเสถียรภาพ",
-				learned:
-					"โครงสร้างภายใน Windows, การวัดประสิทธิภาพ, เพลย์บุ๊ก AME Wizard และการร่วมงานกับโอเพนซอร์สต้นน้ำ",
+					"ชุดปรับแต่ง Windows สำหรับเล่นเกมและงานหนัก โดยยังเสถียรพอสำหรับใช้งานทุกวัน",
+				work: "ร่วมพัฒนากับโปรเจกต์ต้นทางในส่วนการทำงานภายในของ Windows การวัดประสิทธิภาพ และเพลย์บุ๊กของ AME Wizard",
 				url: "https://github.com/Synergy-Tweaks/SynergyOS",
 				image: img("/synergyos-hero.jpg"),
 			},
+		],
+		personal: [
 			{
-				name: "การช่วยพัฒนา ProjectPruta",
-				role: "ผู้ร่วมพัฒนา",
-				description: "การแก้ไข Bug และปรับปรุงฟังก์ชันในคลังโปรเจกต์สาธารณะ",
-				target: "นักพัฒนาโอเพนซอร์ส",
-				problem: "ต้องการการซ่อมแซม Bug ในตัวเทมเพลตหลัก",
-				learned: "กระบวนการ Git Workflow และการตรวจสอบโค้ดร่วมกับผู้อื่น",
-				url: "https://github.com/farpinta/ProjectPruta",
+				name: "ClassMate-AI",
+				role: "ผู้พัฒนา",
+				description: "ผู้ช่วยเรียน AI ที่ตอบคำถามเป็นภาษาไทยจากเอกสารเรียนของผู้ใช้เอง",
+				work: "พัฒนาระบบค้นเนื้อหาด้วย Gemini embeddings บน Supabase เก็บ API key ไว้ฝั่งเซิร์ฟเวอร์ และเผยแพร่บน Vercel",
+				url: "https://github.com/WinTuner/ClassMate-AI",
+				image: "/projects/classmate-ai.webp",
+			},
+			{
+				name: "group-deploy-project",
+				role: "Backend และ DevOps (ทีม 5 คน)",
+				description:
+					"ร้านค้าออนไลน์ที่แยกเป็น 5 ไมโครเซอร์วิสหลัง nginx gateway และมีหน้าเว็บ Next.js",
+				work: "แบ่งขอบเขตของแต่ละเซอร์วิส ตั้งค่าการส่งต่อคำขอผ่าน gateway และวาง CI/CD ที่ส่งอิมเมจขึ้น Docker Hub",
+				url: "https://github.com/WinTuner/group-deploy-project",
+				image: "/projects/group-deploy-project.webp",
+			},
+			{
+				name: "aim4-mod",
+				role: "ผู้พัฒนา",
+				description:
+					"AIM4 ฉบับปรับปรุง ซึ่งเป็นโปรแกรมจำลองการจัดการรถยนต์ไร้คนขับบริเวณสี่แยก",
+				work: "ปรับโปรแกรมต้นฉบับที่เขียนด้วย Java เพื่อศึกษาและทดสอบการควบคุมสี่แยก",
+				url: "https://github.com/WinTuner/aim4-mod",
+			},
+		],
+		competition: [
+			{
+				name: "HYLIFE Hackathon 2025",
+				role: "นักพัฒนาและผู้นำเสนอ",
+				description:
+					"แนวคิดเกษตรอัจฉริยะสำหรับติดตามคุณภาพผลผลิตตลอดห่วงโซ่อุปทานอาหาร",
+				work: "พัฒนาต้นแบบและนำเสนอผลงาน ได้รับรางวัลอันดับ 3",
+			},
+		],
+		academic: [
+			{
+				name: "OOP Lab Project 2026",
+				role: "หัวหน้าทีมพัฒนา",
+				description: "แอปพลิเคชัน Java ที่พัฒนาตามหลักการเขียนโปรแกรมเชิงวัตถุ",
+				work: "นำการพัฒนา และใช้ design pattern กับแนวทาง clean code ในงานจริง",
+			},
+			{
+				name: "DII Design งาน CAMT Open House 2025",
+				role: "ผู้ออกแบบการนำเสนอและ UX",
+				description: "สื่อแบบโต้ตอบที่แนะนำสายงานซอฟต์แวร์ให้นักเรียนที่สนใจเข้าศึกษา",
+				work: "ออกแบบเนื้อหาและลำดับการนำเสนอให้ผู้ที่ไม่มีพื้นฐานเข้าใจได้",
 			},
 		],
 	},
@@ -365,61 +285,48 @@ export const professionalExperience = {
 		production: [
 			{
 				name: "Muanjai (ม่วนใจ๋)",
-				role: "共同創業者兼最高技術責任者 (Co-Founder & CTO)",
+				role: "共同創業者 / CTO",
 				description:
-					"ホテル・民泊・個人向けにライセンスや証明書の有効期限を LINE OA と Web クライアントで管理する AI コンプライアンス支援ボット。",
-				target:
-					"ライセンスや証明書の期限管理が必要なホテル・民泊・個人。",
-				problem:
-					"有効期限が紙やスプレッドシートに分散し、見逃しやすく罰金やコンプライアンスリスクにつながる。",
-				learned:
-					"タイ語LLM（Pathumma LLM / ThaiSC）によるRAG文書QA、有効期限リマインダー、PromptPay 検証、Webhook の信頼性向上（リトライ重複排除、返信期限ガード、オペレーター通知）、セキュリティ（SESSION_SECRET 必須、CORS 固定）を構築 — CI は 240+ テストで保護。",
-				url: "https://line.me/R/ti/p/%40636owbhl",
+					"ホテル、民泊、個人が許認可や書類の有効期限を管理するための AI アシスタント。LINE と Web で利用できます。",
+				work: "Pathumma LLM と ThaiSC を用いたタイ語の文書 Q&A（RAG）を設計し、期限通知と PromptPay の支払い確認を開発。240 件以上の自動テストを含む CI を整備しました。",
+				url: LINE_OA,
 			},
 			{
-				name: "Municipality Web Application - Phlu Ta Luang",
-				role: "バックエンド開発者（メンバー）",
+				name: "プルータールアン スマートシティマップ",
+				role: "バックエンド開発者",
 				description:
-					"自治体業務とサービス管理を効率化するWebアプリケーション。",
-				target: "自治体職員と地域住民。",
-				problem: "手作業の書類と分散したデータ管理。",
-				learned:
-					"自治体職員との協働と実務Webアプリのワークフロー。",
-				url: "https://github.com/farpinta/ProjectPruta",
+					"自治体の公共設備を管理し、住民からの修理依頼を受け付ける Web マップ。",
+				work: "自治体職員と協力するチームの一員としてバックエンドを開発し、共有コードの不具合を修正しました。",
+				url: PRUTA_REPO,
 			},
 		],
-		competition: [
+		openSource: [
 			{
-				name: "HYLIFE Hackathon 2025",
-				role: "開発者 & プレゼンター",
-				description: "スマート農業と食品サプライチェーン向けソリューション。",
-				target: "農家とサプライチェーンマネージャー。",
-				problem:
-					"農産物の品質追跡とサプライチェーンの透明性の非効率。",
-				learned:
-					"迅速なプロトタイピング、ピッチ準備、プレッシャー下での協働。",
-			},
-		],
-		academic: [
-			{
-				name: "OOP Lab Project 2026",
-				role: "リード開発者",
+				name: "AutoOS",
+				role: "コントリビューター",
 				description:
-					"オブジェクト指向原理を実装した Java アプリケーション。",
-				target: "CS 学生 / 教員。",
-				problem: "OOP パターンの実践的な実装が必要。",
-				learned:
-					"高度な Java 概念、デザインパターン、クリーンコード原則。",
+					"別パーティションに新しい Windows 環境を用意し、自動で移行するアプリ。",
+				work: "WinUI 3、Native AOT、パーティション管理の分野で本家プロジェクトの開発に参加しました。",
+				url: "https://github.com/tinodin/AutoOS",
+				image: img("/autoos-hero.png"),
 			},
 			{
-				name: "DII Design - CAMT Open House 2025",
-				role: "プレゼンテーション & UX デザイナー",
+				name: "SynToolkit",
+				role: "コントリビューター",
 				description:
-					"開発職を探索するためのインタラクティブなプレゼンテーション。",
-				target: "入学希望者。",
-				problem:
-					"初心者にとって異なる技術職を理解するのが複雑。",
-				learned: "ユーザー中心設計と効果的な技術コミュニケーション。",
+					"SynergyOS のコントロールパネル。設定の調整、プロファイルの保存、メンテナンスを一つのアプリで行えます。",
+				work: "C#、WinUI 3、WinGet 連携の分野で本家プロジェクトの開発に参加しました。",
+				url: "https://github.com/Synergy-Tweaks/SynToolkit",
+				image: img("/syntoolkit-hero.png"),
+			},
+			{
+				name: "SynergyOS",
+				role: "コントリビューター",
+				description:
+					"日常利用の安定性を保ちながら、ゲームや高負荷の作業向けに Windows を調整するプレイブック。",
+				work: "Windows の内部構造、性能測定、AME Wizard のプレイブックの分野で本家プロジェクトの開発に参加しました。",
+				url: "https://github.com/Synergy-Tweaks/SynergyOS",
+				image: img("/synergyos-hero.jpg"),
 			},
 		],
 		personal: [
@@ -427,82 +334,51 @@ export const professionalExperience = {
 				name: "ClassMate-AI",
 				role: "開発者",
 				description:
-					"Supabase をバックエンドにした AI 学習アシスタント。Thai LLM が回答し、Gemini embeddings で教材を検索する。",
-				target: "自分のノートから速く根拠のある答えを得たい学生。",
-				problem: "講義資料が複数ファイルに散らばり、復習と答えの検証に時間がかかる。",
-				learned:
-					"サーバー側での API キー管理、embeddings を使った RAG、Vercel へのフルスタック配信。",
+					"自分の講義資料をもとに、質問にタイ語で答える AI 学習アシスタント。",
+				work: "Gemini embeddings と Supabase による検索を開発し、API キーをサーバー側で管理。Vercel で公開しました。",
 				url: "https://github.com/WinTuner/ClassMate-AI",
+				image: "/projects/classmate-ai.webp",
 			},
 			{
 				name: "group-deploy-project",
-				role: "バックエンド & DevOps（5人チーム）",
+				role: "バックエンド / DevOps（5 人チーム）",
 				description:
-					"5 つのマイクロサービスを単一の nginx ゲートウェイの背後に置き、Next.js フロントエンドを添えたオンラインショップ。",
-				target: "クラウドデプロイの授業とチーム開発。",
-				problem: "5 つのサービスを連携させ、チームで再現性のあるリリースを行うこと。",
-				learned:
-					"サービス境界の設計、ゲートウェイ経由のルーティング、Docker Hub への CI/CD。",
+					"nginx ゲートウェイの背後に 5 つのマイクロサービスを置き、Next.js のフロントエンドを備えたオンラインショップ。",
+				work: "サービスの分割とゲートウェイのルーティングを担当し、Docker Hub にイメージを公開する CI/CD を構築しました。",
 				url: "https://github.com/WinTuner/group-deploy-project",
+				image: "/projects/group-deploy-project.webp",
 			},
 			{
-				name: "AIM4 Mod",
-				role: "クリエーター",
+				name: "aim4-mod",
+				role: "開発者",
 				description:
-					"AIM4 のための改造プロジェクト、静的コンテンツ配信に焦点。",
-				target: "Mod コミュニティ。",
-				problem: "プラットフォーム向けの軽量で更新されたコンテンツの不足。",
-				learned: "Web レイアウトの基礎とコミュニティフィードバック統合。",
+					"交差点での自動運転車の制御を再現するシミュレーター AIM4 の改良版。",
+				work: "交差点制御の研究と検証のために、Java 製の元のシミュレーターを改修しました。",
 				url: "https://github.com/WinTuner/aim4-mod",
 			},
 		],
-		openSource: [
+		competition: [
 			{
-				name: "AutoOS",
-				role: "コントリビューター",
+				name: "HYLIFE Hackathon 2025",
+				role: "開発者 / 発表者",
 				description:
-					"新しい Windows インストールへの移行を別パーティションに自動化する Native AOT WinUI 3 アプリ — ゲームと生産性向けにクリーンで高速なシステムを構築。",
-				target: "Windows パワーユーザーとゲーマー。",
-				problem: "手動の再インストールは遅く、ブロートウェアが残る。",
-				learned:
-					"WinUI 3、Native AOT 公開、パーティション管理、上流オープンソースとの協働。",
-				url: "https://github.com/tinodin/AutoOS",
-				image: img("/autoos-hero.png"),
+					"食品サプライチェーン全体で農産物の品質を追跡するスマート農業の提案。",
+				work: "試作品を開発し、発表を担当。第 3 位に入賞しました。",
+			},
+		],
+		academic: [
+			{
+				name: "OOP Lab Project 2026",
+				role: "リード開発者",
+				description: "オブジェクト指向の原則に基づいて作成した Java アプリケーション。",
+				work: "開発を主導し、デザインパターンとクリーンコードの手法を取り入れました。",
 			},
 			{
-				name: "SynToolkit",
-				role: "コントリビューター",
+				name: "DII Design（CAMT オープンハウス 2025）",
+				role: "プレゼンテーション / UX デザイナー",
 				description:
-					"SynergyOS 向けポストインストール・コントロールパネル — 微調整の適用、プロファイル保存、個人設定、メンテナンス管理を単一のモダンなインターフェースに集約。",
-				target: "SynergyOS ユーザーとパワーユーザー。",
-				problem: "インストール後の調整がスクリプトやツールに分散。",
-				learned:
-					"C#、WinUI 3 / Windows App SDK、WinGet 連携、上流オープンソースとの協働。",
-				url: "https://github.com/Synergy-Tweaks/SynToolkit",
-				image: img("/syntoolkit-hero.png"),
-			},
-			{
-				name: "SynergyOS",
-				role: "コントリビューター",
-				description:
-					"ストックWindowsをゲーマーとパワーユーザー向けの高性能システムに変えるWindows最適化プレイブック — カーネルとシステムの深層チューニングをAME Wizard経由の.apbxプレイブックとして配布し、日常利用の安定性を犠牲にしない。",
-				target: "ゲーマー、パワーユーザー、レイテンシにこだわるユーザー。",
-				problem: "ストックWindowsのブロートと遅延に対し、汎用debloatスクリプトは安定性を削って対処する。",
-				learned:
-					"Windows内部構造、パフォーマンスベンチマーク、AME Wizardプレイブック、上流オープンソースとの協働。",
-				url: "https://github.com/Synergy-Tweaks/SynergyOS",
-				image: img("/synergyos-hero.jpg"),
-			},
-			{
-				name: "ProjectPruta Contributions",
-				role: "コントリビューター",
-				description:
-					"オープンソースの自治体テンプレートの保守とバグ修正。",
-				target: "オープンソース開発者。",
-				problem: "コアテンプレートの未解決の問題。",
-				learned:
-					"Git ワークフロー、コードレビュー、コミュニティプロジェクトへの貢献。",
-				url: "https://github.com/farpinta/ProjectPruta",
+					"入学希望者にソフトウェア分野の職種を紹介するインタラクティブな展示。",
+				work: "予備知識がない人にも伝わるように、内容と流れを設計しました。",
 			},
 		],
 	},
@@ -510,143 +386,91 @@ export const professionalExperience = {
 		production: [
 			{
 				name: "Muanjai (ม่วนใจ๋)",
-				role: "联合创始人兼首席技术官 (Co-Founder & CTO)",
+				role: "联合创始人兼 CTO",
 				description:
-					"为酒店、民宿与个人提供通过 LINE OA 与网页客户端管理许可证、证书及到期提醒的 AI 合规助手。",
-				target:
-					"需要跟踪许可证与到期期限的酒店、民宿及个人。",
-				problem:
-					"许可证到期日分散在纸质文件与表格中，容易遗漏，导致罚款与合规风险。",
-				learned:
-					"基于泰语大模型（Pathumma LLM / ThaiSC）构建 RAG 文档问答，设计到期提醒、PromptPay 实时核验、加固 Webhook 可靠性（去重、回复窗口、运营告警）与安全实践（SESSION_SECRET 强校验、CORS 固定），CI 守护 240+ 测试。",
-				url: "https://line.me/R/ti/p/%40636owbhl",
+					"帮助酒店、民宿和个人管理许可证及文件到期日的 AI 助手，可通过 LINE 和网页使用。",
+				work: "基于 Pathumma LLM 和 ThaiSC 设计泰语文档问答（RAG），开发到期提醒与 PromptPay 付款核验，并搭建包含 240 多项自动化测试的 CI。",
+				url: LINE_OA,
 			},
 			{
-				name: "Municipality Web Application - Phlu Ta Luang",
-				role: "后端开发者（成员）",
-				description:
-					"用于优化市政运营与服务管理的网页应用。",
-				target: "政府工作人员与当地居民。",
-				problem: "手工文书与分散的数据管理。",
-				learned:
-					"真实的 Web 应用工作流及与市政人员协作。",
-				url: "https://github.com/farpinta/ProjectPruta",
-			},
-		],
-		competition: [
-			{
-				name: "HYLIFE Hackathon 2025",
-				role: "开发者与演示者",
-				description: "面向智慧农业与食品供应链的解决方案。",
-				target: "农民与供应链管理者。",
-				problem:
-					"农产品质量追踪与供应链透明度效率低下。",
-				learned:
-					"快速原型、路演准备与高压协作。",
-			},
-		],
-		academic: [
-			{
-				name: "OOP Lab Project 2026",
-				role: "主程",
-				description:
-					"基于 Java 实现面向对象原则的应用程序。",
-				target: "CS 学生 / 教师。",
-				problem: "需要对 OOP 模式的实践性实现。",
-				learned:
-					"高级 Java 概念、设计模式与整洁代码原则。",
-			},
-			{
-				name: "DII Design - CAMT Open House 2025",
-				role: "演示与 UX 设计师",
-				description:
-					"用于探索开发角色的互动演示。",
-				target: "潜在学生。",
-				problem:
-					"初学者难以理解不同技术角色的复杂性。",
-				learned: "以用户为中心的设计与有效的技术沟通。",
-			},
-		],
-		personal: [
-			{
-				name: "ClassMate-AI",
-				role: "开发者",
-				description:
-					"以 Supabase 为后端的 AI 学习助手，使用 Thai LLM 回答，并用 Gemini embeddings 检索自己的课程资料。",
-				target: "希望从自己的笔记中快速获得可靠答案的学生。",
-				problem: "课程资料分散在多个文件中，复习和核对答案都很慢。",
-				learned:
-					"服务端密钥管理、基于 embeddings 的 RAG，以及在 Vercel 上部署全栈应用。",
-				url: "https://github.com/WinTuner/ClassMate-AI",
-			},
-			{
-				name: "group-deploy-project",
-				role: "后端与 DevOps（5 人团队）",
-				description:
-					"拆分为 5 个微服务的在线商店，统一由 nginx 网关对外，并配有 Next.js 前端。",
-				target: "云端部署课程与团队交付。",
-				problem: "协调 5 个服务，并让团队发布流程可重复。",
-				learned: "服务边界划分、网关路由，以及推送到 Docker Hub 的 CI/CD。",
-				url: "https://github.com/WinTuner/group-deploy-project",
-			},
-			{
-				name: "AIM4 Mod",
-				role: "创作者",
-				description:
-					"面向 AIM4 的改造项目，专注于静态内容分发。",
-				target: "Mod 社区。",
-				problem: "平台缺乏轻量且更新的内容。",
-				learned: "网页布局基础与社区反馈整合。",
-				url: "https://github.com/WinTuner/aim4-mod",
+				name: "普鲁塔銮智慧城市地图",
+				role: "后端开发者",
+				description: "用于管理市政公共设施并接收居民报修的网页地图。",
+				work: "在与市政人员合作的团队中开发后端功能，并修复共享代码中的缺陷。",
+				url: PRUTA_REPO,
 			},
 		],
 		openSource: [
 			{
 				name: "AutoOS",
 				role: "贡献者",
-				description:
-					"将全新 Windows 安装自动迁移到独立分区的 Native AOT WinUI 3 应用 — 打造为游戏与生产力优化的干净高速系统。",
-				target: "Windows 高级用户与玩家。",
-				problem: "手动重装缓慢且残留臃肿软件。",
-				learned:
-					"WinUI 3、Native AOT 发布、分区管理与上游开源协作。",
+				description: "在独立分区上自动完成全新 Windows 安装与迁移的应用。",
+				work: "参与上游项目开发，涉及 WinUI 3、Native AOT 与分区管理。",
 				url: "https://github.com/tinodin/AutoOS",
 				image: img("/autoos-hero.png"),
 			},
 			{
 				name: "SynToolkit",
 				role: "贡献者",
-				description:
-					"面向 SynergyOS 的安装后控制面板 — 在单个现代化界面中应用优化、保存配置、调整个人设置并管理维护任务。",
-				target: "SynergyOS 用户与高级用户。",
-				problem: "安装后调优分散在各个脚本与工具中。",
-				learned:
-					"C#、WinUI 3 / Windows App SDK、WinGet 集成与上游开源协作。",
+				description: "SynergyOS 的控制面板，在一个应用中完成系统调整、配置保存和维护。",
+				work: "参与上游项目开发，涉及 C#、WinUI 3 与 WinGet 集成。",
 				url: "https://github.com/Synergy-Tweaks/SynToolkit",
 				image: img("/syntoolkit-hero.png"),
 			},
 			{
 				name: "SynergyOS",
 				role: "贡献者",
-				description:
-					"将原生 Windows 打造成面向玩家与高级用户的高性能系统的 Windows 优化剧本 — 内核与系统级深度调优，以 .apbx 剧本经 AME Wizard 分发，且不牺牲日常使用的稳定性。",
-				target: "玩家、高级用户与关注延迟的用户。",
-				problem: "原生 Windows 臃肿且延迟高;通用精简脚本以牺牲稳定性为代价解决问题。",
-				learned:
-					"Windows 内部机制、性能基准测试、AME Wizard 剧本与上游开源协作。",
+				description: "面向游戏和高负载使用的 Windows 调优方案，同时保持日常使用的稳定性。",
+				work: "参与上游项目开发，涉及 Windows 内部机制、性能测试与 AME Wizard playbook。",
 				url: "https://github.com/Synergy-Tweaks/SynergyOS",
 				image: img("/synergyos-hero.jpg"),
 			},
+		],
+		personal: [
 			{
-				name: "ProjectPruta Contributions",
-				role: "贡献者",
-				description:
-					"开源市政模板的维护与缺陷修复。",
-				target: "开源开发者。",
-				problem: "核心模板中未解决的问题。",
-				learned:
-					"Git 工作流、代码评审与社区项目贡献。",
-				url: "https://github.com/farpinta/ProjectPruta",
+				name: "ClassMate-AI",
+				role: "开发者",
+				description: "根据用户自己的课程资料，用泰语回答问题的 AI 学习助手。",
+				work: "使用 Gemini embeddings 和 Supabase 开发检索功能，在服务端保管 API 密钥，并部署到 Vercel。",
+				url: "https://github.com/WinTuner/ClassMate-AI",
+				image: "/projects/classmate-ai.webp",
+			},
+			{
+				name: "group-deploy-project",
+				role: "后端与 DevOps（5 人团队）",
+				description: "由 nginx 网关后的 5 个微服务组成的在线商店，前端使用 Next.js。",
+				work: "负责服务拆分和网关路由，并搭建将镜像发布到 Docker Hub 的 CI/CD。",
+				url: "https://github.com/WinTuner/group-deploy-project",
+				image: "/projects/group-deploy-project.webp",
+			},
+			{
+				name: "aim4-mod",
+				role: "开发者",
+				description: "AIM4 的改进版，用于模拟自动驾驶车辆通过路口时的调度。",
+				work: "改造原有的 Java 模拟器，用于研究和测试路口控制。",
+				url: "https://github.com/WinTuner/aim4-mod",
+			},
+		],
+		competition: [
+			{
+				name: "HYLIFE Hackathon 2025",
+				role: "开发者与演示者",
+				description: "在食品供应链中追踪农产品质量的智慧农业方案。",
+				work: "开发原型并负责路演，获得第三名。",
+			},
+		],
+		academic: [
+			{
+				name: "OOP Lab Project 2026",
+				role: "主要开发者",
+				description: "按照面向对象原则开发的 Java 应用。",
+				work: "主导开发，并应用设计模式与整洁代码实践。",
+			},
+			{
+				name: "DII Design（CAMT 开放日 2025）",
+				role: "演示与 UX 设计师",
+				description: "向有意报考的学生介绍软件行业岗位的互动展示。",
+				work: "为没有相关基础的观众设计内容与讲解顺序。",
 			},
 		],
 	},
@@ -672,13 +496,13 @@ export const selfDevelopment = {
 	th: {
 		certifications: [
 			{
-				name: "โครงการพื้นฐาน UX/UI 2025",
+				name: "UX/UI Foundation Program 2025",
 				institution: "บริษัท ที.ซี.ซี. เทคโนโลยี จำกัด",
 				image: img("/tcc-uxui.png"),
 			},
 		],
 		workshops: [
-			{ name: "สัมมนาโครงสร้างเว็บพื้นฐานยุคใหม่", institution: "Tech Community" },
+			{ name: "เวิร์กช็อปโครงสร้างพื้นฐานเว็บสมัยใหม่", institution: "Tech Community" },
 			{
 				name: "สัมมนาการพัฒนาแบบ Agile",
 				institution: "วิทยาลัยศิลปะ สื่อ และเทคโนโลยี",
@@ -724,7 +548,7 @@ export const awards = {
 		competitions: [
 			{
 				name: "HYLIFE Hackathon 2025",
-				rank: "3rd Place Winner",
+				rank: "3rd Place",
 				theme: "Smart Agriculture",
 				image: img("/hylife-hackathon.png"),
 			},
@@ -733,7 +557,7 @@ export const awards = {
 			{
 				name: "Academic Excellence Award",
 				institution: "Grade 12",
-				detail: "Highest GPA in Software Program",
+				detail: "Highest GPA in the Software Engineering Program",
 			},
 		],
 	},
@@ -741,16 +565,16 @@ export const awards = {
 		competitions: [
 			{
 				name: "HYLIFE Hackathon 2025",
-				rank: "รางวัลชนะเลิศอันดับ 3",
-				theme: "Smart Agriculture",
+				rank: "รางวัลอันดับ 3",
+				theme: "เกษตรอัจฉริยะ",
 				image: img("/hylife-hackathon.png"),
 			},
 		],
 		honors: [
 			{
 				name: "รางวัลผลการเรียนดีเด่น",
-				institution: "ม.ปลาย",
-				detail: "เกรดเฉลี่ยสูงสุดในแผนกซอฟต์แวร์",
+				institution: "มัธยมศึกษาปีที่ 6",
+				detail: "เกรดเฉลี่ยสูงสุดในแผนการเรียนวิศวกรรมซอฟต์แวร์",
 			},
 		],
 	},
@@ -767,7 +591,7 @@ export const awards = {
 			{
 				name: "学業優秀賞",
 				institution: "高校3年",
-					detail: "ソフトウェアプログラムで最高GPA",
+				detail: "ソフトウェア工学プログラムで最高 GPA",
 			},
 		],
 	},
@@ -784,7 +608,7 @@ export const awards = {
 			{
 				name: "学业优秀奖",
 				institution: "高三",
-					detail: "软件项目最高 GPA",
+				detail: "软件工程课程最高 GPA",
 			},
 		],
 	},
@@ -793,34 +617,33 @@ export const awards = {
 export const leadership = {
 	en: [
 		{
-			title: "School Representative - Japan Cultural Exchange",
+			title: "Japan Language & Cultural Exchange",
 			role: "Student Representative",
 			description:
-				"Selected as a school representative for the Language and Cultural Exchange Program at Shizuoka Seiko Academy in Shizuoka, Japan.",
+				"Selected to represent the school in a language and cultural exchange program at Shizuoka Seiko Academy in Shizuoka, Japan.",
 			softSkills: [
 				"Cross-Cultural Communication",
 				"Adaptability",
 				"Interpersonal Skills",
 			],
-			period: "April 12 - 26, 2023",
+			period: "Apr 12 – 26, 2023",
 			image: img("/IMG_0809.jpg"),
 		},
 	],
 	th: [
 		{
-			title:
-				"ตัวแทนโรงเรียน - โครงการแลกเปลี่ยนภาษาและวัฒนธรรมต่างประเทศ (ประเทศญี่ปุ่น)",
+			title: "โครงการแลกเปลี่ยนภาษาและวัฒนธรรม ประเทศญี่ปุ่น",
 			role: "ตัวแทนนักเรียน",
 			description:
-				"ได้รับการคัดเลือกเป็นตัวแทนของโรงเรียน ในโครงการส่งเสริมประสบการณ์การเรียนรู้ภาษาและวัฒนธรรมต่างประเทศ (ประเทศญี่ปุ่น) ณ Shizuoka Seiko Academy, จังหวัดชิซึโอกะ ประเทศญี่ปุ่น ระหว่างวันที่ 12 - 26 เมษายน ๒๕๖๖",
+				"ได้รับคัดเลือกเป็นตัวแทนโรงเรียนเข้าร่วมโครงการแลกเปลี่ยนภาษาและวัฒนธรรมที่ Shizuoka Seiko Academy จังหวัดชิซึโอกะ ประเทศญี่ปุ่น",
 			softSkills: ["การสื่อสารต่างวัฒนธรรม", "การปรับตัว", "มนุษยสัมพันธ์"],
-			period: "12 - 26 เมษายน 2566",
+			period: "12 – 26 เม.ย. 2023",
 			image: img("/IMG_0809.jpg"),
 		},
 	],
 	ja: [
 		{
-			title: "学校代表 - 日本文化交流",
+			title: "日本語・文化交流プログラム",
 			role: "生徒代表",
 			description:
 				"静岡県の静岡聖光学院における言語・文化交流プログラムの学校代表に選出。",
@@ -829,158 +652,154 @@ export const leadership = {
 				"適応力",
 				"対人スキル",
 			],
-			period: "2023年4月12日 - 26日",
+			period: "2023年4月12日 – 26日",
 			image: img("/IMG_0809.jpg"),
 		},
 	],
 	zh: [
 		{
-			title: "学校代表 - 日本文化交流",
+			title: "日本语言与文化交流项目",
 			role: "学生代表",
 			description:
 				"被选为学校代表参加在日本静冈县静冈圣光学院举行的语言与文化交流项目。",
 			softSkills: ["跨文化沟通", "适应能力", "人际交往"],
-			period: "2023年4月12日 - 26日",
+			period: "2023年4月12日 – 26日",
 			image: img("/IMG_0809.jpg"),
 		},
 	],
 } satisfies LeadershipMap;
 
+
 export const experiences = {
 	en: [
 		{
-			title: "American Motors (Chiang Mai) - Programmer (Intern)",
-			period: "December 2026 - March 2028",
-			badge: "Intern",
+			role: "Programmer Intern",
+			company: "American Motors, Chiang Mai",
+			period: "Dec 2026 – Mar 2028",
 			points: [
-				"16-month Programmer internship at a car dealership group headquartered in Chiang Mai.",
-				"Building a service-center booking system: customers reserve slots in LINE (LIFF), staff manage them from a web admin.",
-				"Backend is a Fastify + Prisma API on PostgreSQL, with slot availability and double-booking guards covered by tests that run against a real database.",
+				"16-month internship at a car dealership group based in Chiang Mai.",
+				"Building a service booking system: customers reserve a slot in LINE (LIFF), and staff manage bookings in a web admin.",
+				"The API uses Fastify, Prisma and PostgreSQL. Slot availability and double-booking protection are tested against a real database.",
 			],
 		},
 		{
-			title: "Muanjai (ม่วนใจ๋) - Co-Founder & Chief Technology Officer (CTO)",
-			period: "June 2025 - Present",
+			role: "Co-Founder & CTO",
+			company: "Muanjai (ม่วนใจ๋)",
+			period: "Jun 2025 – Present",
 			points: [
-				"Co-founded and engineered Muanjai, an AI-powered compliance helper bot that helps hotels, homestays, and individuals track licenses and document expiry via [LINE OA](https://line.me/R/ti/p/%40636owbhl) and a [Web Client](https://muanjai-ai.up.railway.app/chat/).",
-				"Designed the core AI architecture, integrating NECTEC's Pathumma LLM leveraging ThaiSC's supercomputing infrastructure for RAG-based document Q&A in Thai.",
-				"Built expiry reminder flows, document upload and status summaries, plus secure real-time PromptPay payment verification.",
-				"Hardened the LINE webhook pipeline: retry idempotency ledger, reply-window deadline guards, and concurrency caps so every message gets a reply inside LINE's 30s token window.",
-				"Added operator alerting that pushes critical errors (e.g. webhook error-rate spikes) to an admin LINE account, rate-limited to avoid alert floods.",
-				"Established DevOps practices including cloud deployment, CI/CD automation, and rigorous security standards for proprietary code and data protection — CI enforces lint, type checks, and 240+ tests.",
+				`Co-founded an AI assistant that helps hotels, homestays and individuals keep track of licenses and document expiry dates, on [LINE](${LINE_OA}) and the web.`,
+				"Designed the AI architecture: document Q&A in Thai (RAG) on NECTEC's Pathumma LLM and ThaiSC supercomputers.",
+				"Built expiry reminders, document upload with status summaries, and real-time PromptPay payment verification.",
+				"Made the LINE webhook dependable: repeated deliveries are ignored, replies stay within LINE's 30-second limit, and serious errors alert the admin.",
+				"Set up cloud deployment and a CI pipeline with linting, type checks and 240+ automated tests.",
 			],
 		},
 		{
-			title: "P'CAT HOUSE - Part-time Administrative Assistant",
-			period: "March 2022 - Present",
+			role: "Administrative Assistant (part-time)",
+			company: "P'CAT HOUSE",
+			period: "Mar 2022 – Present",
 			points: [
-				"Managed tenant records including personal information and utility tracking.",
-				"Recorded payment data in Excel and Google Sheets.",
-				"Organized administrative documents.",
-				"Designed notices using Canva.",
+				"Keep tenant, utility and payment records in Excel and Google Sheets.",
+				"Organize documents and design notices in Canva.",
 			],
 		},
 	],
 	th: [
 		{
-			title: "American Motors (เชียงใหม่) - Programmer (นักศึกษาฝึกงาน)",
-			period: "ธันวาคม 2569 - มีนาคม 2571",
-			badge: "ฝึกงาน",
+			role: "โปรแกรมเมอร์ฝึกงาน",
+			company: "American Motors เชียงใหม่",
+			period: "ธ.ค. 2026 – มี.ค. 2028",
 			points: [
-				"ฝึกงานตำแหน่ง Programmer ระยะเวลา 16 เดือน ที่กลุ่มตัวแทนจำหน่ายรถยนต์ในจังหวัดเชียงใหม่",
-				"พัฒนาระบบจองนัดเข้าศูนย์บริการ: ลูกค้าจองคิวผ่าน LINE (LIFF) และพนักงานจัดการนัดผ่านเว็บแอดมิน",
-				"ออกแบบ API ด้วย Fastify + Prisma บน PostgreSQL พร้อมตรรกะตรวจช่วงเวลาว่างและการกันจองซ้อน ที่มีเทสต์รันกับฐานข้อมูลจริง",
+				"ฝึกงาน 16 เดือนกับกลุ่มตัวแทนจำหน่ายรถยนต์ในเชียงใหม่",
+				"พัฒนาระบบจองคิวศูนย์บริการ ลูกค้าจองผ่าน LINE (LIFF) และพนักงานจัดการคิวผ่านเว็บแอดมิน",
+				"พัฒนา API ด้วย Fastify, Prisma และ PostgreSQL พร้อมทดสอบการเช็กคิวว่างและการป้องกันการจองซ้อนกับฐานข้อมูลจริง",
 			],
 		},
 		{
-			title:
-				"Muanjai (ม่วนใจ๋) - ผู้ร่วมก่อตั้งและประธานเจ้าหน้าที่ฝ่ายเทคโนโลยี (Co-Founder & CTO)",
-			period: "มิถุนายน 2568 - ปัจจุบัน",
+			role: "ผู้ร่วมก่อตั้งและ CTO",
+			company: "Muanjai (ม่วนใจ๋)",
+			period: "มิ.ย. 2025 – ปัจจุบัน",
 			points: [
-				"ร่วมก่อตั้งและพัฒนา Muanjai บอทช่วยดูแลด้านการปฏิบัติตามข้อกำหนด (Compliance Helper Bot) ด้วย AI สำหรับโรงแรม โฮมสเตย์ และบุคคลทั่วไป ในการติดตามใบอนุญาตและวันหมดอายุเอกสาร ผ่าน [LINE OA](https://line.me/R/ti/p/%40636owbhl) และ [Web Client](https://muanjai-ai.up.railway.app/chat/)",
-				"ออกแบบโครงสร้างระบบ AI ผสานการใช้ Pathumma LLM ของ NECTEC บนโครงสร้างพื้นฐานซูเปอร์คอมพิวเตอร์ ThaiSC สำหรับระบบถาม-ตอบเอกสาร (RAG) เป็นภาษาไทย",
-				"พัฒนาระบบแจ้งเตือนวันหมดอายุเอกสาร, ระบบอัปโหลดเอกสารและสรุปสถานะ รวมถึงระบบตรวจสอบความถูกต้องของสลิปและสแกนชำระเงินผ่าน PromptPay แบบเรียลไทม์",
-				"เสริมความน่าเชื่อถือให้ LINE Webhook: ระบบกันข้อความซ้ำ (idempotency), การควบคุมเวลาตอบกลับภายในหน้าต่าง reply token 30 วินาที และการจำกัดจำนวนงานพร้อมกัน",
-				"เพิ่มระบบแจ้งเตือนอัตโนมัติถึงผู้ดูแลเมื่อมีข้อผิดพลาดรุนแรง (เช่น อัตราข้อผิดพลาด webhook สูง) ผ่าน LINE โดยจำกัดความถี่ไม่ให้รบกวนเกินไป",
-				"จัดทำโครงสร้างพื้นฐานระบบ Cloud, ระบบตรวจสอบความผิดพลาด (Observability), วางระบบ CI/CD และรักษาความลับของซอร์สโค้ดและข้อมูลส่วนตัว — CI ตรวจ lint, type check และเทสต์ 240+ รายการ",
+				`ร่วมก่อตั้งและพัฒนาผู้ช่วย AI ที่ช่วยโรงแรม โฮมสเตย์ และบุคคลทั่วไปติดตามใบอนุญาตและวันหมดอายุเอกสาร ผ่าน [LINE](${LINE_OA}) และเว็บ`,
+				"ออกแบบสถาปัตยกรรม AI สำหรับถาม-ตอบเอกสารภาษาไทย (RAG) ด้วย Pathumma LLM ของ NECTEC บนซูเปอร์คอมพิวเตอร์ ThaiSC",
+				"พัฒนาระบบแจ้งเตือนวันหมดอายุ อัปโหลดเอกสารพร้อมสรุปสถานะ และตรวจสอบการชำระเงิน PromptPay แบบเรียลไทม์",
+				"ทำให้ LINE webhook ทำงานได้น่าเชื่อถือ ไม่ประมวลผลข้อความซ้ำ ตอบภายใน 30 วินาทีตามที่ LINE กำหนด และแจ้งผู้ดูแลเมื่อเกิดข้อผิดพลาดร้ายแรง",
+				"วางระบบคลาวด์และ CI ที่ตรวจ lint, type และเทสต์อัตโนมัติกว่า 240 รายการ",
 			],
 		},
 		{
-			title: "P'CAT HOUSE - ผู้ช่วยงานธุรการ (พาร์ตไทม์)",
-			period: "มีนาคม 2022 - ปัจจุบัน",
+			role: "ผู้ช่วยงานธุรการ (พาร์ตไทม์)",
+			company: "P'CAT HOUSE",
+			period: "มี.ค. 2022 – ปัจจุบัน",
 			points: [
-				"ดูแลข้อมูลผู้เช่าและข้อมูลการชำระเงิน",
-				"บันทึกและดูแลข้อมูลด้วย Excel และ Google Sheets",
-				"ช่วยจัดระเบียบและอัปเดตเอกสารงานธุรการ",
-				"ออกแบบประกาศและเอกสารด้วย Canva",
+				"ดูแลข้อมูลผู้เช่า ค่าสาธารณูปโภค และการชำระเงินด้วย Excel และ Google Sheets",
+				"จัดระเบียบเอกสารและออกแบบประกาศด้วย Canva",
 			],
 		},
 	],
 	ja: [
 		{
-			title: "American Motors (チェンマイ) - プログラマー（インターン）",
-			period: "2026年12月 - 2028年3月",
-			badge: "インターン",
+			role: "プログラマー（インターン）",
+			company: "American Motors（チェンマイ）",
+			period: "2026年12月 – 2028年3月",
 			points: [
-				"チェンマイを拠点とする自動車販売代理店グループで、16か月間のプログラマーインターンシップに従事。",
-				"サービス入庫予約システムを開発：顧客は LINE（LIFF）で枠を予約し、スタッフは Web 管理画面で管理。",
-				"バックエンドは Fastify + Prisma、PostgreSQL。空き枠判定と二重予約防止を実データベースに対するテストで担保。",
+				"チェンマイの自動車販売グループで 16 か月間のインターンシップ。",
+				"整備予約システムを開発。顧客は LINE（LIFF）で予約し、スタッフは Web 管理画面で予約を管理します。",
+				"API は Fastify、Prisma、PostgreSQL で構築。空き枠の判定と二重予約の防止を実際のデータベースでテストしています。",
 			],
 		},
 		{
-			title: "Muanjai (ม่วนใจ๋) - 共同創業者兼最高技術責任者 (CTO)",
-			period: "2025年6月 - 現在",
+			role: "共同創業者 / CTO",
+			company: "Muanjai (ม่วนใจ๋)",
+			period: "2025年6月 – 現在",
 			points: [
-				"Muanjai を共同創業・開発。ホテル・民泊・個人向けにライセンスや書類の期限を [LINE OA](https://line.me/R/ti/p/%40636owbhl) と [Webクライアント](https://muanjai-ai.up.railway.app/chat/) で追跡する AI コンプライアンス支援ボット。",
-				"NECTEC の Pathumma LLM と ThaiSC スーパーコンピューティング基盤を統合した RAG 文書QAの中核 AI アーキテクチャを設計。",
-				"有効期限リマインダー、書類アップロードとステータス要約、PromptPay リアルタイム決済検証を構築。",
-				"LINE Webhook パイプラインを強化：リトライ冪等性台帳、返信期限ガード、同時実行上限で LINE の 30 秒トークンウィンドウ内に必ず返信。",
-				"重大エラー（例：Webhook エラー率急増）を管理者 LINE アカウントへプッシュするオペレーターアラートを追加、レート制限で通知氾濫を防止。",
-				"クラウドデプロイ、CI/CD 自動化、厳格なセキュリティ基準を含む DevOps プラクティスを確立 — CI は lint、型チェック、240+ テストを強制。",
+				`ホテル、民泊、個人が許認可や書類の有効期限を管理するための AI アシスタントを共同で創業・開発。[LINE](${LINE_OA}) と Web で提供しています。`,
+				"NECTEC の Pathumma LLM と ThaiSC のスーパーコンピューターを用いた、タイ語の文書 Q&A（RAG）のアーキテクチャを設計。",
+				"有効期限の通知、書類のアップロードと状況の要約、PromptPay のリアルタイム支払い確認を開発。",
+				"LINE Webhook の信頼性を改善。重複した配信を無視し、LINE の 30 秒制限内に返信し、重大なエラーを管理者に通知します。",
+				"クラウド環境と、lint、型チェック、240 件以上の自動テストを行う CI を整備。",
 			],
 		},
 		{
-			title: "P'CAT HOUSE - パートタイム事務アシスタント",
-			period: "2022年3月 - 現在",
+			role: "事務アシスタント（パートタイム）",
+			company: "P'CAT HOUSE",
+			period: "2022年3月 – 現在",
 			points: [
-				"入居者の個人情報や光熱費を含むテナント記録を管理。",
-				"Excel と Google スプレッドシートで支払いデータを記録。",
-				"事務文書を整理。",
-				"Canva で通知をデザイン。",
+				"入居者、光熱費、支払いの記録を Excel と Google スプレッドシートで管理。",
+				"書類の整理と、Canva を使ったお知らせの作成。",
 			],
 		},
 	],
 	zh: [
 		{
-			title: "American Motors（清迈）- 程序员（实习生）",
-			period: "2026年12月 - 2028年3月",
-			badge: "实习",
+			role: "程序员（实习）",
+			company: "American Motors（清迈）",
+			period: "2026年12月 – 2028年3月",
 			points: [
-				"在位于清迈的汽车经销商集团开始为期 16 个月的程序员实习。",
-				"开发服务中心预约系统：客户在 LINE（LIFF）中预约时段，员工通过网页后台管理预约。",
-				"后端为 Fastify + Prisma、PostgreSQL，时段可用性与重复预约防护由针对真实数据库的测试保障。",
+				"在清迈的汽车经销商集团进行为期 16 个月的实习。",
+				"开发维修保养预约系统：客户通过 LINE（LIFF）预约时段，员工在网页后台管理预约。",
+				"API 使用 Fastify、Prisma 和 PostgreSQL，并在真实数据库上测试时段查询与防止重复预约。",
 			],
 		},
 		{
-			title: "Muanjai (ม่วนใจ๋) - 联合创始人兼首席技术官 (CTO)",
-			period: "2025年6月 - 至今",
+			role: "联合创始人兼 CTO",
+			company: "Muanjai (ม่วนใจ๋)",
+			period: "2025年6月 – 至今",
 			points: [
-				"联合创立并开发 Muanjai — 为酒店、民宿与个人通过 [LINE OA](https://line.me/R/ti/p/%40636owbhl) 与 [网页客户端](https://muanjai-ai.up.railway.app/chat/) 跟踪许可证与到期日的 AI 合规助手。",
-				"设计核心 AI 架构，集成 NECTEC Pathumma LLM 并依托 ThaiSC 超算基础设施实现泰语 RAG 文档问答。",
-				"构建到期提醒、文档上传与状态汇总，以及安全的 PromptPay 实时支付核验。",
-				"加固 LINE Webhook 链路：重试幂等台账、回复窗口截止保护与并发上限，确保在 LINE 30 秒令牌窗口内必达回复。",
-				"新增运营告警，将严重错误（如 Webhook 错误率激增）推送至管理员 LINE 账号，并限流避免告警风暴。",
-				"建立包含云部署、CI/CD 自动化与严格安全标准的 DevOps 实践 — CI 强制 lint、类型检查与 240+ 测试。",
+				`联合创办并开发 AI 助手，帮助酒店、民宿和个人管理许可证及文件到期日，可通过 [LINE](${LINE_OA}) 和网页使用。`,
+				"设计 AI 架构：使用 NECTEC 的 Pathumma LLM 和 ThaiSC 超级计算机实现泰语文档问答（RAG）。",
+				"开发到期提醒、文件上传与状态汇总，以及 PromptPay 实时付款核验。",
+				"提升 LINE Webhook 的可靠性：忽略重复推送，在 LINE 规定的 30 秒内回复，并在发生严重错误时通知管理员。",
+				"搭建云端部署和 CI，包含 lint、类型检查和 240 多项自动化测试。",
 			],
 		},
 		{
-			title: "P'CAT HOUSE - 兼职行政助理",
-			period: "2022年3月 - 至今",
+			role: "行政助理（兼职）",
+			company: "P'CAT HOUSE",
+			period: "2022年3月 – 至今",
 			points: [
-				"管理租客记录，包括个人信息与水电费跟踪。",
-				"在 Excel 与 Google Sheets 中记录付款数据。",
-				"整理行政文档。",
-				"使用 Canva 设计通知。",
+				"使用 Excel 和 Google Sheets 管理租客、水电费和付款记录。",
+				"整理文件，并使用 Canva 设计通知。",
 			],
 		},
 	],
@@ -988,143 +807,95 @@ export const experiences = {
 
 export const copy = {
 	en: {
-		pageLabel: "Resume / CV — CAMT DII, CMU · Sec 1",
+		pageLabel: "Resume",
 		name: "Thanatphong Tarin",
 		intro:
-			"Year-2 DII student at CAMT, Chiang Mai University (GPA 3.40; high-school Software Program 3.97) and Co-Founder & CTO of Muanjai. Building Thai RAG systems on Pathumma LLM + ThaiSC, LINE OA compliance bots with PromptPay verification, and full-stack web platforms — from OOP/Java foundations to production DevOps (240+ tests).",
-		sectionProf: "Professional Experience",
-		sectionSelf: "Self-Development",
-		headingSelf: "Certifications & workshops",
-		sectionAwards: "Awards & Achievements",
-		sectionLead: "Leadership & Volunteer",
+			"Co-Founder & CTO of Muanjai and second-year Digital Industry Integration student at Chiang Mai University. I build Thai-language AI systems, LINE services and full-stack web applications.",
+		sectionWork: "Work Experience",
 		sectionEd: "Education",
-		roleLabel: "Role",
-		targetLabel: "Target / Audience",
-		problemLabel: "Problem Solved",
-		learnedLabel: "Lessons Learned",
-		certLabel: "Certifications",
-		workshopLabel: "Workshops & Seminars",
-		compLabel: "Competitions",
-		honorLabel: "Honors & Awards",
-		skillLabel: "Soft Skills",
+		sectionProjects: "Projects",
+		sectionAwards: "Awards",
+		sectionCerts: "Certifications & Workshops",
+		sectionLead: "Leadership",
 		gpaLabel: "GPA",
-		headingExp: "Working Experiments",
-		headingAwards: "Achievements",
-		headingLead: "Soft Skills & Impact",
-		expandHint: "Click to expand",
-		expandLabel: "Expand",
+		printLabel: "Print / Save PDF",
 		expandImage: "Expand image",
+		closeImage: "Close image",
 		categories: {
-			production: "Production",
+			production: "Client & production work",
+			openSource: "Open source",
+			personal: "Personal projects",
 			competition: "Competition",
-			academic: "Academic",
-			personal: "Personal",
-			openSource: "Open Source",
+			academic: "University",
 		},
 	},
 	th: {
-		pageLabel: "เรซูเม่ / ประวัติย่อ — CAMT DII มช. Sec 1",
+		pageLabel: "เรซูเม่",
 		name: "ธณัฐพงค์ ทะรินทร์",
 		intro:
-			"นักศึกษาชั้นปีที่ 2 สาขาการบูรณาการอุตสาหกรรมดิจิทัล (DII) วิทยาลัยศิลปะ สื่อ และเทคโนโลยี มหาวิทยาลัยเชียงใหม่ (GPA 3.40; มัธยมแผนวิศวกรรมซอฟต์แวร์ 3.97) และผู้ร่วมก่อตั้ง & CTO ของ Muanjai — พัฒนาระบบ RAG ภาษาไทยบน Pathumma LLM/ThaiSC, บอท LINE OA ด้าน compliance พร้อมตรวจ PromptPay และเว็บ Full-Stack ตั้งแต่ฐาน OOP/Java สู่ Production DevOps (เทสต์ 240+)",
-		sectionProf: "ประสบการณ์ระดับมืออาชีพ",
-		sectionSelf: "การพัฒนาตนเอง",
-		headingSelf: "ประกาศนียบัตรและเวิร์กช็อป",
-		sectionAwards: "รางวัลและความสำเร็จ",
-		sectionLead: "ความเป็นผู้นำและงานอาสา",
+			"ผู้ร่วมก่อตั้งและ CTO ของ Muanjai และนักศึกษาชั้นปีที่ 2 สาขาการบูรณาการอุตสาหกรรมดิจิทัล มหาวิทยาลัยเชียงใหม่ พัฒนาระบบ AI ภาษาไทย บริการบน LINE และเว็บแอปพลิเคชันแบบครบวงจร",
+		sectionWork: "ประสบการณ์ทำงาน",
 		sectionEd: "การศึกษา",
-		roleLabel: "บทบาทของคุณ",
-		targetLabel: "กลุ่มเป้าหมาย",
-		problemLabel: "ปัญหาที่แก้ไข",
-		learnedLabel: "สิ่งที่คุณได้เรียนรู้",
-		certLabel: "ใบประกาศนียบัตร",
-		workshopLabel: "การอบรมและสัมมนา",
-		compLabel: "การแข่งขัน",
-		honorLabel: "รางวัลเกียรติยศ",
-		skillLabel: "ทักษะด้านอารมณ์และสังคม (Soft Skills)",
+		sectionProjects: "โปรเจกต์",
+		sectionAwards: "รางวัล",
+		sectionCerts: "ใบรับรองและการอบรม",
+		sectionLead: "กิจกรรมและความเป็นผู้นำ",
 		gpaLabel: "เกรดเฉลี่ย",
-		headingExp: "ผลงานที่กำลังทำ",
-		headingAwards: "ความสำเร็จ",
-		headingLead: "ทักษะอ่อนและผลลัพธ์",
-		expandHint: "คลิกเพื่อขยาย",
-		expandLabel: "ขยาย",
+		printLabel: "พิมพ์ / บันทึก PDF",
 		expandImage: "ขยายรูปภาพ",
+		closeImage: "ปิดรูปภาพ",
 		categories: {
-			production: "โปรเจกต์เชิงพาณิชย์",
-			competition: "โปรเจกต์การแข่งขัน",
-			academic: "โปรเจกต์วิชาการ",
+			production: "งานที่ใช้จริงและงานลูกค้า",
+			openSource: "โอเพนซอร์ส",
 			personal: "โปรเจกต์ส่วนตัว",
-			openSource: "โอเพนซอร์ส / ผลงานร่วม",
+			competition: "งานแข่งขัน",
+			academic: "งานในมหาวิทยาลัย",
 		},
 	},
 	ja: {
-		pageLabel: "履歴書 / CV — CAMT DII, CMU · Sec 1",
+		pageLabel: "履歴書",
 		name: "Thanatphong Tarin",
 		intro:
-			"CAMT チェンマイ大学 DII 2年（GPA 3.40；高校ソフトウェア学科 3.97）、Muanjai 共同創業者兼CTO。Pathumma LLM + ThaiSC によるタイ語 RAG、PromptPay 検証付き LINE OA コンプライアンスボット、フルスタックWeb — OOP/Java 基礎から本番 DevOps（240+ テスト）まで。",
-		sectionProf: "職務経験",
-		sectionSelf: "自己研鑽",
-		headingSelf: "認定資格とワークショップ",
-		sectionAwards: "受賞・成果",
-		sectionLead: "リーダーシップ・ボランティア",
+			"Muanjai の共同創業者兼 CTO。チェンマイ大学デジタル産業統合専攻 2 年。タイ語の AI システム、LINE サービス、フルスタック Web アプリケーションを開発しています。",
+		sectionWork: "職務経験",
 		sectionEd: "学歴",
-		roleLabel: "役割",
-		targetLabel: "対象 / オーディエンス",
-		problemLabel: "解決した課題",
-		learnedLabel: "学んだこと",
-		certLabel: "認定",
-		workshopLabel: "ワークショップ・セミナー",
-		compLabel: "コンペティション",
-		honorLabel: "表彰",
-		skillLabel: "ソフトスキル",
+		sectionProjects: "プロジェクト",
+		sectionAwards: "受賞歴",
+		sectionCerts: "資格・研修",
+		sectionLead: "課外活動",
 		gpaLabel: "GPA",
-		headingExp: "進行中のプロジェクト",
-		headingAwards: "実績",
-		headingLead: "ソフトスキルと成果",
-		expandHint: "クリックで拡大",
-		expandLabel: "拡大",
+		printLabel: "印刷 / PDF 保存",
 		expandImage: "画像を拡大",
+		closeImage: "画像を閉じる",
 		categories: {
-			production: "プロダクション",
-			competition: "コンペティション",
-			academic: "アカデミック",
-			personal: "パーソナル",
+			production: "実運用・受託",
 			openSource: "オープンソース",
+			personal: "個人開発",
+			competition: "コンテスト",
+			academic: "大学",
 		},
 	},
 	zh: {
-		pageLabel: "简历 / CV — CAMT DII, CMU · Sec 1",
+		pageLabel: "简历",
 		name: "Thanatphong Tarin",
 		intro:
-			"清迈大学 CAMT DII 大二学生（GPA 3.40；高中软件工程 3.97），Muanjai 联合创始人兼CTO。基于 Pathumma LLM + ThaiSC 构建泰语 RAG，LINE OA 合规机器人含 PromptPay 核验，以及全栈网页平台 — 从 OOP/Java 基础到生产级 DevOps（240+ 测试）。",
-		sectionProf: "专业经历",
-		sectionSelf: "自我提升",
-		headingSelf: "认证与工作坊",
-		sectionAwards: "奖项与成就",
-		sectionLead: "领导力与志愿",
+			"Muanjai 联合创始人兼 CTO，清迈大学数字产业整合专业二年级学生。开发泰语 AI 系统、LINE 服务和全栈 Web 应用。",
+		sectionWork: "工作经历",
 		sectionEd: "教育背景",
-		roleLabel: "角色",
-		targetLabel: "目标 / 受众",
-		problemLabel: "解决的问题",
-		learnedLabel: "收获",
-		certLabel: "证书",
-		workshopLabel: "研讨会",
-		compLabel: "竞赛",
-		honorLabel: "荣誉奖项",
-		skillLabel: "软技能",
+		sectionProjects: "项目",
+		sectionAwards: "奖项",
+		sectionCerts: "证书与培训",
+		sectionLead: "领导与活动经历",
 		gpaLabel: "GPA",
-		headingExp: "正在进行的项目",
-		headingAwards: "成就",
-		headingLead: "软技能与影响",
-		expandHint: "点击放大",
-		expandLabel: "放大",
+		printLabel: "打印 / 保存 PDF",
 		expandImage: "放大图片",
+		closeImage: "关闭图片",
 		categories: {
-			production: "生产项目",
-			competition: "竞赛项目",
-			academic: "学术项目",
+			production: "实际应用与客户项目",
+			openSource: "开源",
 			personal: "个人项目",
-			openSource: "开源贡献",
+			competition: "竞赛",
+			academic: "大学",
 		},
 	},
 } satisfies CVCopyMap;

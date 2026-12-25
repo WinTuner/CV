@@ -21,14 +21,6 @@ export function isSupportedLanguage(value: unknown): value is SupportedLanguageC
 	return typeof value === "string" && (LANGUAGE_CODES as string[]).includes(value);
 }
 
-export function pickTranslation<T>(map: Partial<Record<SupportedLanguageCode, T>>, lang: SupportedLanguageCode): T {
-	if (map[lang] !== undefined) return map[lang] as T;
-	if (map.en !== undefined) return map.en as T;
-	const first = Object.values(map)[0];
-	if (first !== undefined) return first as T;
-	throw new Error("pickTranslation: empty map");
-}
-
 /** Cookie that stores the visitor's language. Read by the proxy and the provider. */
 export const LANGUAGE_COOKIE = "site-language";
 

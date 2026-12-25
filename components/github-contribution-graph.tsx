@@ -43,40 +43,36 @@ export function GithubContributionGraph({
 
 	const t = {
 		en: {
-			kicker: "GitHub",
-			title: "Contribution Activity",
-			desc: "My last 365 days of building, experimenting and shipping — straight from the contribution calendar.",
+			title: "GitHub activity",
+			desc: "My contributions over the last 12 months.",
 			total: "contributions in the last year",
 			less: "Less",
 			more: "More",
-			live: "live",
+			live: "From GitHub",
 		},
 		th: {
-			kicker: "GitHub",
-			title: "กิจกรรมการคอมมิต",
-			desc: "365 วันที่ผ่านมาของการสร้างสรรค์ ทดลอง และปล่อยผลงาน — ตรงจากปฏิทินการคอมมิต",
-			total: "คอมมิตในรอบปีที่ผ่านมา",
+			title: "กิจกรรมบน GitHub",
+			desc: "จำนวน contribution ในช่วง 12 เดือนที่ผ่านมา",
+			total: "contributions ในรอบปีที่ผ่านมา",
 			less: "น้อย",
 			more: "มาก",
-			live: "สด",
+			live: "ข้อมูลจาก GitHub",
 		},
-	ja: {
-			kicker: "GitHub",
-			title: "Contribution Activity",
-			desc: "My last 365 days of building, experimenting and shipping — straight from the contribution calendar.",
-			total: "contributions in the last year",
-			less: "Less",
-			more: "More",
-			live: "live",
+		ja: {
+			title: "GitHub の活動",
+			desc: "過去 12 か月間のコントリビューション数です。",
+			total: "件のコントリビューション（過去 1 年）",
+			less: "少",
+			more: "多",
+			live: "GitHub のデータ",
 		},
-	zh: {
-			kicker: "GitHub",
-			title: "Contribution Activity",
-			desc: "My last 365 days of building, experimenting and shipping — straight from the contribution calendar.",
-			total: "contributions in the last year",
-			less: "Less",
-			more: "More",
-			live: "live",
+		zh: {
+			title: "GitHub 活动",
+			desc: "过去 12 个月的贡献数量。",
+			total: "次贡献（过去一年）",
+			less: "少",
+			more: "多",
+			live: "数据来自 GitHub",
 		},
 	}[language];
 
@@ -104,15 +100,10 @@ export function GithubContributionGraph({
 	}, [contributions]);
 
 	return (
-		<section className="px-4 sm:px-6 py-20 sm:py-28 border-t border-border content-visibility-auto">
+		<section className="px-4 sm:px-6 py-20 sm:py-24 border-t border-border content-visibility-auto">
 			<div ref={sectionRef} className="mx-auto max-w-7xl">
-				<div className={cn("mb-12 sm:mb-16 space-y-4")}>
-					<p className="section-kicker">
-						{t.kicker}
-					</p>
-					<h2 className="font-serif text-3xl sm:text-4xl font-normal tracking-tight">
-						{t.title}
-					</h2>
+				<div className="mb-10 space-y-3">
+					<h2 className="font-serif text-3xl sm:text-4xl">{t.title}</h2>
 					<p className="max-w-2xl text-base sm:text-lg text-muted-foreground leading-relaxed">
 						{t.desc}
 					</p>
@@ -125,7 +116,7 @@ export function GithubContributionGraph({
 					)}
 				>
 					<div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-						<p className="font-mono text-xs text-muted-foreground">
+						<p className="text-sm text-muted-foreground">
 							<span className="tabular text-4xl text-foreground">
 								{contributions.total.toLocaleString()}
 							</span>{" "}
@@ -133,7 +124,7 @@ export function GithubContributionGraph({
 						</p>
 						<div className="flex flex-wrap items-center gap-3">
 							<LivePill updatedAt={updatedAt} isLive={isLive} label={t.live} language={language} />
-							<div className="flex items-center gap-2 font-mono text-[10px] text-muted-foreground">
+							<div className="flex items-center gap-2 text-xs text-muted-foreground">
 								<span>{t.less}</span>
 								{LEVEL_CLASSES.map((cls, index) => (
 									<span key={index} className={cn("h-[11px] w-[11px] rounded-[3px]", cls)} />
@@ -143,71 +134,65 @@ export function GithubContributionGraph({
 						</div>
 					</div>
 
-					{weeks.length === 0 ? (
-						<p className="py-12 text-center font-mono text-xs text-muted-foreground">
-							{language === "th" ? "ยังไม่มีข้อมูล" : language === "ja" ? "データがありません" : language === "zh" ? "暂无数据" : "No contribution data yet"}
-						</p>
-					) : (
-						<div className="overflow-x-auto pb-2 scrollbar-hide">
-							<div className="inline-block min-w-full">
-								{/* Month labels */}
-								<div className="mb-1 flex gap-[3px] pl-[30px] font-mono text-[8px] sm:text-[9px] text-muted-foreground">
-									{monthRow.map((entry, index) =>
-										entry.kind === "label" ? (
-											<span key={index} className="w-[13px] sm:w-[15px] overflow-visible whitespace-nowrap">
-												{entry.label}
+					<div className="overflow-x-auto pb-2 scrollbar-hide">
+						<div className="inline-block min-w-full">
+							{/* Month labels */}
+							<div className="mb-1 flex gap-[3px] pl-[30px] font-mono text-[8px] sm:text-[9px] text-muted-foreground">
+								{monthRow.map((entry, index) =>
+									entry.kind === "label" ? (
+										<span key={index} className="w-[13px] sm:w-[15px] overflow-visible whitespace-nowrap">
+											{entry.label}
+										</span>
+									) : (
+										<span key={index} className="w-[13px] sm:w-[15px]" />
+									),
+								)}
+							</div>
+
+							<div className="flex">
+								{/* Weekday labels */}
+								<div className="mr-1 flex w-[28px] flex-col gap-[3px] font-mono text-[9px] leading-none text-muted-foreground pt-[3px]">
+									{Array.from({ length: 7 }, (_, row) => {
+										const label = WEEKDAY_ROWS.find((w) => w.row === row)?.label;
+										return (
+											<span key={row} className="flex h-[11px] items-center">
+												{label ?? ""}
 											</span>
-										) : (
-											<span key={index} className="w-[13px] sm:w-[15px]" />
-										),
-									)}
+										);
+									})}
 								</div>
 
-								<div className="flex">
-									{/* Weekday labels */}
-									<div className="mr-1 flex w-[28px] flex-col gap-[3px] font-mono text-[9px] leading-none text-muted-foreground pt-[3px]">
-										{Array.from({ length: 7 }, (_, row) => {
-											const label = WEEKDAY_ROWS.find((w) => w.row === row)?.label;
-											return (
-												<span key={row} className="flex h-[11px] items-center">
-													{label ?? ""}
-												</span>
-											);
-										})}
-									</div>
-
-									{/* The calendar */}
-									<div className="flex gap-[3px]">
-										{weeks.map((week, weekIndex) => (
-											<div key={weekIndex} className="flex flex-col gap-[3px]">
-												{Array.from({ length: 7 }, (_, dayIndex) => {
-													const day = week.days[dayIndex];
-													if (!day) {
-														return (
-															<span
-																key={dayIndex}
-																className="h-[11px] w-[13px] sm:h-[13px] sm:w-[15px]"
-															/>
-														);
-													}
+								{/* The calendar */}
+								<div className="flex gap-[3px]">
+									{weeks.map((week, weekIndex) => (
+										<div key={weekIndex} className="flex flex-col gap-[3px]">
+											{Array.from({ length: 7 }, (_, dayIndex) => {
+												const day = week.days[dayIndex];
+												if (!day) {
 													return (
 														<span
 															key={dayIndex}
-															title={`${day.date}: ${day.count} contributions`}
-															className={cn(
-																"h-[11px] w-[13px] rounded-[2px] sm:h-[13px] sm:w-[15px]",
-																LEVEL_CLASSES[day.level],
-															)}
+															className="h-[11px] w-[13px] sm:h-[13px] sm:w-[15px]"
 														/>
 													);
-												})}
-											</div>
-										))}
-									</div>
+												}
+												return (
+													<span
+														key={dayIndex}
+														title={`${day.date}: ${day.count} contributions`}
+														className={cn(
+															"h-[11px] w-[13px] rounded-[2px] sm:h-[13px] sm:w-[15px]",
+															LEVEL_CLASSES[day.level],
+														)}
+													/>
+												);
+											})}
+										</div>
+									))}
 								</div>
 							</div>
 						</div>
-					)}
+					</div>
 				</div>
 			</div>
 		</section>

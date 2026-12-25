@@ -101,12 +101,11 @@
 
 @theme inline {
   --font-sans: var(--font-plex-thai), "IBM Plex Sans Thai", system-ui, sans-serif;
-  --font-mono: var(--font-plex-mono), "IBM Plex Mono", ui-monospace, monospace;
-  /* 8-bit display face for Latin, a sturdy Thai sans behind it. */
-  --font-serif: var(--font-press-start), var(--font-pixel-thai), var(--font-plex-thai), "IBM Plex Sans Thai", monospace;
-  --font-display: var(--font-press-start), var(--font-pixel-thai), var(--font-plex-thai), "IBM Plex Sans Thai", monospace;
-  --font-serif-accent: var(--font-press-start), var(--font-pixel-thai), var(--font-plex-thai), monospace;
-  --font-pixel: var(--font-vt323), var(--font-plex-mono), monospace;
+  --font-mono: var(--font-plex-mono), "IBM Plex Mono", var(--font-plex-thai), ui-monospace, monospace;
+  /* 8-bit face, kept for the logo and the hero statement. */
+  --font-display: var(--font-press-start), var(--font-plex-thai), "IBM Plex Sans Thai", monospace;
+  /* Every other heading: the body face, set heavier in .font-serif below. */
+  --font-serif: var(--font-plex-thai), "IBM Plex Sans Thai", system-ui, sans-serif;
   --color-line: var(--line);
   --color-line-strong: var(--line-strong);
   --color-ink-strong: var(--ink-strong);
@@ -170,7 +169,7 @@
     scroll-padding-top: 5.5rem;
   }
   body {
-    @apply bg-background text-foreground;
+    @apply relative bg-background text-foreground;
     /* Clip instead of hidden so sticky/fixed positioning and scrolling stay intact,
        while decorative glows (hero, intro icons) can't cause a horizontal scrollbar on mobile. */
     overflow-x: clip;
@@ -451,11 +450,14 @@ html.no-js main .opacity-0 {
 }
 
 .hud-label {
-  font-family: var(--font-plex-mono), "IBM Plex Mono", monospace;
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: 0.04em;
+  font-size: 14px;
   white-space: nowrap;
+}
+
+.font-serif {
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
 }
 
 .font-display {
@@ -487,11 +489,8 @@ html.no-js main .opacity-0 {
   height: 2.875rem;
   padding: 0 1.15rem;
   border-radius: 0;
-  font-family: var(--font-plex-mono), "IBM Plex Mono", monospace;
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
   white-space: nowrap;
   background: var(--invert-bg);
   color: var(--invert-fg);
@@ -519,11 +518,8 @@ html.no-js main .opacity-0 {
   height: 2.875rem;
   padding: 0 1.15rem;
   border-radius: 0;
-  font-family: var(--font-plex-mono), "IBM Plex Mono", monospace;
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
   white-space: nowrap;
   border: 2px solid var(--border);
   background: var(--background);
@@ -586,31 +582,29 @@ html.no-js main .opacity-0 {
   .soul { animation: none; }
 }
 
-/* Thai pixel headings need vertical room for stacked marks. ThaiThai's hairlines
-   also vanish and its marks collide under ~48px, so Thai display text uses the
-   body face; only the hero statement keeps the pixel face. */
-:where([lang="th"]) .font-serif,
-:where([lang="th"]) .font-display,
-:where([lang="th"]) .serif-accent {
-  font-family: var(--font-press-start), var(--font-plex-thai), ui-sans-serif, system-ui, sans-serif !important;
-  line-height: 1.4 !important;
-  letter-spacing: 0 !important;
+/* Thai needs vertical room for stacked marks. */
+:where([lang="th"]) .font-serif {
+  line-height: 1.4;
+  letter-spacing: 0;
+}
+
+/* The 8-bit face only has Latin letters, so other languages set the whole hero
+   statement in the body face instead of mixing two styles in one line. */
+#hero .font-display:not(:lang(en)) {
+  font-family: var(--font-plex-thai), system-ui, sans-serif;
+  font-size: clamp(2rem, 3.6vw, 3rem);
   font-weight: 600;
+  line-height: 1.35;
+}
+#hero .serif-accent:not(:lang(en)) {
+  font-family: inherit;
+  font-weight: inherit;
 }
 
-:where([lang="th"]) #hero .font-display,
-:where([lang="th"]) #hero .font-serif,
-:where([lang="th"]) #hero .serif-accent {
-  font-family: var(--font-press-start), var(--font-pixel-thai), var(--font-plex-thai), ui-sans-serif, sans-serif !important;
-  line-height: 1.5 !important;
-  font-weight: 400;
-}
-
-/* Numerals: tall, thin, counters. */
+/* Large numerals. */
 .tabular {
-  font-family: var(--font-vt323), var(--font-plex-mono), monospace;
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
-  letter-spacing: 0.02em;
 }
 
 /* ─── Winter: square flakes drifting over every page ─── */
@@ -716,9 +710,10 @@ html.no-js main .opacity-0 {
 }
 
 /* ─── Christmas decoration (Nov 1 – Jan 6): pixel tree and sleigh ─── */
-/* Sits with the snowfield, behind the page content. */
+/* Fills the page rather than the screen: the sleigh crosses the empty strip under
+   the header and the tree stands beside the footer, so neither covers any text. */
 .christmas {
-  position: fixed;
+  position: absolute;
   inset: 0;
   z-index: 0;
   overflow: hidden;
@@ -727,20 +722,23 @@ html.no-js main .opacity-0 {
 
 .christmas-tree {
   position: absolute;
-  right: 0.5rem;
+  right: 4rem;
   bottom: 0;
-  width: clamp(100px, 15vw, 225px);
-}
-
-/* Phones: the tree sits behind text, so dim it. Wider: clear the back-to-top button. */
-@media (max-width: 639px) {
-  .christmas-tree {
-    opacity: 0.5;
-  }
+  width: 72px;
 }
 @media (min-width: 640px) {
   .christmas-tree {
     right: 5rem;
+    width: 112px;
+  }
+}
+
+/* Wide screens have an empty margin beside the content, so the tree can stay in view. */
+@media (min-width: 1760px) {
+  .christmas-tree {
+    position: fixed;
+    right: 4.75rem;
+    width: 150px;
   }
 }
 
@@ -915,10 +913,18 @@ main :where(.bg-card, [class*="bg-card/"]) {
   }
 
   section {
-    page-break-inside: avoid !important;
     margin-bottom: 2rem !important;
-    /* The screen hero uses `min-h-[50vh]`, which leaves a half-page gap in print. */
-    min-height: 0 !important;
+  }
+
+  /* On paper the section title goes above its content, using the full width.
+     Beside it, the title would have to stay on one page with the whole section. */
+  section.grid {
+    display: block !important;
+  }
+
+  /* Keep one entry together. A whole section can be longer than a page. */
+  article {
+    page-break-inside: avoid !important;
   }
 
   h1,
@@ -958,7 +964,7 @@ main :where(.bg-card, [class*="bg-card/"]) {
   .cursor-zoom-in {
     display: block !important;
     height: auto !important;
-    max-height: 55mm !important;
+    max-height: 34mm !important;
     overflow: hidden !important;
     border: 1px solid #cbd5e1 !important;
     border-radius: 4px !important;
@@ -969,7 +975,7 @@ main :where(.bg-card, [class*="bg-card/"]) {
     display: block !important;
     width: 100% !important;
     height: auto !important;
-    max-height: 55mm !important;
+    max-height: 34mm !important;
     object-fit: cover !important;
     filter: none !important;
   }

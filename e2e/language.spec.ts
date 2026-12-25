@@ -10,12 +10,12 @@ test.describe("language routing", () => {
 
 		// URL carries the /th prefix and Thai copy renders on screen.
 		await expect(page).toHaveURL(/\/th$/);
-		await expect(page.getByText("มาสร้างอะไร").first()).toBeVisible();
+		await expect(page.getByText("พัฒนาระบบ AI").first()).toBeVisible();
 
 		// Choice survives a reload (URL prefix + cookie).
 		await page.reload();
 		await expect(page).toHaveURL(/\/th$/);
-		await expect(page.getByText("มาสร้างอะไร").first()).toBeVisible();
+		await expect(page.getByText("พัฒนาระบบ AI").first()).toBeVisible();
 	});
 
 	test("redirects an unprefixed path to a language prefix", async ({ page }) => {
@@ -26,7 +26,7 @@ test.describe("language routing", () => {
 	test("renders the language of a prefixed deep link", async ({ page }) => {
 		await page.goto("/th/introduction");
 		await expect(
-			page.getByText("เรซูเม่ / ประวัติย่อ", { exact: false }).first(),
+			page.getByRole("heading", { name: "ประสบการณ์ทำงาน" }),
 		).toBeVisible();
 	});
 });

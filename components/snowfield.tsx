@@ -11,7 +11,7 @@ const FLAKES = Array.from({ length: 28 }, (_, index) => {
 
 export function Snowfield() {
 	return (
-		<div className="snowfield" aria-hidden="true">
+		<div className="snowfield print:hidden" aria-hidden="true">
 			{FLAKES.map((flake, index) => (
 				<span
 					key={index}

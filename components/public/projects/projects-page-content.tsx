@@ -9,12 +9,10 @@ import { LivePill } from "@/components/live-pill"
 import { ProjectRow } from "@/components/project-row"
 import type { Project } from "@/lib/github"
 
-const filters = ["all", "shipped", "in-progress", "archived"]
+const filters = ["all", "in-progress", "shipped", "archived"]
 
 const sortOptions = ["recent", "stars", "forks", "name", "year"] as const
 export type SortKey = (typeof sortOptions)[number]
-
-const TAG_FILTER_LABEL = { en: "filters", th: "ตัวกรอง", ja: "フィルター", zh: "筛选" } as const
 
 function sortProjects(projects: Project[], sortBy: SortKey): Project[] {
   const sorted = [...projects]
@@ -40,119 +38,68 @@ function sortProjects(projects: Project[], sortBy: SortKey): Project[] {
 
 const t = {
   en: {
-    kicker: "Selected Work",
-    title: "Open Source Projects",
-    desc:
-      "A collection of tools, experiments, and contributions to the open source community. Built with passion, maintained with care.",
-    search: "Search projects...",
-    featured: "Featured",
+    title: "Projects",
+    desc: "My own projects, coursework, and the open-source projects I contribute to. Updated from GitHub.",
+    search: "Search projects",
     fork: "Fork",
-    source: "source",
-    live: "live",
-    liveBadge: "live",
-    noResults: "No projects found matching your criteria.",
-    sortLabel: "sort by",
-    clearFilters: "clear filters",
+    source: "Source code",
+    live: "Website",
+    liveBadge: "From GitHub",
+    noResults: "No projects match these filters.",
+    sortLabel: "Sort by",
+    clearFilters: "Clear filters",
+    tags: "Filter by technology",
     count: (n: number) => `${n} project${n === 1 ? "" : "s"}`,
-    filters: {
-      all: "all",
-      shipped: "shipped",
-      "in-progress": "in-progress",
-      archived: "archived",
-    },
-    sort: {
-      recent: "recent",
-      stars: "stars",
-      forks: "forks",
-      name: "name",
-      year: "year",
-    },
+    filters: { all: "All", "in-progress": "Recently updated", shipped: "Earlier", archived: "Archived" },
+    sort: { recent: "Recent", stars: "Stars", forks: "Forks", name: "Name", year: "Year" },
   },
   th: {
-    kicker: "ผลงานที่คัดสรร",
-    title: "โปรเจกต์โอเพนซอร์ส",
-    desc: "รวมเครื่องมือ งานทดลอง และผลงานที่แบ่งปันให้ชุมชนโอเพนซอร์ส สร้างด้วยความตั้งใจ ดูแลต่อเนื่อง",
-    search: "ค้นหาโปรเจกต์...",
-    featured: "แนะนำ",
-    fork: "ฟอร์ก",
+    title: "โปรเจกต์",
+    desc: "ผลงานส่วนตัว งานในมหาวิทยาลัย และโปรเจกต์โอเพนซอร์สที่ร่วมพัฒนา อัปเดตจาก GitHub",
+    search: "ค้นหาโปรเจกต์",
+    fork: "Fork",
     source: "ซอร์สโค้ด",
     live: "เว็บไซต์",
-    liveBadge: "สด",
-    noResults: "ไม่พบโปรเจกต์ที่ตรงกับเงื่อนไขที่เลือก",
+    liveBadge: "ข้อมูลจาก GitHub",
+    noResults: "ไม่พบโปรเจกต์ที่ตรงกับตัวกรอง",
     sortLabel: "เรียงตาม",
     clearFilters: "ล้างตัวกรอง",
+    tags: "กรองตามเทคโนโลยี",
     count: (n: number) => `${n} โปรเจกต์`,
-    filters: {
-      all: "ทั้งหมด",
-      shipped: "เผยแพร่แล้ว",
-      "in-progress": "กำลังพัฒนา",
-      archived: "เก็บถาวร",
-    },
-    sort: {
-      recent: "ล่าสุด",
-      stars: "ดาว",
-      forks: "ฟอร์ก",
-      name: "ชื่อ",
-      year: "ปี",
-    },
+    filters: { all: "ทั้งหมด", "in-progress": "อัปเดตเร็ว ๆ นี้", shipped: "ก่อนหน้านี้", archived: "เก็บถาวร" },
+    sort: { recent: "ล่าสุด", stars: "ดาว", forks: "Fork", name: "ชื่อ", year: "ปี" },
   },
-	ja: {
-    kicker: "Selected Work",
-    title: "Open Source Projects",
-    desc:
-      "A collection of tools, experiments, and contributions to the open source community. Built with passion, maintained with care.",
-    search: "Search projects...",
-    featured: "Featured",
-    fork: "Fork",
-    source: "source",
-    live: "live",
-    liveBadge: "live",
-    noResults: "No projects found matching your criteria.",
-    sortLabel: "sort by",
-    clearFilters: "clear filters",
-    count: (n: number) => `${n} project${n === 1 ? "" : "s"}`,
-    filters: {
-      all: "all",
-      shipped: "shipped",
-      "in-progress": "in-progress",
-      archived: "archived",
-    },
-    sort: {
-      recent: "recent",
-      stars: "stars",
-      forks: "forks",
-      name: "name",
-      year: "year",
-    },
+  ja: {
+    title: "プロジェクト",
+    desc: "個人開発、大学の課題、開発に参加しているオープンソースプロジェクトです。GitHub から更新されます。",
+    search: "プロジェクトを検索",
+    fork: "フォーク",
+    source: "ソースコード",
+    live: "サイト",
+    liveBadge: "GitHub のデータ",
+    noResults: "条件に合うプロジェクトはありません。",
+    sortLabel: "並べ替え",
+    clearFilters: "条件をクリア",
+    tags: "技術で絞り込む",
+    count: (n: number) => `${n} 件`,
+    filters: { all: "すべて", "in-progress": "最近の更新", shipped: "以前のもの", archived: "アーカイブ" },
+    sort: { recent: "新しい順", stars: "スター", forks: "フォーク", name: "名前", year: "年" },
   },
-	zh: {
-    kicker: "Selected Work",
-    title: "Open Source Projects",
-    desc:
-      "A collection of tools, experiments, and contributions to the open source community. Built with passion, maintained with care.",
-    search: "Search projects...",
-    featured: "Featured",
+  zh: {
+    title: "项目",
+    desc: "个人项目、大学作业，以及我参与贡献的开源项目。数据来自 GitHub。",
+    search: "搜索项目",
     fork: "Fork",
-    source: "source",
-    live: "live",
-    liveBadge: "live",
-    noResults: "No projects found matching your criteria.",
-    sortLabel: "sort by",
-    clearFilters: "clear filters",
-    count: (n: number) => `${n} project${n === 1 ? "" : "s"}`,
-    filters: {
-      all: "all",
-      shipped: "shipped",
-      "in-progress": "in-progress",
-      archived: "archived",
-    },
-    sort: {
-      recent: "recent",
-      stars: "stars",
-      forks: "forks",
-      name: "name",
-      year: "year",
-    },
+    source: "源代码",
+    live: "网站",
+    liveBadge: "数据来自 GitHub",
+    noResults: "没有符合条件的项目。",
+    sortLabel: "排序",
+    clearFilters: "清除筛选",
+    tags: "按技术筛选",
+    count: (n: number) => `${n} 个项目`,
+    filters: { all: "全部", "in-progress": "最近更新", shipped: "较早", archived: "已归档" },
+    sort: { recent: "最近", stars: "星标", forks: "Fork", name: "名称", year: "年份" },
   },
 } as const
 
@@ -164,11 +111,8 @@ export function ProjectsHero() {
   return (
     <section className="px-4 sm:px-6 pt-12 sm:pt-20">
       <div className="mx-auto max-w-7xl">
-        <div className="mb-12 sm:mb-16 space-y-4">
-          <p className="flex flex-wrap items-center gap-3 section-kicker">
-            {t[language].kicker}
-          </p>
-          <h1 className="font-serif text-3xl sm:text-4xl font-normal tracking-tight">{t[language].title}</h1>
+        <div className="mb-10 space-y-3">
+          <h1 className="font-serif text-4xl sm:text-5xl">{t[language].title}</h1>
           <p className="max-w-2xl text-base sm:text-lg text-muted-foreground leading-relaxed">
             {t[language].desc}
           </p>
@@ -187,7 +131,8 @@ export function ProjectsPageContent({ projects: initialProjects = [] }: { projec
   const [tagsOpen, setTagsOpen] = useState(false)
   const { repos: projects, updatedAt, isLive } = useLiveGithubRepos(initialProjects)
 
-  const allTags = [...new Set(projects.flatMap((p) => p.tags))]
+  // The first tag is the main language; the rest are free-form GitHub topics.
+  const allTags = [...new Set(projects.map((p) => p.tags[0]))].filter((tag) => tag !== "GitHub")
 
   const filteredProjects = sortProjects(
     projects.filter((p) => {
@@ -227,9 +172,10 @@ export function ProjectsPageContent({ projects: initialProjects = [] }: { projec
             <input
               type="text"
               placeholder={t[language].search}
+              aria-label={t[language].search}
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full border-0 border-b border-border bg-transparent py-2.5 pl-7 text-sm outline-none transition-colors placeholder:text-faint focus:border-line-strong"
+              className="w-full border-0 border-b border-border bg-transparent py-2.5 pl-7 text-base md:text-[15px] outline-none transition-colors placeholder:text-faint focus:border-line-strong"
             />
           </div>
 
@@ -239,8 +185,9 @@ export function ProjectsPageContent({ projects: initialProjects = [] }: { projec
               <button
                 key={filter}
                 onClick={() => setActiveFilter(filter)}
+                aria-pressed={activeFilter === filter}
                 className={cn(
-                  "shrink-0 py-1 text-[13px] transition-colors",
+                  "shrink-0 py-1 text-sm transition-colors",
                   activeFilter === filter
                     ? "text-foreground underline decoration-primary decoration-1 underline-offset-4"
                     : "text-muted-foreground hover:text-foreground",
@@ -257,10 +204,10 @@ export function ProjectsPageContent({ projects: initialProjects = [] }: { projec
               type="button"
               onClick={() => setTagsOpen((open) => !open)}
               aria-expanded={tagsOpen}
-              className="inline-flex items-center gap-2 py-1 text-[13px] text-muted-foreground transition-colors hover:text-foreground sm:hidden"
+              className="inline-flex items-center gap-2 py-1 text-sm text-muted-foreground transition-colors hover:text-foreground sm:hidden"
             >
               <Filter className="h-4 w-4" />
-              {TAG_FILTER_LABEL[language]}
+              {t[language].tags}
               <ChevronDown className={cn("h-3.5 w-3.5 transition-transform duration-200", tagsOpen && "rotate-180")} />
             </button>
             <div
@@ -273,8 +220,9 @@ export function ProjectsPageContent({ projects: initialProjects = [] }: { projec
               <button
                 key={tag}
                 onClick={() => toggleTag(tag)}
+                aria-pressed={selectedTags.includes(tag)}
                 className={cn(
-                  "shrink-0 py-1 text-[13px] transition-colors",
+                  "shrink-0 py-1 text-sm transition-colors",
                   selectedTags.includes(tag)
                     ? "text-foreground underline decoration-primary decoration-1 underline-offset-4"
                     : "text-muted-foreground hover:text-foreground",
@@ -289,21 +237,21 @@ export function ProjectsPageContent({ projects: initialProjects = [] }: { projec
 
         {/* Results meta row */}
         <div className="mb-8 flex flex-wrap items-center justify-between gap-4 border-b border-border pb-4">
-          <div className="flex flex-wrap items-center gap-3 font-mono text-[11.5px] text-faint">
+          <div className="flex flex-wrap items-center gap-3 text-sm text-faint">
             <span>{t[language].count(filteredProjects.length)}</span>
             <LivePill updatedAt={updatedAt} isLive={isLive} label={t[language].liveBadge} language={language} />
             {hasActiveFilters && (
               <button
                 onClick={clearFilters}
-                className="inline-flex items-center gap-1.5 font-sans text-[13px] text-muted-foreground underline decoration-line-strong underline-offset-4 transition-colors hover:text-foreground hover:decoration-primary"
+                className="inline-flex items-center gap-1.5 font-sans text-sm text-muted-foreground underline decoration-line-strong underline-offset-4 transition-colors hover:text-foreground hover:decoration-primary"
               >
                 <X className="h-3.5 w-3.5" />
                 {t[language].clearFilters}
               </button>
             )}
           </div>
-          <div className="flex items-center gap-5">
-            <span className="shrink-0 font-mono text-[11px] text-faint">
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
+            <span className="shrink-0 text-sm text-faint">
               {t[language].sortLabel}
             </span>
             {sortOptions.map((option) => (
@@ -312,7 +260,7 @@ export function ProjectsPageContent({ projects: initialProjects = [] }: { projec
                 onClick={() => setSortBy(option)}
                 aria-pressed={sortBy === option}
                 className={cn(
-                  "shrink-0 py-1 text-[13px] transition-colors",
+                  "shrink-0 py-1 text-sm transition-colors",
                   sortBy === option
                     ? "text-foreground underline decoration-primary decoration-1 underline-offset-4"
                     : "text-muted-foreground hover:text-foreground",
@@ -331,7 +279,7 @@ export function ProjectsPageContent({ projects: initialProjects = [] }: { projec
               key={project.id}
               project={project}
               labels={{
-                status: t[language].filters[project.status as keyof typeof t.en.filters],
+                status: project.status === "archived" ? t[language].filters.archived : null,
                 fork: t[language].fork,
                 source: t[language].source,
                 live: t[language].live,
@@ -342,7 +290,7 @@ export function ProjectsPageContent({ projects: initialProjects = [] }: { projec
 
         {filteredProjects.length === 0 && (
           <div className="text-center py-20">
-            <p className="font-mono text-sm text-muted-foreground">{t[language].noResults}</p>
+            <p className="text-base text-muted-foreground">{t[language].noResults}</p>
           </div>
         )}
       </div>

@@ -15,19 +15,17 @@ export interface EducationItem {
 }
 
 export interface ExperienceItem {
-  title: string
+  role: string
+  company: string
   period: string
   points: string[]
-  badge?: string
 }
 
 export interface ProjectItem {
   name: string
   role: string
   description: string
-  target: string
-  problem: string
-  learned: string
+  work: string
   url?: string
   image?: string
 }
@@ -73,28 +71,16 @@ export interface CVCopy {
   pageLabel: string
   name: string
   intro: string
-  sectionProf: string
-  sectionSelf: string
-  headingSelf: string
-  sectionAwards: string
-  sectionLead: string
+  sectionWork: string
   sectionEd: string
-  roleLabel: string
-  targetLabel: string
-  problemLabel: string
-  learnedLabel: string
-  certLabel: string
-  workshopLabel: string
-  compLabel: string
-  honorLabel: string
-  skillLabel: string
+  sectionProjects: string
+  sectionAwards: string
+  sectionCerts: string
+  sectionLead: string
   gpaLabel: string
-  headingExp: string
-  headingAwards: string
-  headingLead: string
-  expandHint: string
-  expandLabel: string
+  printLabel: string
   expandImage: string
+  closeImage: string
   categories: Record<CVCategory, string>
 }
 

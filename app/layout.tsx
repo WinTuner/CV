@@ -2,8 +2,7 @@ import type React from "react";
 import { Suspense } from "react";
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
-import { IBM_Plex_Mono, IBM_Plex_Sans_Thai, Press_Start_2P, VT323 } from "next/font/google";
-import localFont from "next/font/local";
+import { IBM_Plex_Mono, IBM_Plex_Sans_Thai, Press_Start_2P } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { ThemeProvider } from "@/components/theme-provider";
@@ -16,6 +15,7 @@ import { EasterEgg } from "@/components/easter-egg";
 import { ChristmasLayer, isChristmasWindow } from "@/components/christmas-layer";
 import { Snowfield } from "@/components/snowfield";
 import "./globals.css";
+import { SITE_META } from "@/constants/page-meta";
 import { SITE_URL } from "@/lib/site";
 import { absoluteImg, CLOUDINARY_CLOUD_NAME } from "@/lib/images";
 import { getRequestLocale, localeAlternates } from "@/lib/seo";
@@ -27,18 +27,11 @@ const SKIP_LINK_LABEL = {
 	zh: "跳到主要内容",
 } as const;
 
-// Snowdin pair: an 8-bit display face for Latin, a pixel Thai face for Thai
-// headings, and a sturdy Thai sans for everything else.
+// The 8-bit face is for the logo and the English hero statement.
+// IBM Plex sets everything else.
 const pressStart = Press_Start_2P({
 	subsets: ["latin"],
 	variable: "--font-press-start",
-	weight: "400",
-	display: "swap",
-});
-// ThaiThai (OFL, GGBotNet): pixel Thai that keeps stacked marks intact.
-const pixelThai = localFont({
-	src: "./fonts/thaithai-pixel.woff2",
-	variable: "--font-pixel-thai",
 	weight: "400",
 	display: "swap",
 });
@@ -52,12 +45,6 @@ const plexMono = IBM_Plex_Mono({
 	subsets: ["latin"],
 	variable: "--font-plex-mono",
 	weight: ["400", "500"],
-	display: "swap",
-});
-const vt323 = VT323({
-	subsets: ["latin"],
-	variable: "--font-vt323",
-	weight: "400",
 	display: "swap",
 });
 
@@ -74,13 +61,6 @@ export const viewport: Viewport = {
 
 const baseMetadata: Metadata = {
 	metadataBase: new URL(SITE_URL),
-	title: {
-		default: "WinTuner — Thanatphong Tarin's Digital Laboratory",
-		template: "%s | WinTuner",
-	},
-	description:
-		"A digital workshop where code meets curiosity. Experiments, prototypes, and open-source artifacts by Thanatphong Tarin.",
-
 	// Search-console ownership tokens (public by nature — rendered as
 	// <meta name="google-site-verification"> / msvalidate.01). Set the env
 	// var on the host after claiming the domain in GSC/Bing; unset = no tag.
@@ -99,9 +79,8 @@ const baseMetadata: Metadata = {
 		"React",
 		"TypeScript",
 		"AI",
-		"Machine Learning",
-		"Systems Programming",
-		"Code Experiments",
+		"RAG",
+		"Open Source",
 	],
 	authors: [{ name: "Thanatphong Tarin", url: "https://github.com/WinTuner" }],
 	creator: "Thanatphong Tarin",
@@ -110,16 +89,13 @@ const baseMetadata: Metadata = {
 		type: "website",
 		locale: "en_US",
 		url: "/",
-		title: "WinTuner — Thanatphong Tarin's Digital Laboratory",
-		description:
-			"A digital workshop where code meets curiosity. Experiments, prototypes, and open-source artifacts by Thanatphong Tarin.",
 		siteName: "WinTuner",
 		images: [
 			{
 				url: absoluteImg("/og-image.png", SITE_URL),
 				width: 1200,
 				height: 630,
-				alt: "WinTuner — Thanatphong Tarin's Digital Laboratory",
+				alt: "Thanatphong Tarin (WinTuner)",
 			},
 		],
 	},
@@ -161,9 +137,12 @@ const baseMetadata: Metadata = {
 export async function generateMetadata(): Promise<Metadata> {
 	const { language, path } = await getRequestLocale();
 	const canonical = localeAlternates(path, language).canonical;
+	const { title, description } = SITE_META[language];
 
 	return {
 		...baseMetadata,
+		title: { default: title, template: "%s | WinTuner" },
+		description,
 		alternates: {
 			...localeAlternates(path, language),
 			types: {
@@ -172,6 +151,8 @@ export async function generateMetadata(): Promise<Metadata> {
 		},
 		openGraph: {
 			...baseMetadata.openGraph,
+			title,
+			description,
 			url: canonical,
 		},
 	};
@@ -189,7 +170,7 @@ export default async function RootLayout({
 			lang={initialLanguage}
 			suppressHydrationWarning
 			data-scroll-behavior="smooth"
-			className={`${pressStart.variable} ${pixelThai.variable} ${plexThai.variable} ${plexMono.variable} ${vt323.variable} no-js`}
+			className={`${pressStart.variable} ${plexThai.variable} ${plexMono.variable} no-js`}
 		>
 			<body className="font-sans antialiased">
 				{/* Photos load straight from the Cloudinary CDN (see

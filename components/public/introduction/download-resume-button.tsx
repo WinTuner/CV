@@ -50,12 +50,15 @@ export function DownloadResumeButton({
 				backgroundColor: LIGHT_BG,
 				useCORS: true,
 				imageTimeout: 10_000,
-				ignoreElements: (el) =>
-					el instanceof HTMLElement && el.hasAttribute("data-pdf-ignore"),
 				onclone: (clonedDoc) => {
 					// Force the light palette for the captured copy so the PDF
 					// looks identical whether or not the visitor is in dark mode.
 					clonedDoc.documentElement.classList.remove("dark");
+					// Hide, but keep the space: page breaks below are measured on the
+					// live page, so both must have the same height.
+					for (const el of clonedDoc.querySelectorAll<HTMLElement>("[data-pdf-ignore]")) {
+						el.style.visibility = "hidden";
+					}
 				},
 			});
 
@@ -123,7 +126,16 @@ export function DownloadResumeButton({
 						? heading.parentElement.getBoundingClientRect()
 						: null;
 				return {
-					top: ((parentRect ?? rect).top - rootRect.top) * scaleY,
+					// Thai tone marks reach above the line box, so start a little higher.
+					top: ((parentRect ?? rect).top - rootRect.top - 8) * scaleY,
+					bottom: (rect.bottom - rootRect.top) * scaleY,
+				};
+			});
+
+			const entries = [...element.querySelectorAll("article")].map((entry) => {
+				const rect = entry.getBoundingClientRect();
+				return {
+					top: (rect.top - rootRect.top - 8) * scaleY,
 					bottom: (rect.bottom - rootRect.top) * scaleY,
 				};
 			});
@@ -145,6 +157,13 @@ export function DownloadResumeButton({
 							heading.top > offset + pagePx * 0.3,
 					);
 					if (orphan) end = orphan.top;
+
+					// Keep an entry's text and photo on one page.
+					const split = entries.find(
+						(entry) =>
+							entry.top < end && end < entry.bottom && entry.top > offset + pagePx * 0.3,
+					);
+					if (split) end = split.top;
 				}
 
 				const sliceHeight = end - offset;

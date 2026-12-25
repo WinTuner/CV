@@ -2,11 +2,83 @@
 
 import { useState } from "react";
 import { useLanguage } from "./language-provider";
-import { useInView } from "@/lib/use-in-view";
 import { cn } from "@/lib/utils";
-import { Mail, MessageSquare, CheckCircle2, ArrowRight, Gamepad2 } from "lucide-react";
-import { CONTACT_EMAIL, CONTACT_MAILTO, SOCIAL_LINKS } from "@/lib/site";
+import { Mail, CheckCircle2, ArrowRight, Gamepad2 } from "lucide-react";
+import { CONTACT_EMAIL, CONTACT_MAILTO, GITHUB_USERNAME, SOCIAL_LINKS } from "@/lib/site";
+import { GithubIcon, LinkedinIcon } from "./social-icons";
 import { CopyEmailButton } from "./copy-email-button";
+
+const COPY = {
+	en: {
+		title: "Contact",
+		desc: "Open to new opportunities and collaborations. Send a message here, or email me directly.",
+		name: "Name",
+		email: "Email",
+		message: "Message",
+		send: "Send message",
+		sending: "Sending…",
+		sent: "Message sent",
+		copyEmail: "Copy email",
+		emailCopied: "Email copied",
+		sendAnother: "Send another message",
+		error: "The message was not sent. Please try again, or email me directly.",
+		sentThanks: "Thank you for getting in touch. I will reply by email.",
+	},
+	th: {
+		title: "ติดต่อ",
+		desc: "ยินดีรับโอกาสใหม่และงานที่ทำร่วมกัน ส่งข้อความผ่านแบบฟอร์มนี้หรือทางอีเมลได้เลย",
+		name: "ชื่อ",
+		email: "อีเมล",
+		message: "ข้อความ",
+		send: "ส่งข้อความ",
+		sending: "กำลังส่ง…",
+		sent: "ส่งข้อความแล้ว",
+		copyEmail: "คัดลอกอีเมล",
+		emailCopied: "คัดลอกอีเมลแล้ว",
+		sendAnother: "ส่งข้อความอีกครั้ง",
+		error: "ส่งข้อความไม่สำเร็จ กรุณาลองใหม่ หรือติดต่อทางอีเมลโดยตรง",
+		sentThanks: "ขอบคุณที่ติดต่อมา ผมจะตอบกลับทางอีเมล",
+	},
+	ja: {
+		title: "お問い合わせ",
+		desc: "新しい仕事や共同開発のご相談を受け付けています。フォームまたはメールでご連絡ください。",
+		name: "お名前",
+		email: "メールアドレス",
+		message: "メッセージ",
+		send: "送信する",
+		sending: "送信中…",
+		sent: "送信しました",
+		copyEmail: "メールアドレスをコピー",
+		emailCopied: "コピーしました",
+		sendAnother: "別のメッセージを送る",
+		error: "送信できませんでした。もう一度お試しいただくか、メールで直接ご連絡ください。",
+		sentThanks: "ご連絡ありがとうございます。メールで返信いたします。",
+	},
+	zh: {
+		title: "联系",
+		desc: "欢迎新的工作机会与合作。可以在这里留言，也可以直接发送邮件。",
+		name: "姓名",
+		email: "邮箱",
+		message: "留言",
+		send: "发送",
+		sending: "发送中…",
+		sent: "已发送",
+		copyEmail: "复制邮箱",
+		emailCopied: "已复制邮箱",
+		sendAnother: "再发一条",
+		error: "发送失败，请重试，或直接发送邮件联系我。",
+		sentThanks: "感谢你的来信，我会通过邮件回复。",
+	},
+} as const;
+
+const PROFILES = [
+	{ label: "GitHub", href: SOCIAL_LINKS.github, handle: `github.com/${GITHUB_USERNAME}`, icon: GithubIcon },
+	{ label: "LinkedIn", href: SOCIAL_LINKS.linkedin, handle: "in/thanatphong-tarin", icon: LinkedinIcon },
+	{ label: "Gearz", href: SOCIAL_LINKS.gearz, handle: "gearz.gg/Natto", icon: Gamepad2 },
+];
+
+const FIELD =
+	"w-full border border-border bg-card px-3 py-2.5 text-base outline-none transition-colors hover:border-faint focus:border-primary";
 
 export function ContactSection() {
 	const { language } = useLanguage();
@@ -16,96 +88,8 @@ export function ContactSection() {
 	const [email, setEmail] = useState("");
 	const [message, setMessage] = useState("");
 	const [error, setError] = useState("");
-	const { ref: sectionRef, isInView } = useInView<HTMLDivElement>({
-		threshold: 0.1,
-	});
 
-	const translations = {
-		en: {
-			kicker: "Contact",
-			title: "Get in Touch",
-			desc: "Available for new opportunities and collaborations. Drop a message or just say hi.",
-			name: "Your Name",
-			email: "your@email.com",
-			message: "How can I help you?",
-			send: "Send Message",
-			sending: "Sending...",
-			sent: "Message Sent",
-			footer: `Direct: ${CONTACT_EMAIL}`,
-			directEmail: "Direct Email",
-			copyEmail: "Copy email",
-			emailCopied: "Email copied!",
-			socialHub: "Social Hub",
-			sendAnother: "Send another message",
-			errorGeneric: "Something went wrong. Please try again.",
-			errorNetwork: "Network error. Please try again.",
-			sentThanks:
-				"Thank you for reaching out — I'll get back to you as soon as possible.",
-		},
-		th: {
-			kicker: "ติดต่อ",
-			title: "ติดต่อสอบถาม",
-			desc: "เปิดรับโอกาสใหม่และร่วมงานกับทุกคนเสมอ ส่งข้อความหาผมได้เลยครับ",
-			name: "ชื่อของคุณ",
-			email: "อีเมลของคุณ",
-			message: "พิมพ์ข้อความที่นี่...",
-			send: "ส่งข้อความ",
-			sending: "กำลังส่ง...",
-			sent: "ส่งข้อความสำเร็จ",
-			footer: `ติดต่อโดยตรง: ${CONTACT_EMAIL}`,
-			directEmail: "อีเมลโดยตรง",
-			copyEmail: "คัดลอกอีเมล",
-			emailCopied: "คัดลอกอีเมลแล้ว!",
-			socialHub: "โซเชียลมีเดีย",
-			sendAnother: "ส่งข้อความอีกครั้ง",
-			errorGeneric: "เกิดข้อผิดพลาด กรุณาลองใหม่อีกครั้ง",
-			errorNetwork: "เกิดข้อผิดพลาดในการเชื่อมต่อ กรุณาลองใหม่",
-			sentThanks: "ขอบคุณสำหรับการติดต่อ ผมจะรีบตอบกลับโดยเร็วที่สุดครับ",
-		},
-		ja: {
-			kicker: "お問い合わせ",
-			title: "お気軽にご連絡ください",
-			desc: "新しい機会やコラボレーションをお待ちしています。メッセージをどうぞ。",
-			name: "お名前",
-			email: "your@email.com",
-			message: "どのようにお手伝いできますか？",
-			send: "メッセージを送信",
-			sending: "送信中...",
-			sent: "送信完了",
-			footer: `Direct: ${CONTACT_EMAIL}`,
-			directEmail: "メール",
-			copyEmail: "メールをコピー",
-			emailCopied: "コピーしました!",
-			socialHub: "ソーシャル",
-			sendAnother: "別のメッセージを送る",
-			errorGeneric: "エラーが発生しました。再試行してください。",
-			errorNetwork: "ネットワークエラー。再試行してください。",
-			sentThanks:
-				"お問い合わせありがとうございます — できるだけ早く返信いたします。",
-		},
-		zh: {
-			kicker: "联系",
-			title: "取得联系",
-			desc: "期待新的机会与合作。发送消息或打个招呼吧。",
-			name: "你的姓名",
-			email: "your@email.com",
-			message: "需要什么帮助？",
-			send: "发送消息",
-			sending: "发送中...",
-			sent: "已发送",
-			footer: `直达: ${CONTACT_EMAIL}`,
-			directEmail: "邮箱",
-			copyEmail: "复制邮箱",
-			emailCopied: "已复制!",
-			socialHub: "社交",
-			sendAnother: "再发一条",
-			errorGeneric: "出错了，请重试。",
-			errorNetwork: "网络错误，请重试。",
-			sentThanks:
-				"感谢来信 — 我会尽快回复。",
-		},
-	};
-	const t = (translations as Record<string, typeof translations.en>)[language] ?? translations.en;
+	const t = COPY[language];
 
 	const handleSubmit = async (e: React.FormEvent) => {
 		e.preventDefault();
@@ -119,21 +103,14 @@ export function ContactSection() {
 				headers: { "Content-Type": "application/json" },
 				body: JSON.stringify({ name, email, message }),
 			});
-			const data = (await response.json().catch(() => ({}))) as {
-				error?: string;
-			};
-			if (!response.ok) {
-				setError(data.error ?? t.errorGeneric);
-				setIsSubmitting(false);
-				return;
-			}
+			if (!response.ok) throw new Error(`Contact failed: ${response.status}`);
 			setName("");
 			setEmail("");
 			setMessage("");
 			setIsSubmitting(false);
 			setIsSent(true);
 		} catch {
-			setError(t.errorNetwork);
+			setError(t.error);
 			setIsSubmitting(false);
 		}
 	};
@@ -141,82 +118,50 @@ export function ContactSection() {
 	return (
 		<section
 			id="contact"
-			className="px-4 sm:px-6 py-20 sm:py-32 border-t border-border content-visibility-auto"
+			className="px-4 sm:px-6 py-20 sm:py-24 border-t border-border content-visibility-auto"
 		>
-			<div ref={sectionRef} className="mx-auto max-w-7xl">
+			<div className="mx-auto max-w-7xl">
 				<div className="grid gap-14 lg:grid-cols-2 lg:gap-20 lg:items-start">
 					<div className="space-y-8">
-						<div className="space-y-4">
-							<p className={cn("section-kicker", isInView && "animate-fade-in")}>
-								{t.kicker}
-							</p>
-							<h2 className={cn("font-serif text-3xl sm:text-4xl lg:text-4xl font-normal leading-[1.05] tracking-tight text-balance")}>
-								{t.title}
-							</h2>
-							<p className={cn("max-w-lg text-base sm:text-lg text-muted-foreground leading-relaxed", isInView && "animate-fade-in-up stagger-1")}>
-								{t.desc}
-							</p>
+						<div className="space-y-3">
+							<h2 className="font-serif text-3xl sm:text-4xl">{t.title}</h2>
+							<p className="max-w-lg text-base sm:text-lg text-muted-foreground leading-relaxed">{t.desc}</p>
 						</div>
 
-						<div className={cn("divide-y divide-border", isInView && "animate-fade-in-up stagger-2")}>
-						<div className="flex items-center gap-3 py-3.5">
-							<a
-								href={CONTACT_MAILTO}
-								className="group flex flex-1 items-center gap-3"
-							>
-								<Mail className="h-4 w-4 shrink-0 text-faint" />
-								<span className="flex flex-1 items-center justify-between gap-4">
-									<span className="text-sm text-muted-foreground">
-										{t.directEmail}
-									</span>
-								<span className="text-sm text-foreground transition-colors">
-									{CONTACT_EMAIL}
-								</span>
-								</span>
-							</a>
-							<CopyEmailButton
-								email={CONTACT_EMAIL}
-								copyLabel={t.copyEmail}
-								copiedLabel={t.emailCopied}
-								className="h-8 w-8 shrink-0"
-							/>
-						</div>
-						<a
-							href={SOCIAL_LINKS.github}
-								target="_blank"
-								rel="noopener noreferrer"
-								className="group flex items-center gap-3 py-3.5"
-							>
-								<MessageSquare className="h-4 w-4 shrink-0 text-faint" />
-								<span className="flex flex-1 items-center justify-between gap-4">
-									<span className="text-sm text-muted-foreground">
-										{t.socialHub}
-									</span>
-									<span className="text-sm text-foreground transition-colors">
-										github.com/WinTuner
-									</span>
-								</span>
-							</a>
-							<a
-								href={SOCIAL_LINKS.gearz}
-								target="_blank"
-								rel="noopener noreferrer"
-								className="group flex items-center gap-3 py-3.5"
-							>
-								<Gamepad2 className="h-4 w-4 shrink-0 text-faint" />
-								<span className="flex flex-1 items-center justify-between gap-4">
-									<span className="text-sm text-muted-foreground">
-										Gearz
-									</span>
-									<span className="text-sm text-foreground transition-colors">
-										gearz.gg/Natto
-									</span>
-								</span>
-							</a>
+						<div className="divide-y divide-border border-y border-border">
+							<div className="flex items-center gap-3 py-3.5">
+								<a
+									href={CONTACT_MAILTO}
+									className="flex min-w-0 flex-1 flex-wrap items-center gap-x-3 gap-y-1 text-muted-foreground transition-colors hover:text-foreground"
+								>
+									<Mail className="h-4 w-4 shrink-0" />
+									<span className="flex-1 text-sm">{t.email}</span>
+									<span className="text-sm text-foreground">{CONTACT_EMAIL}</span>
+								</a>
+								<CopyEmailButton
+									email={CONTACT_EMAIL}
+									copyLabel={t.copyEmail}
+									copiedLabel={t.emailCopied}
+									className="h-8 w-8 shrink-0"
+								/>
+							</div>
+							{PROFILES.map((profile) => (
+								<a
+									key={profile.label}
+									href={profile.href}
+									target="_blank"
+									rel="noopener noreferrer"
+									className="flex items-center gap-3 py-3.5 text-muted-foreground transition-colors hover:text-foreground"
+								>
+									<profile.icon className="h-4 w-4 shrink-0" />
+									<span className="flex-1 text-sm">{profile.label}</span>
+									<span className="text-sm text-foreground">{profile.handle}</span>
+								</a>
+							))}
 						</div>
 					</div>
 
-					<div className={cn("border-t border-border pt-8", isInView && "animate-fade-in-up stagger-3")}>
+					<div>
 						{isSent ? (
 							<div
 								role="status"
@@ -236,8 +181,8 @@ export function ContactSection() {
 								</button>
 							</div>
 						) : (
-							<form onSubmit={handleSubmit} noValidate className="space-y-6" aria-label="Contact form">
-								<div className="grid gap-6 sm:grid-cols-2">
+							<form onSubmit={handleSubmit} className="space-y-5" aria-label={t.title}>
+								<div className="grid gap-5 sm:grid-cols-2">
 									<div className="space-y-2">
 										<label
 											htmlFor="contact-name"
@@ -254,7 +199,7 @@ export function ContactSection() {
 											onChange={(e) => setName(e.target.value)}
 											aria-invalid={error ? "true" : undefined}
 											aria-describedby={error ? "contact-error" : undefined}
-											className="w-full border-b border-border bg-transparent px-1 py-2.5 text-base md:text-sm transition-colors focus:border-primary outline-none"
+											className={FIELD}
 										/>
 									</div>
 									<div className="space-y-2">
@@ -273,7 +218,7 @@ export function ContactSection() {
 											onChange={(e) => setEmail(e.target.value)}
 											aria-invalid={error ? "true" : undefined}
 											aria-describedby={error ? "contact-error" : undefined}
-											className="w-full border-b border-border bg-transparent px-1 py-2.5 text-base md:text-sm transition-colors focus:border-primary outline-none"
+											className={FIELD}
 										/>
 									</div>
 								</div>
@@ -287,12 +232,14 @@ export function ContactSection() {
 									<textarea
 										id="contact-message"
 										required
-										rows={5}
+										rows={6}
+										minLength={10}
+										maxLength={5000}
 										value={message}
 										onChange={(e) => setMessage(e.target.value)}
 										aria-invalid={error ? "true" : undefined}
 										aria-describedby={error ? "contact-error" : undefined}
-										className="w-full resize-none border-b border-border bg-transparent px-1 py-2.5 text-base md:text-sm transition-colors focus:border-primary outline-none"
+										className={cn(FIELD, "resize-y")}
 									/>
 								</div>
 
@@ -301,7 +248,7 @@ export function ContactSection() {
 										id="contact-error"
 										role="alert"
 										aria-live="assertive"
-										className="text-xs text-destructive leading-snug"
+										className="text-sm leading-snug text-foreground"
 									>
 										{error}
 									</p>
@@ -310,10 +257,7 @@ export function ContactSection() {
 								<button
 									disabled={isSubmitting}
 									type="submit"
-								className={cn(
-									"btn-hud group w-full sm:w-auto disabled:opacity-70",
-									isSubmitting && "opacity-80",
-								)}
+									className="btn-hud group w-full sm:w-auto disabled:opacity-70"
 								>
 									{isSubmitting ? t.sending : t.send}
 									{!isSubmitting && (

@@ -42,11 +42,19 @@ test.describe("print flow", () => {
 		await expect.poll(() => printCalls, { timeout: 5_000 }).toBe(1);
 	});
 
+	test("the name and email are on the printed resume", async ({ page }) => {
+		await page.goto("/en/introduction");
+		await page.emulateMedia({ media: "print" });
+
+		await expect(page.getByRole("heading", { level: 1, name: "Thanatphong Tarin" })).toBeVisible();
+		await expect(page.locator("#main").getByRole("link", { name: /@/ })).toBeVisible();
+	});
+
 	test("photos stay visible when printing", async ({ page }) => {
 		await page.goto("/introduction");
 		await page.emulateMedia({ media: "print" });
 
-		const photo = page.locator("#experience img").first();
+		const photo = page.locator("#projects img").first();
 		await expect(photo).toBeVisible();
 		await expect(photo).toHaveJSProperty("complete", true);
 	});

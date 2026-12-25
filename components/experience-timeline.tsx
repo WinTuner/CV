@@ -1,114 +1,55 @@
 "use client";
 
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { experiences } from "@/constants/cv-data";
-import { useLanguage } from "./language-provider";
+import { localePath } from "@/constants/languages";
 import { renderTextWithLinks } from "@/lib/render-text-with-links";
+import { useLanguage } from "./language-provider";
 
-const t = {
-	en: {
-		kicker: "Journey",
-		title: "Experience",
-		desc: "Where I've been and what I've been building — a timeline of roles, projects, and the lessons that came with them.",
-	},
-	th: {
-		kicker: "เส้นทาง",
-		title: "ประสบการณ์",
-		desc: "เส้นทางและสิ่งที่ได้สร้างมา — ไทม์ไลน์ของบทบาท โปรเจกต์ และบทเรียนที่ได้เรียนรู้",
-	},
-	ja: {
-		kicker: "Journey",
-		title: "Experience",
-		desc: "Where I've been and what I've been building — a timeline of roles, projects, and the lessons that came with them.",
-	},
-	zh: {
-		kicker: "Journey",
-		title: "Experience",
-		desc: "Where I've been and what I've been building — a timeline of roles, projects, and the lessons that came with them.",
-	},
+const COPY = {
+	en: { title: "Experience", resume: "Full resume" },
+	th: { title: "ประสบการณ์", resume: "ดูเรซูเม่ฉบับเต็ม" },
+	ja: { title: "職務経験", resume: "履歴書を見る" },
+	zh: { title: "工作经历", resume: "查看完整简历" },
 } as const;
 
 export function ExperienceTimeline() {
 	const { language } = useLanguage();
-	const copy = t[language];
-	const items = experiences[language];
+	const t = COPY[language];
 
 	return (
 		<section
 			id="experience"
-			className="px-4 sm:px-6 py-20 sm:py-28 border-t border-border content-visibility-auto"
+			className="px-4 sm:px-6 py-20 sm:py-24 border-t border-border content-visibility-auto"
 		>
 			<div className="mx-auto max-w-7xl">
-				<div className="mb-10 space-y-4 sm:mb-14">
-					<p className="section-kicker">
-						{copy.kicker}
-					</p>
-					<h2 className="font-serif text-3xl sm:text-4xl font-normal tracking-tight">
-						{copy.title}
-					</h2>
-					<p className="max-w-2xl text-base sm:text-lg text-muted-foreground leading-relaxed">
-						{copy.desc}
-					</p>
+				<div className="mb-10 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+					<h2 className="font-serif text-3xl sm:text-4xl">{t.title}</h2>
+					<Link
+						href={localePath("/introduction", language)}
+						className="group inline-flex shrink-0 items-center gap-2 self-start border-b border-line-strong pb-0.5 text-sm font-medium text-foreground transition-colors hover:border-primary sm:self-end"
+					>
+						{t.resume}
+						<ArrowRight className="arrow-spring h-3.5 w-3.5" />
+					</Link>
 				</div>
 
-				<div className="relative">
-					{/* Vertical hairline, centered under the 14px dots */}
-					{items.length > 0 && (
-						<span
-							aria-hidden="true"
-							className="absolute left-[7px] top-1.5 bottom-2 w-px bg-border/80"
-						/>
-					)}
-
-					<div className="space-y-12 sm:space-y-14">
-						{items.map((exp) => (
-							<article
-								key={exp.title}
-								className="group relative pl-8 sm:pl-12"
-							>
-								{/* Timeline dot (14px, centered on the hairline at 7px) */}
-								<span
-									aria-hidden="true"
-									className="absolute left-0 top-1.5 flex h-3.5 w-3.5 items-center justify-center"
-								>
-									<span
-										aria-hidden="true"
-										className="h-1.5 w-1.5 bg-line-strong"
-									/>
-								</span>
-
-								<div className="flex flex-col gap-1.5">
-									<div className="flex flex-col gap-2 sm:flex-row sm:items-baseline sm:gap-4">
-										<h3 className="text-xl sm:text-2xl font-semibold tracking-tight text-foreground">
-											{exp.title}
-										</h3>
-										<span className="shrink-0 font-mono text-xs text-muted-foreground">
-											{exp.period}
-										</span>
-										{exp.badge && (
-											<span className="shrink-0 border border-border px-1.5 py-0.5 text-[10.5px] font-medium text-muted-foreground">
-												{exp.badge}
-											</span>
-										)}
-									</div>
-
-									<ul className="mt-3 space-y-2.5">
-										{exp.points.map((point) => (
-											<li
-												key={point}
-												className="flex gap-3 text-sm leading-relaxed text-muted-foreground"
-											>
-												<span
-													aria-hidden="true"
-													className="mt-[9px] h-px w-3 shrink-0 bg-border"
-												/>
-												<span>{renderTextWithLinks(point)}</span>
-											</li>
-										))}
-									</ul>
-								</div>
-							</article>
-						))}
-					</div>
+				<div className="divide-y divide-border border-y border-border">
+					{experiences[language].map((job) => (
+						<article key={job.company} className="grid gap-3 py-8 sm:grid-cols-[200px_1fr] sm:gap-10">
+							<p className="text-sm leading-7 text-muted-foreground">{job.period}</p>
+							<div>
+								<h3 className="text-xl font-semibold leading-snug text-foreground">{job.role}</h3>
+								<p className="mt-1 text-[15px] text-foreground/85">{job.company}</p>
+								<ul className="mt-4 max-w-3xl list-disc space-y-2 pl-5 text-[15px] leading-relaxed text-muted-foreground marker:text-faint">
+									{job.points.map((point) => (
+										<li key={point}>{renderTextWithLinks(point)}</li>
+									))}
+								</ul>
+							</div>
+						</article>
+					))}
 				</div>
 			</div>
 		</section>

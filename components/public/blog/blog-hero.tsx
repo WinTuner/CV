@@ -5,47 +5,17 @@ import { useLanguage } from "@/components/language-provider";
 export function BlogHero() {
   const { language } = useLanguage();
   const t = {
-    en: {
-      kicker: "Journal",
-      title: "Blog &",
-      accent: "Insights",
-      desc:
-        "Technical deep-dives, experiments, and lessons learned. Exploring code, systems, and the craft of building software.",
-    },
-    th: {
-      kicker: "บันทึก",
-      title: "บล็อก &",
-      accent: "อินไซต์",
-      desc:
-        "บทความเชิงเทคนิค งานทดลอง และบทเรียน สำรวจโค้ด ระบบ และศิลปะของการสร้างซอฟต์แวร์",
-    },
-	ja: {
-      kicker: "Journal",
-      title: "Blog &",
-      accent: "Insights",
-      desc:
-        "Technical deep-dives, experiments, and lessons learned. Exploring code, systems, and the craft of building software.",
-    },
-	zh: {
-      kicker: "Journal",
-      title: "Blog &",
-      accent: "Insights",
-      desc:
-        "Technical deep-dives, experiments, and lessons learned. Exploring code, systems, and the craft of building software.",
-    },
+    en: { title: "Blog", desc: "Notes and guides on code, AI and building software." },
+    th: { title: "บล็อก", desc: "บทความและบันทึกเกี่ยวกับโค้ด AI และการพัฒนาซอฟต์แวร์" },
+    ja: { title: "ブログ", desc: "コード、AI、ソフトウェア開発についての記事とメモ。" },
+    zh: { title: "博客", desc: "关于代码、AI 与软件开发的文章和笔记。" },
   }[language];
 
   return (
-    <section className="px-4 sm:px-6 pt-32 pb-16 sm:pt-40 sm:pb-20">
+    <section className="px-4 sm:px-6 pt-32 pb-10 sm:pt-40 sm:pb-12">
       <div className="mx-auto max-w-7xl">
-        <div className="space-y-4">
-          <p className="section-kicker">
-            {t.kicker}
-          </p>
-          <h1 className="font-serif text-5xl font-medium tracking-tight sm:text-6xl text-balance">
-            {t.title}{" "}
-            <span className="text-faint">{t.accent}</span>
-          </h1>
+        <div className="space-y-3">
+          <h1 className="font-serif text-4xl sm:text-5xl">{t.title}</h1>
           <p className="max-w-2xl text-base sm:text-lg text-muted-foreground leading-relaxed">
             {t.desc}
           </p>

@@ -1,5 +1,6 @@
 "use client";
 
+import { formatPostDate, formatReadTime } from "@/lib/blog-format";
 import { useEffect, useMemo, useState, useRef, Suspense } from "react";
 import Link from "next/link";
 import {} from "next/navigation";
@@ -57,16 +58,15 @@ export function BlogPostContent({
 	const articleRef = useRef<HTMLElement>(null);
 	const t = {
 		en: {
-			back: "back to blog",
-			featured: "featured",
-			share: "share",
+			back: "Back to blog",
+			featured: "Featured",
+			share: "Share",
 			shareLinkedIn: "Share on LinkedIn",
 			shareX: "Share on X",
 			copy: "Copy link",
 			bookmark: "Bookmark",
 			bookmarked: "Bookmarked",
-			related: "Continue",
-			reading: "Reading",
+			related: "Continue reading",
 			toc: "On this page",
 			progress: "read",
 		},
@@ -79,38 +79,35 @@ export function BlogPostContent({
 			copy: "คัดลอกลิงก์",
 			bookmark: "บันทึก",
 			bookmarked: "บันทึกแล้ว",
-			related: "อ่าน",
-			reading: "ต่อ",
+			related: "อ่านต่อ",
 			toc: "ในหน้านี้",
 			progress: "อ่านแล้ว",
 		},
-	ja: {
-			back: "back to blog",
-			featured: "featured",
-			share: "share",
-			shareLinkedIn: "Share on LinkedIn",
-			shareX: "Share on X",
-			copy: "Copy link",
-			bookmark: "Bookmark",
-			bookmarked: "Bookmarked",
-			related: "Continue",
-			reading: "Reading",
-			toc: "On this page",
-			progress: "read",
+		ja: {
+			back: "ブログに戻る",
+			featured: "注目",
+			share: "共有",
+			shareLinkedIn: "LinkedIn で共有",
+			shareX: "X で共有",
+			copy: "リンクをコピー",
+			bookmark: "ブックマーク",
+			bookmarked: "ブックマーク済み",
+			related: "続けて読む",
+			toc: "このページの内容",
+			progress: "読了",
 		},
-	zh: {
-			back: "back to blog",
-			featured: "featured",
-			share: "share",
-			shareLinkedIn: "Share on LinkedIn",
-			shareX: "Share on X",
-			copy: "Copy link",
-			bookmark: "Bookmark",
-			bookmarked: "Bookmarked",
-			related: "Continue",
-			reading: "Reading",
-			toc: "On this page",
-			progress: "read",
+		zh: {
+			back: "返回博客",
+			featured: "推荐",
+			share: "分享",
+			shareLinkedIn: "分享到 LinkedIn",
+			shareX: "分享到 X",
+			copy: "复制链接",
+			bookmark: "收藏",
+			bookmarked: "已收藏",
+			related: "继续阅读",
+			toc: "本页内容",
+			progress: "已读",
 		},
 	}[language];
 
@@ -270,11 +267,11 @@ export function BlogPostContent({
 						<div className="flex items-center gap-6 text-sm text-muted-foreground">
 							<span className="flex items-center gap-2">
 								<Calendar className="h-4 w-4" />
-								{post.date}
+								{formatPostDate(post.date, language)}
 							</span>
 							<span className="flex items-center gap-2">
 								<Clock className="h-4 w-4" />
-								{post.readTime}
+								{formatReadTime(post.readTime, language)}
 							</span>
 						</div>
 					</div>
@@ -509,8 +506,7 @@ export function BlogPostContent({
 					<div className="mx-auto max-w-4xl">
 						<div className="mb-8">
 							<h2 className="font-serif text-2xl font-medium tracking-tight sm:text-3xl">
-								{t.related}{" "}
-								<span className="text-faint">{t.reading}</span>
+								{t.related}
 							</h2>
 						</div>
 
@@ -534,7 +530,7 @@ export function BlogPostContent({
 										<div className="flex items-center gap-2 font-mono text-xs text-muted-foreground">
 											<span>{relatedPost.date}</span>
 											<span aria-hidden>·</span>
-											<span>{relatedPost.readTime}</span>
+											<span>{formatReadTime(relatedPost.readTime, language)}</span>
 										</div>
 									</div>
 								</Link>

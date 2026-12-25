@@ -140,7 +140,7 @@ export function EasterEgg() {
 						<p className="section-kicker">
 							{language === "th" ? "ปลดล็อกความลับ" : language === "ja" ? "秘密を解除" : language === "zh" ? "秘密解锁" : "secret unlocked"}
 						</p>
-						<p className="mt-3 tabular text-4xl tracking-tight text-foreground">
+						<p className="mt-3 font-display text-2xl text-foreground">
 							{language === "th" ? "โหมดปาร์ตี้!" : language === "ja" ? "パーティーモード！" : language === "zh" ? "派对模式！" : "PARTY MODE!"}
 						</p>
 						<p className="mt-2 font-mono text-xs text-muted-foreground">

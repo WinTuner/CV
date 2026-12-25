@@ -21,9 +21,9 @@ const BOX = { x: 80, y: 72, w: 1040, h: 400 };
 const PAD = 56;
 
 const pages = [
-	{ file: "og-image.png", kicker: "Thanatphong Tarin", title: "Forging digital", accent: "interfaces & systems" },
-	{ file: "og-image-projects.png", kicker: "Projects", title: "Open source", accent: "projects & experiments" },
-	{ file: "og-image-blog.png", kicker: "Blog", title: "Writing", accent: "code, AI and the web" },
+	{ file: "og-image.png", kicker: "Thanatphong Tarin", title: "I build AI systems", accent: "and web apps" },
+	{ file: "og-image-projects.png", kicker: "Thanatphong Tarin", title: "Projects", accent: "and open source" },
+	{ file: "og-image-blog.png", kicker: "Thanatphong Tarin", title: "Blog", accent: "code, AI and software" },
 ];
 
 const posts = [

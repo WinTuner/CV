@@ -1,20 +1,8 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { type ReactNode, useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import {
-	Briefcase,
-	ExternalLink,
-	GraduationCap,
-	Mail,
-	Trophy,
-	BookOpen,
-	Award,
-	Users,
-	Code2,
-	Rocket,
-	Lightbulb,
-} from "lucide-react";
+import { ExternalLink, Mail, Printer, X } from "lucide-react";
 import {
 	awards,
 	copy,
@@ -25,16 +13,43 @@ import {
 	selfDevelopment,
 } from "@/constants/cv-data";
 import { useLanguage } from "@/components/language-provider";
-import { GithubIcon } from "../../social-icons";
 import { UpstreamContributors } from "@/components/contributors-row";
+import { GithubIcon } from "@/components/social-icons";
 import { renderTextWithLinks } from "@/lib/render-text-with-links";
 import { CONTACT_EMAIL, CONTACT_MAILTO } from "@/lib/site";
+import type { CVCategory, ProjectItem, SelfDevelopmentItem } from "@/types/cv";
 import { DownloadResumeButton } from "./download-resume-button";
+
+/** Section name on the left, content on the right; stacked on phones and paper. */
+function Section({ id, title, children }: { id: string; title: string; children: ReactNode }) {
+	return (
+		<section
+			id={id}
+			className="grid gap-6 border-t border-border py-10 sm:py-12 md:grid-cols-[180px_1fr] md:gap-10"
+		>
+			<h2 className="self-start font-serif text-xl">{title}</h2>
+			<div className="min-w-0">{children}</div>
+		</section>
+	);
+}
+
+/** A line of heading text with its dates on the right. */
+function Entry({ title, meta, children }: { title: string; meta?: string; children?: ReactNode }) {
+	return (
+		<article>
+			<div className="flex flex-col gap-x-6 gap-y-1 sm:flex-row sm:items-baseline sm:justify-between">
+				<h3 className="text-lg font-semibold leading-snug">{title}</h3>
+				{meta && <span className="shrink-0 text-sm text-muted-foreground">{meta}</span>}
+			</div>
+			{children}
+		</article>
+	);
+}
 
 export function IntroductionContent() {
 	const { language } = useLanguage();
 	const t = copy[language];
-	const [activeImage, setActiveImage] = useState<string | null>(null);
+	const [activeImage, setActiveImage] = useState<{ src: string; alt: string } | null>(null);
 	const resumeRef = useRef<HTMLDivElement>(null);
 
 	// Close the lightbox with Escape
@@ -47,513 +62,200 @@ export function IntroductionContent() {
 		return () => window.removeEventListener("keydown", handleKeyDown);
 	}, [activeImage]);
 
-	return (
-		<div ref={resumeRef} className="pb-20">
-			{/* Header Section */}
-			<section className="relative min-h-[50vh] px-4 sm:px-6 pt-28 sm:pt-32 pb-16">
-				<div className="mx-auto max-w-4xl">
-					<div className="space-y-6">
-						<div className="space-y-3">
-							<p className="section-kicker">
-								{t.pageLabel}
-							</p>
-							<h1 className="font-serif text-4xl font-medium tracking-tight sm:text-5xl lg:text-6xl text-balance">
-								{t.name}
-							</h1>
-							<p className="text-base sm:text-lg leading-relaxed text-muted-foreground max-w-3xl">
-								{t.intro}
-							</p>
-						</div>
+	const photo = (src: string | undefined, alt: string) =>
+		src ? (
+			<button
+				type="button"
+				onClick={() => setActiveImage({ src, alt })}
+				aria-label={`${t.expandImage}: ${alt}`}
+				className="mt-4 block h-[170px] w-full max-w-xs cursor-zoom-in overflow-hidden border border-border p-0 transition-colors hover:border-line-strong"
+			>
+				<Image src={src} alt={alt} width={640} height={360} sizes="320px" className="h-full w-full object-cover" />
+			</button>
+		) : null;
 
-						<div className="flex flex-wrap items-center gap-x-6 gap-y-3 text-[13px]">
-							<a
-								href={CONTACT_MAILTO}
-								className="group inline-flex items-center gap-2 text-muted-foreground transition-colors hover:text-foreground"
-							>
-								<Mail className="h-3.5 w-3.5" />
-								<span className="underline-animate">{CONTACT_EMAIL}</span>
-							</a>
-							<div className="flex flex-wrap items-center gap-6" data-pdf-ignore>
-								<button
-									onClick={() => window.print()}
-									className="inline-flex items-center gap-2 text-muted-foreground transition-colors hover:text-foreground print:hidden cursor-pointer"
-								>
-									<Briefcase className="h-3.5 w-3.5" />
-									{language === "th"
-										? "พิมพ์ / บันทึก PDF"
-										: language === "ja"
-											? "印刷 / PDF保存"
-											: language === "zh"
-												? "打印 / 保存 PDF"
-												: "Print / Save PDF"}
-								</button>
-								<DownloadResumeButton
-									targetRef={resumeRef}
-									language={language}
-								/>
-							</div>
-						</div>
+	const projects = professionalExperience[language];
+	const { certifications, workshops }: SelfDevelopmentItem = selfDevelopment[language];
+
+	return (
+		<div ref={resumeRef} className="mx-auto max-w-5xl px-4 pb-20 sm:px-6">
+			{/* A div: the print styles hide every <header>. */}
+			<div className="space-y-5 pb-12 pt-12 sm:pt-16 print:pb-8 print:pt-0">
+				<div className="space-y-3">
+					<p className="text-sm text-muted-foreground">{t.pageLabel}</p>
+					<h1 className="font-serif text-4xl sm:text-5xl">{t.name}</h1>
+				</div>
+				<p className="max-w-3xl text-base leading-relaxed text-muted-foreground sm:text-lg">{t.intro}</p>
+				<div className="flex flex-wrap items-center gap-x-6 gap-y-3 text-sm">
+					<a
+						href={CONTACT_MAILTO}
+						className="inline-flex items-center gap-2 text-muted-foreground transition-colors hover:text-foreground"
+					>
+						<Mail className="h-4 w-4" />
+						{CONTACT_EMAIL}
+					</a>
+					<div className="flex flex-wrap items-center gap-6" data-pdf-ignore>
+						<button
+							type="button"
+							onClick={() => window.print()}
+							className="inline-flex cursor-pointer items-center gap-2 text-muted-foreground transition-colors hover:text-foreground print:hidden"
+						>
+							<Printer className="h-4 w-4" />
+							{t.printLabel}
+						</button>
+						<DownloadResumeButton targetRef={resumeRef} language={language} />
 					</div>
 				</div>
-			</section>
-
-			<div className="mx-auto max-w-5xl px-4 space-y-24">
-				{/* 1. Professional Experience */}
-				<section id="experience" className="space-y-12 content-visibility-auto">
-					<div className="space-y-3">
-						<p className="section-kicker">
-							{t.sectionProf}
-						</p>
-						<h2 className="tabular text-4xl tracking-tight sm:text-4xl">
-							{t.headingExp}
-						</h2>
-					</div>
-
-					<div className="grid gap-12">
-						{(
-							Object.keys(professionalExperience[language]) as Array<
-								keyof typeof t.categories
-							>
-						).map((cat) => (
-							<div key={cat} className="space-y-6 border-t border-border pt-6">
-								<h3 className="flex items-center gap-2 font-mono text-[11px] text-muted-foreground">
-									{cat === "production" && <Rocket className="h-3.5 w-3.5" />}
-									{cat === "competition" && <Trophy className="h-3.5 w-3.5" />}
-									{cat === "academic" && <BookOpen className="h-3.5 w-3.5" />}
-									{cat === "personal" && <Code2 className="h-3.5 w-3.5" />}
-									{cat === "openSource" && <Users className="h-3.5 w-3.5" />}
-									{t.categories[cat]}
-								</h3>
-
-								<div className="grid gap-x-12 gap-y-8 md:grid-cols-2">
-									{professionalExperience[language][cat].map((proj) => (
-										<article
-											key={proj.name}
-											className="group relative border-t border-border pt-5"
-										>
-											<div className="space-y-4">
-												<div className="flex items-start justify-between">
-													<h4 className="text-lg font-semibold tracking-tight transition-colors group-hover:text-foreground">
-														{proj.name}
-													</h4>
-												{"url" in proj && (proj as { url?: string }).url && (
-													<a
-														href={(proj as { url?: string }).url}
-														target="_blank"
-														rel="noopener noreferrer"
-														aria-label={`Open ${proj.name} in a new tab`}
-														className="-m-2 flex h-8 w-8 shrink-0 items-center justify-center rounded-md text-muted-foreground transition-colors hover:text-primary"
-													>
-														{(proj as { url?: string }).url!.includes("github.com") ? (
-															<GithubIcon className="h-4 w-4" />
-														) : (
-															<ExternalLink className="h-4 w-4" />
-														)}
-													</a>
-												)}
-												</div>
-
-												{"image" in proj && proj.image && (
-													<button
-														type="button"
-														onClick={() => setActiveImage((proj as { image?: string }).image!)}
-														aria-label={`${t.expandImage}: ${proj.name}`}
-														className="w-full h-[160px] overflow-hidden rounded-md border border-border cursor-zoom-in relative group p-0 text-left"
-													>
-														<Image
-															src={(proj as { image?: string }).image!}
-															alt={proj.name}
-															width={800}
-															height={450}
-															sizes="(max-width: 768px) 100vw, 400px"
-															className="h-full w-full object-cover"
-														/>
-													</button>
-												)}
-
-												<div className="space-y-3 text-sm">
-													<div>
-														<span className="block font-mono text-[10px] text-muted-foreground mb-1">
-															{t.roleLabel}
-														</span>
-														<p className="text-foreground/90">{proj.role}</p>
-													</div>
-													<div>
-														<span className="block font-mono text-[10px] text-muted-foreground mb-1">
-															{t.targetLabel}
-														</span>
-														<p className="text-muted-foreground line-clamp-2">
-															{proj.target}
-														</p>
-													</div>
-													<div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
-														<div>
-															<span className="block font-mono text-[10px] text-muted-foreground mb-1">
-																{t.problemLabel}
-															</span>
-															<p className="text-xs text-muted-foreground leading-relaxed">
-																{proj.problem}
-															</p>
-														</div>
-														<div>
-															<span className="block font-mono text-[10px] text-muted-foreground mb-1">
-																{t.learnedLabel}
-															</span>
-															<p className="text-xs text-muted-foreground leading-relaxed">
-																&quot;{proj.learned}&quot;
-															</p>
-														</div>
-													</div>
-												</div>
-												<UpstreamContributors
-													name={proj.name}
-													url={"url" in proj ? (proj as { url?: string }).url : undefined}
-												/>
-											</div>
-										</article>
-									))}
-								</div>
-							</div>
-						))}
-					</div>
-				</section>
-
-				{/* 2. Self-Development */}
-				<section className="space-y-12 content-visibility-auto">
-					<div className="space-y-3">
-						<p className="section-kicker">
-							{t.sectionSelf}
-						</p>
-						<h2 className="tabular text-4xl tracking-tight sm:text-4xl">
-							{t.headingSelf}
-						</h2>
-					</div>
-
-					<div className="grid gap-12 md:grid-cols-2">
-						<div className="space-y-6 border-t border-border pt-6">
-							<h3 className="flex items-center gap-2 font-mono text-[11px] text-muted-foreground">
-								<Award className="h-3.5 w-3.5" />
-								{t.certLabel}
-							</h3>
-							<ul className="space-y-4">
-								{selfDevelopment[language].certifications.map((cert) => (
-									<li
-										key={cert.name}
-										className="group flex flex-col gap-1 border-l-2 border-primary/20 pl-4 transition-colors hover:border-primary"
-									>
-										<span className="text-sm font-semibold">{cert.name}</span>
-										<span className="text-xs text-muted-foreground">
-											{cert.institution}
-										</span>
-										{cert.image && (
-											<button
-												type="button"
-												onClick={() => setActiveImage(cert.image)}
-												aria-label={`Expand certificate: ${cert.name}`}
-												className="mt-2 w-full h-[120px] overflow-hidden rounded-md border border-border max-w-[200px] cursor-zoom-in relative group p-0 text-left"
-											>
-												<Image
-													src={cert.image}
-													alt={cert.name}
-													width={400}
-													height={240}
-													sizes="200px"
-													className="h-full w-full object-cover"
-												/>
-												<div className="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-													<span className="bg-background/85 text-[8px] font-mono px-2 py-1 rounded-full border border-border backdrop-blur-sm flex items-center gap-1 animate-scale-in">
-														<span className="w-1.5 h-1.5 rounded-full bg-primary" />
-														{t.expandLabel}
-													</span>
-												</div>
-											</button>
-										)}
-									</li>
-								))}
-							</ul>
-						</div>
-						<div className="space-y-6 border-t border-border pt-6">
-							<h3 className="flex items-center gap-2 font-mono text-[11px] text-muted-foreground">
-								<Lightbulb className="h-3.5 w-3.5" />
-								{t.workshopLabel}
-							</h3>
-							<ul className="space-y-4">
-								{selfDevelopment[language].workshops.map((ws) => (
-									<li
-										key={ws.name}
-										className="group flex flex-col gap-1 border-l-2 border-border pl-4 transition-colors hover:border-primary"
-									>
-										<span className="text-sm font-semibold">{ws.name}</span>
-										<span className="text-xs text-muted-foreground">
-											{ws.institution}
-										</span>
-									</li>
-								))}
-							</ul>
-						</div>
-					</div>
-				</section>
-
-				{/* 3. Awards */}
-				<section className="space-y-12 content-visibility-auto">
-					<div className="space-y-3">
-						<p className="section-kicker">
-							{t.sectionAwards}
-						</p>
-						<h2 className="tabular text-4xl tracking-tight sm:text-4xl text-balance">
-							{t.headingAwards}
-						</h2>
-					</div>
-					<div className="grid gap-x-12 gap-y-8 md:grid-cols-2">
-						{awards[language].competitions.map((comp) => (
-							<div
-								key={comp.name}
-								className="flex flex-col gap-4 border-t border-border pt-5"
-							>
-								<div className="flex items-start gap-3">
-									<Trophy className="mt-0.5 h-4 w-4 shrink-0 text-faint" />
-									<div>
-										<h4 className="text-lg font-semibold tracking-tight">{comp.name}</h4>
-										<p className="font-mono text-[11px] text-faint">
-											{comp.rank}
-										</p>
-										<p className="text-xs text-muted-foreground">
-											{comp.theme}
-										</p>
-									</div>
-								</div>
-								{comp.image && (
-									<button
-										type="button"
-										onClick={() => setActiveImage(comp.image)}
-										aria-label={`${t.expandImage}: ${comp.name}`}
-										className="overflow-hidden rounded-lg border border-primary/20 cursor-zoom-in relative group w-full h-[180px] p-0 text-left"
-									>
-										<Image
-											src={comp.image}
-											alt={comp.name}
-											width={800}
-											height={450}
-											sizes="(max-width: 768px) 100vw, 500px"
-											className="w-full h-full object-cover"
-										/>
-									</button>
-								)}
-							</div>
-						))}
-						{awards[language].honors.map((hon) => (
-							<div
-								key={hon.name}
-								className="flex items-start gap-3 border-t border-border pt-5"
-							>
-								<Award className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground" />
-								<div>
-									<h4 className="text-lg font-semibold tracking-tight">{hon.name}</h4>
-									<p className="text-sm text-muted-foreground">
-										{hon.institution}
-									</p>
-									<p className="text-xs italic text-muted-foreground">
-										{hon.detail}
-									</p>
-								</div>
-							</div>
-						))}
-					</div>
-				</section>
-
-				{/* 4. Leadership & Volunteer */}
-				<section className="space-y-12 content-visibility-auto">
-					<div className="space-y-3">
-						<p className="section-kicker">
-							{t.sectionLead}
-						</p>
-						<h2 className="tabular text-4xl tracking-tight sm:text-4xl">
-							{t.headingLead}
-						</h2>
-					</div>
-					<div className="grid gap-8">
-						{leadership[language].map((item) => (
-							<article
-								key={item.title}
-								className="border-t border-border pt-6"
-							>
-								<div className="flex flex-col md:flex-row md:items-start justify-between gap-6">
-									<div className="space-y-4 max-w-2xl">
-										<div className="space-y-1">
-											<span className="font-mono text-[11px] text-muted-foreground">
-												{item.period}
-											</span>
-											<h3 className="text-xl font-semibold tracking-tight">{item.title}</h3>
-											<p className="text-sm text-muted-foreground">{item.role}</p>
-										</div>
-										<p className="text-muted-foreground leading-relaxed">
-											{item.description}
-										</p>
-										{item.image && (
-											<button
-												type="button"
-												onClick={() => setActiveImage(item.image)}
-												aria-label={`${t.expandImage}: ${item.title}`}
-												className="mt-4 w-full h-[300px] overflow-hidden rounded-md border border-border max-w-md cursor-zoom-in relative group p-0 text-left"
-											>
-												<Image
-													src={item.image}
-													alt={item.title}
-													width={896}
-													height={600}
-													sizes="(max-width: 768px) 100vw, 448px"
-													className="h-full w-full object-cover"
-												/>
-											</button>
-										)}
-									</div>
-									<div className="space-y-3">
-										<span className="block font-mono text-[10px] text-muted-foreground">
-											{t.skillLabel}
-										</span>
-										<div className="flex flex-wrap gap-x-3 gap-y-1 font-mono text-[11px] text-muted-foreground">
-											{item.softSkills.map((skill) => (
-												<span key={skill}>{skill}</span>
-											))}
-										</div>
-									</div>
-								</div>
-							</article>
-						))}
-					</div>
-				</section>
-
-				{/* Education & Other */}
-				<section className="pt-12 grid gap-12 md:grid-cols-2 border-t border-border content-visibility-auto">
-					<div className="space-y-8">
-						<h3 className="font-serif text-2xl font-medium flex items-center gap-3">
-							<GraduationCap className="h-5 w-5 text-muted-foreground" />
-							{t.sectionEd}
-						</h3>
-						<div className="space-y-6">
-							{education[language].map((item) => (
-								<div
-									key={item.school}
-									className="space-y-2 relative pl-6 before:absolute before:left-0 before:top-[0.55rem] before:h-px before:w-3 before:bg-line-strong"
-								>
-									<div className="flex justify-between items-start gap-4">
-										<h4 className="font-bold text-sm">{item.school}</h4>
-										<span className="font-mono text-[11px] text-faint shrink-0">
-											{item.period}
-										</span>
-									</div>
-									<p className="text-xs text-muted-foreground">{item.detail}</p>
-									<p className="text-xs font-mono">
-										{t.gpaLabel}: {item.gpa}
-									</p>
-									{item.image && (
-										<button
-											type="button"
-											onClick={() => setActiveImage(item.image)}
-											aria-label={`${t.expandImage}: ${item.school}`}
-											className="mt-3 w-full h-[200px] overflow-hidden rounded-md border border-border max-w-sm cursor-zoom-in relative group p-0 text-left"
-										>
-											<Image
-												src={item.image}
-												alt={item.school}
-												width={768}
-												height={432}
-												sizes="(max-width: 768px) 100vw, 384px"
-												className="h-full w-full object-cover"
-											/>
-										</button>
-									)}
-								</div>
-							))}
-						</div>
-					</div>
-
-					<div className="space-y-8">
-						<h3 className="font-serif text-2xl font-medium flex items-center gap-3">
-							<Briefcase className="h-5 w-5 text-muted-foreground" />
-							{language === "th"
-								? "ประสบการณ์ทำงาน"
-								: language === "ja"
-									? "職務経験"
-									: language === "zh"
-										? "工作经历"
-										: "Work"}
-						</h3>
-						<div className="space-y-6">
-							{experiences[language].map((exp) => (
-								<div key={exp.title} className="space-y-3">
-									<div className="flex justify-between items-start gap-4">
-										<h4 className="font-bold text-sm">{exp.title}</h4>
-										<div className="flex shrink-0 items-center gap-2">
-											{exp.badge && (
-												<span className="border border-border px-1.5 py-0.5 text-[10.5px] font-medium text-muted-foreground">
-													{exp.badge}
-												</span>
-											)}
-											<span className="font-mono text-[11px] text-faint">
-												{exp.period}
-											</span>
-										</div>
-									</div>
-									<ul className="space-y-1.5 pl-4">
-										{exp.points.map((pt) => (
-											<li
-												key={pt}
-												className="text-[13px] text-muted-foreground list-disc marker:text-faint"
-											>
-												{renderTextWithLinks(pt)}
-											</li>
-										))}
-									</ul>
-								</div>
-							))}
-						</div>
-					</div>
-				</section>
 			</div>
 
-			{/* Lightbox Modal */}
+			<Section id="experience" title={t.sectionWork}>
+				<div className="space-y-10">
+					{experiences[language].map((job) => (
+						<Entry key={job.company} title={job.role} meta={job.period}>
+							<p className="mt-1 text-[15px] text-foreground/85">{job.company}</p>
+							<ul className="mt-3 list-disc space-y-1.5 pl-5 text-[15px] leading-relaxed text-muted-foreground marker:text-faint">
+								{job.points.map((point) => (
+									<li key={point}>{renderTextWithLinks(point)}</li>
+								))}
+							</ul>
+						</Entry>
+					))}
+				</div>
+			</Section>
+
+			<Section id="education" title={t.sectionEd}>
+				<div className="grid gap-8 md:grid-cols-2">
+					{education[language].map((item) => (
+						<article key={item.school}>
+							<h3 className="text-lg font-semibold leading-snug">{item.school}</h3>
+							<p className="mt-1 text-[15px] leading-relaxed text-muted-foreground">{item.detail}</p>
+							<p className="mt-1 text-sm text-muted-foreground">
+								{item.period} · {t.gpaLabel} {item.gpa}
+							</p>
+							{photo(item.image, item.school)}
+						</article>
+					))}
+				</div>
+			</Section>
+
+			<Section id="projects" title={t.sectionProjects}>
+				<div className="space-y-12">
+					{(Object.keys(projects) as CVCategory[]).map((category) => (
+						<div key={category}>
+							<p className="mb-5 break-after-avoid text-sm text-muted-foreground">{t.categories[category]}</p>
+							<div className="grid gap-x-10 gap-y-9 md:grid-cols-2">
+								{projects[category].map((project: ProjectItem) => (
+									<article key={project.name}>
+										<div className="flex items-start justify-between gap-4">
+											<h3 className="text-lg font-semibold leading-snug">{project.name}</h3>
+											{project.url && (
+												<a
+													href={project.url}
+													target="_blank"
+													rel="noopener noreferrer"
+													aria-label={project.name}
+													className="-m-2 flex h-9 w-9 shrink-0 items-center justify-center text-muted-foreground transition-colors hover:text-foreground"
+												>
+													{project.url.includes("github.com") ? (
+														<GithubIcon className="h-4 w-4" />
+													) : (
+														<ExternalLink className="h-4 w-4" />
+													)}
+												</a>
+											)}
+										</div>
+										<p className="mt-1 text-sm text-foreground/85">{project.role}</p>
+										<p className="mt-3 text-[15px] leading-relaxed text-muted-foreground">
+											{project.description} {project.work}
+										</p>
+										{photo(project.image, project.name)}
+										<div className="mt-3">
+											<UpstreamContributors name={project.name} url={project.url} />
+										</div>
+									</article>
+								))}
+							</div>
+						</div>
+					))}
+				</div>
+			</Section>
+
+			<Section id="awards" title={t.sectionAwards}>
+				<div className="grid gap-8 md:grid-cols-2">
+					{awards[language].competitions.map((item) => (
+						<article key={item.name}>
+							<h3 className="text-lg font-semibold leading-snug">{item.name}</h3>
+							<p className="mt-1 text-[15px] text-muted-foreground">
+								{item.rank} · {item.theme}
+							</p>
+							{photo(item.image, item.name)}
+						</article>
+					))}
+					{awards[language].honors.map((item) => (
+						<article key={item.name}>
+							<h3 className="text-lg font-semibold leading-snug">{item.name}</h3>
+							<p className="mt-1 text-[15px] leading-relaxed text-muted-foreground">
+								{item.detail} · {item.institution}
+							</p>
+						</article>
+					))}
+				</div>
+			</Section>
+
+			<Section id="certifications" title={t.sectionCerts}>
+				<div className="grid gap-8 md:grid-cols-2">
+					{[...certifications, ...workshops].map((item) => (
+						<article key={item.name}>
+							<h3 className="text-lg font-semibold leading-snug">{item.name}</h3>
+							<p className="mt-1 text-[15px] text-muted-foreground">{item.institution}</p>
+							{photo(item.image, item.name)}
+						</article>
+					))}
+				</div>
+			</Section>
+
+			<Section id="leadership" title={t.sectionLead}>
+				{leadership[language].map((item) => (
+					<Entry key={item.title} title={item.title} meta={item.period}>
+						<p className="mt-1 text-[15px] text-foreground/85">{item.role}</p>
+						<p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-muted-foreground">
+							{item.description}
+						</p>
+						<p className="mt-2 text-sm text-muted-foreground">{item.softSkills.join(" · ")}</p>
+						{photo(item.image, item.title)}
+					</Entry>
+				))}
+			</Section>
+
+			{/* Lightbox */}
 			{activeImage && (
 				<div
 					onClick={() => setActiveImage(null)}
 					role="dialog"
 					aria-modal="true"
-					aria-label="Image preview"
-					className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 backdrop-blur-md cursor-zoom-out animate-fade-in"
+					aria-label={activeImage.alt}
+					className="fixed inset-0 z-50 flex cursor-zoom-out items-center justify-center bg-black/90 backdrop-blur-md animate-fade-in"
 				>
 					<div
 						onClick={(e) => e.stopPropagation()}
-						className="relative max-w-[95vw] max-h-[95vh] rounded-lg overflow-hidden border border-border bg-card"
+						className="relative max-h-[95vh] max-w-[95vw] overflow-hidden border border-border bg-card"
 					>
 						<Image
-							src={activeImage}
-							alt="Expanded view"
+							src={activeImage.src}
+							alt={activeImage.alt}
 							width={1600}
 							height={1067}
 							sizes="95vw"
-							className="w-auto h-auto max-w-[95vw] max-h-[90vh] object-contain shadow-2xl"
+							className="h-auto max-h-[90vh] w-auto max-w-[95vw] object-contain"
 						/>
-						{/* Close Button */}
 						<button
+							type="button"
 							autoFocus
 							onClick={() => setActiveImage(null)}
-							className="absolute top-4 right-4 flex h-11 w-11 items-center justify-center border border-border bg-background/90 text-foreground transition-colors hover:border-line-strong"
-							aria-label="Close modal"
+							className="absolute right-4 top-4 flex h-11 w-11 items-center justify-center border border-border bg-background/90 text-foreground transition-colors hover:border-line-strong"
+							aria-label={t.closeImage}
 						>
-							<svg
-								xmlns="http://www.w3.org/2000/svg"
-								className="h-5 w-5"
-								fill="none"
-								viewBox="0 0 24 24"
-								stroke="currentColor"
-							>
-								<path
-									strokeLinecap="round"
-									strokeLinejoin="round"
-									strokeWidth={2}
-									d="M6 18L18 6M6 6l12 12"
-								/>
-							</svg>
+							<X className="h-5 w-5" />
 						</button>
 					</div>
 				</div>

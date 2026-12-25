@@ -6,80 +6,65 @@ export default async function NotFound() {
 	const { language } = await getRequestLocale();
 	const t = {
 		en: {
-			title: "Page Not Found",
-			desc: "The page you're looking for doesn't exist or has been moved.",
-			track: "Let's get you back on track.",
-			home: "Go Home",
-			blog: "Browse Blog",
-			projects: "View Projects",
+			title: "Page not found",
+			desc: "This page does not exist or has been moved.",
+			home: "Go to home page",
+			blog: "Read the blog",
+			projects: "View projects",
 		},
 		th: {
-			title: "ไม่พบหน้าเว็บ",
-			desc: "หน้าที่คุณกำลังค้นหาไม่มีอยู่ หรือถูกย้ายไปแล้ว",
-			track: "พาคุณกลับไปยังเส้นทางที่ถูกต้องกันดีกว่า",
-			home: "กลับหน้าหลัก",
-			blog: "ดูบล็อก",
+			title: "ไม่พบหน้านี้",
+			desc: "หน้านี้อาจถูกย้ายหรือไม่มีอยู่แล้ว",
+			home: "กลับหน้าแรก",
+			blog: "อ่านบล็อก",
 			projects: "ดูโปรเจกต์",
 		},
 		ja: {
 			title: "ページが見つかりません",
-			desc: "お探しのページは存在しないか、移動されました。",
-			track: "正しい軌道に戻りましょう。",
-			home: "ホームへ",
-			blog: "ブログを見る",
+			desc: "お探しのページは移動されたか、存在しません。",
+			home: "ホームに戻る",
+			blog: "ブログを読む",
 			projects: "プロジェクトを見る",
 		},
 		zh: {
-			title: "页面未找到",
-			desc: "您寻找的页面不存在或已被移动。",
-			track: "让我们带您回到正轨。",
+			title: "找不到该页面",
+			desc: "该页面不存在或已被移动。",
 			home: "返回首页",
-			blog: "查看博客",
+			blog: "阅读博客",
 			projects: "查看项目",
 		},
-	}[language] ?? {
-			title: "Page Not Found",
-			desc: "The page you're looking for doesn't exist or has been moved.",
-			track: "Let's get you back on track.",
-			home: "Go Home",
-			blog: "Browse Blog",
-			projects: "View Projects",
-		};
+	}[language];
 
 	return (
 		<div className="min-h-screen flex items-center justify-center px-4">
 			<div className="max-w-2xl text-center">
 				<div className="mb-8">
-					<h1 className="font-serif text-9xl font-medium mb-6">404</h1>
-					<h2 className="text-3xl font-serif font-medium mb-4">{t.title}</h2>
+					<h1 className="font-serif text-8xl mb-6">404</h1>
+					<h2 className="font-serif text-3xl mb-4">{t.title}</h2>
 					<p className="text-muted-foreground text-lg mb-2">{t.desc}</p>
-					<p className="text-muted-foreground">{t.track}</p>
 				</div>
 
-				<div className="flex flex-col sm:flex-row gap-4 justify-center mb-12">
+				<div className="flex flex-col sm:flex-row gap-4 justify-center">
 					<Link
 						href={localePath("/", language)}
-						className="px-6 py-3 bg-primary text-primary-foreground rounded-lg font-medium hover:bg-primary/90 transition-colors"
+						className="btn-hud"
 					>
 						{t.home}
 					</Link>
 					<Link
 						href={localePath("/blog", language)}
-						className="px-6 py-3 bg-secondary text-secondary-foreground rounded-lg font-medium hover:bg-secondary/80 transition-colors"
+						className="btn-hud-outline"
 					>
 						{t.blog}
 					</Link>
 					<Link
 						href={localePath("/projects", language)}
-						className="px-6 py-3 bg-secondary text-secondary-foreground rounded-lg font-medium hover:bg-secondary/80 transition-colors"
+						className="btn-hud-outline"
 					>
 						{t.projects}
 					</Link>
 				</div>
 
-				<div className="text-sm text-muted-foreground font-mono">
-					Error: 404 — page not found
-				</div>
 			</div>
 		</div>
 	);

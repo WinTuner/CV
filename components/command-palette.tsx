@@ -46,31 +46,31 @@ const pageItems: Array<{
 		href: "/",
 		icon: Home,
 		label: { en: "Home", th: "หน้าแรก", ja: "ホーム", zh: "首页" },
-		subtitle: { en: "Landing page", th: "หน้าหลัก", ja: "ランディング", zh: "首页" },
+		subtitle: { en: "Overview", th: "ภาพรวม", ja: "概要", zh: "概览" },
 	},
 	{
 		href: "/introduction",
 		icon: FileText,
 		label: { en: "Resume", th: "เรซูเม่", ja: "履歴書", zh: "简历" },
-		subtitle: { en: "CV, education & experience", th: "ประวัติ การศึกษา และประสบการณ์", ja: "履歴書・学歴・経験", zh: "简历、教育与经历" },
+		subtitle: { en: "Experience and education", th: "ประสบการณ์และการศึกษา", ja: "職務経験と学歴", zh: "工作经历与教育" },
 	},
 	{
 		href: "/projects",
 		icon: FolderGit2,
 		label: { en: "Projects", th: "โปรเจกต์", ja: "プロジェクト", zh: "项目" },
-		subtitle: { en: "Open source work", th: "งานโอเพนซอร์ส", ja: "オープンソース", zh: "开源作品" },
+		subtitle: { en: "All my work on GitHub", th: "ผลงานทั้งหมดบน GitHub", ja: "GitHub 上のすべての作品", zh: "GitHub 上的全部作品" },
 	},
 	{
 		href: "/case-study/muanjai",
 		icon: FileText,
 		label: { en: "Muanjai case study", th: "กรณีศึกษา Muanjai", ja: "Muanjai ケーススタディ", zh: "Muanjai 案例研究" },
-		subtitle: { en: "Thai RAG, PromptPay & webhooks", th: "RAG ภาษาไทย PromptPay และ webhook", ja: "タイ語RAG・PromptPay・Webhook", zh: "泰语RAG、PromptPay与Webhook" },
+		subtitle: { en: "How the AI assistant was built", th: "เบื้องหลังการพัฒนาผู้ช่วย AI", ja: "AI アシスタントの開発事例", zh: "AI 助手的开发过程" },
 	},
 	{
 		href: "/blog",
 		icon: Newspaper,
 		label: { en: "Blog", th: "บล็อก", ja: "ブログ", zh: "博客" },
-		subtitle: { en: "Writing & notes", th: "บทความและบันทึก", ja: "記事とメモ", zh: "文章与笔记" },
+		subtitle: { en: "Articles and notes", th: "บทความและบันทึก", ja: "記事とメモ", zh: "文章与笔记" },
 	},
 ];
 
@@ -93,11 +93,19 @@ const UI_TEXT = {
 		empty: "ไม่พบผลการค้นหา",
 		close: "ปิด",
 	},
+	ja: {
+		placeholder: "ページ、プロジェクト、記事を検索…",
+		hint: "キーワードを入力してください",
+		empty: "見つかりませんでした。",
+		close: "閉じる",
+	},
+	zh: {
+		placeholder: "搜索页面、项目、文章…",
+		hint: "输入关键词搜索本站",
+		empty: "没有找到结果。",
+		close: "关闭",
+	},
 } as const;
-
-function getUiText(language: SupportedLanguageCode) {
-	return UI_TEXT[language as keyof typeof UI_TEXT] ?? UI_TEXT.en;
-}
 
 function buildPageItems(language: SupportedLanguageCode): PaletteItem[] {
 	return pageItems.map((item) => ({
@@ -254,7 +262,7 @@ export function CommandPalette({
 		active?.scrollIntoView({ block: "nearest" });
 	}, [activeIndex]);
 
-	const t = getUiText(language);
+	const t = UI_TEXT[language];
 
 	return (
 		<Dialog.Root open={open} onOpenChange={onOpenChange}>

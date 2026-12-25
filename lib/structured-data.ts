@@ -1,3 +1,4 @@
+import { SITE_META } from '@/constants/page-meta'
 import type { BlogPost } from './blog-data'
 import { absoluteImg } from './images'
 import { AUTHOR_AVATAR, AUTHOR_NAME, CONTACT_MAILTO, GITHUB_USERNAME, SITE_URL, SOCIAL_LINKS } from './site'
@@ -39,7 +40,7 @@ export function generateWebsiteStructuredData(url: string) {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
     name: GITHUB_USERNAME,
-    description: `A digital workshop where code meets curiosity. Experiments, prototypes, and open-source artifacts by ${AUTHOR_NAME}.`,
+    description: SITE_META.en.description,
     url: url,
     author: {
       '@type': 'Person',

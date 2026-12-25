@@ -44,6 +44,7 @@ export function useLiveGithubContributions(
 					if (
 						parsed &&
 						Array.isArray(parsed.weeks) &&
+						parsed.weeks.length > 0 &&
 						typeof parsed.total === "number"
 					) {
 						setContributions(parsed as Contributions);

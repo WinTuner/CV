@@ -1,6 +1,6 @@
 /**
  * Seasonal decoration on top of the year-round <Snowfield />: a pixel tree with
- * twinkling lights in the corner and Santa's sleigh crossing the sky. Purely
+ * twinkling lights by the footer and Santa's sleigh under the header. Purely
  * decorative, server-rendered, and animated in CSS only (see globals.css).
  */
 
